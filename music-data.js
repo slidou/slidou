@@ -292,5 +292,14 @@ const musicData = {
   ],
   "The Strokes": [
     { title: "Reality Awaits", note: 3, cover: "music/realityawaits.webp", link: "https://rateyourmusic.com/release/album/the-strokes/reality-awaits/" },
+  ],
+  "WILLOW": [
+    { title: "Lately I Feel Everything", note: 3, cover: "music/feeleverything.webp", link: "https://rateyourmusic.com/release/album/willow/lately-i-feel-everything-4/" },
+  ],
+  "Vylet Pony": [
+    { title: "Monarch of Monsters", note: 2.5, cover: "music/monarchofmonsters.webp", link: "https://rateyourmusic.com/release/album/vylet-pony/monarch-of-monsters/" },
+  ],
+  "Vampire Weekend": [
+    { title: "Only God Was Above Us", note: 2.5, cover: "music/godaboveus.webp", link: "https://rateyourmusic.com/release/album/vampire-weekend/only-god-was-above-us" },
   ]
 };

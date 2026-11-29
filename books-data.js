@@ -479,7 +479,8 @@ Et je dois bien l’avouer, ça fait très bizarre de lire un roman aussi incisi
     { title: "Schopenhauer", note: 4, cover: "books/schopenhauer.jpg", link: "https://www.goodreads.com/book/show/46011341-schopenhauer" }
   ],
   "Léon Tolstoï": [
-    { title: "La Mort d'Ivan Illitch suivi de Maître et serviteur et Trois morts", note: 3, cover: "books/illitch.jpg", link: "https://www.goodreads.com/book/show/1990016.La_Mort_d_Ivan_Illitch" }
+    { title: "La Mort d'Ivan Illitch suivi de Maître et serviteur et Trois morts", note: 3, cover: "books/illitch.jpg", link: "https://www.goodreads.com/book/show/1990016.La_Mort_d_Ivan_Illitch" },
+    { title: "Le Diable", note: 3, cover: "books/lediable.jpg", link: "https://www.goodreads.com/book/show/231683159-le-diable?ref=nav_sb_ss_1_22" }
   ],
   "Stephen King": [
     { title: "Marche ou crève", note: 3, cover: "books/marcheoucreve.jpg", link: "https://www.goodreads.com/book/show/55988364-marche-ou-cr-ve" }
@@ -506,5 +507,8 @@ Et je dois bien l’avouer, ça fait très bizarre de lire un roman aussi incisi
     { title: "Suicide", note: 3.5, cover: "books/suicide.jpg", link: "https://www.goodreads.com/book/show/4604185-suicide", review: `Si vous avez aimé ce livre, notamment pour son style d'écriture froid, presque clinique, et son utilisation de la deuxième personne du singulier tout au long du récit, comme si nous étions les observateurs extérieurs d'un sujet pensant, ainsi que pour ce sentiment d'être de trop dans sa propre existence, je vous conseille Un homme qui dort de Georges Perec. Le film est excellent également.
 
 "Cet égoïsme de ton suicide te déplaisait. Mais dans la balance, l'accalmie de ta mort l'emporta sur l'agitation douloureuse de ta vie."` },
+  ],
+  "Nikolaï Nekrassov": [
+    { title: "Le Gel au nez rouge", note: 2.5, cover: "books/legelaunezrouge.jpg", link: "https://www.goodreads.com/book/show/205383204-le-gel-au-nez-rouge" }
   ]
 };
