@@ -307,6 +307,6 @@ const musicData = {
     { title: "Call Me If You Get Lost", note: 3.5, cover: "music/callme.webp", link: "https://rateyourmusic.com/release/album/tyler-the-creator/call-me-if-you-get-lost/" },
   ],
   "13 Block": [
-    { title: "Blo", note: 3.5, cover: "music/blo.webp", link: "https://rateyourmusic.com/release/album/13-block/blo/" },
+    { title: "Blo", note: 3.5, cover: "music/blo.webp", link: "https://rateyourmusic.com/release/album/13-block/blo/", tags: ["réécoute"] },
   ]
 };
