@@ -510,5 +510,8 @@ Et je dois bien l’avouer, ça fait très bizarre de lire un roman aussi incisi
   ],
   "Nikolaï Nekrassov": [
     { title: "Le Gel au nez rouge", note: 2.5, cover: "books/legelaunezrouge.jpg", link: "https://www.goodreads.com/book/show/205383204-le-gel-au-nez-rouge" }
+  ],
+  "Olga Tokarczuk": [
+    { title: "Les enfants verts. Zielone dzieci", note: 2.5, cover: "books/enfantsverts.jpg", link: "https://www.goodreads.com/book/show/34408565-les-enfants-verts-zielone-dzieci" }
   ]
 };

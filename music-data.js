@@ -159,6 +159,7 @@ const musicData = {
   ],
   "Ken Carson": [
     { title: "A Great Chaos", note: 3.5, cover: "music/agreatchaos.webp", link: "https://rateyourmusic.com/release/album/ken-carson/a-great-chaos/", tags: ["réécoute"] },
+    { title: "Xperiment", note: 3, cover: "music/xperiment.webp", link: "https://rateyourmusic.com/release/album/ken-carson/xperiment/" }
   ],
   "Halsey": [
     { title: "The Great Impersonator", note: 1, cover: "music/greatimpersonator.webp", link: "https://rateyourmusic.com/release/album/halsey/the-great-impersonator/" },
@@ -301,5 +302,8 @@ const musicData = {
   ],
   "Vampire Weekend": [
     { title: "Only God Was Above Us", note: 2.5, cover: "music/godaboveus.webp", link: "https://rateyourmusic.com/release/album/vampire-weekend/only-god-was-above-us" },
+  ],
+  "Tyler, The Creator": [
+    { title: "Call Me If You Get Lost", note: 3.5, cover: "music/callme.webp", link: "https://rateyourmusic.com/release/album/tyler-the-creator/call-me-if-you-get-lost/" },
   ]
 };
