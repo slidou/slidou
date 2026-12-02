@@ -308,5 +308,8 @@ const musicData = {
   ],
   "13 Block": [
     { title: "Blo", note: 3.5, cover: "music/blo.webp", link: "https://rateyourmusic.com/release/album/13-block/blo/", tags: ["réécoute"] },
+  ],
+  "Kendrick Lamar": [
+    { title: "GNX", note: 3.5, cover: "music/GNX.webp", link: "https://rateyourmusic.com/release/album/kendrick-lamar/gnx/", tags: ["réécoute"] },
   ]
 };
