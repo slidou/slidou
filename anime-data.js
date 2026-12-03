@@ -8075,5 +8075,6 @@ They managed to make it suck even more than the manga, and I must admit, I wasn'
   { id: 36683, title: "Overlord Movie: Manner Movie", note: null, tags: ["short","+","archived"] },
   { id: 62494, title: "Ojamajo Carnival!!: Yuru Tabi-hen", note: null, tags: ["short","+","archived"] },
   { id: 31164, title: "Aloha! Youkai Watch: Rakuen Hawaii de Geragerapou!!", note: null, tags: ["short","commercial","+","archived"] },
+  { id: 63403, title: "Yani Neko", note: 3.5, tags: ["normal episode","archived"] },
   { id: 21, title: "One Piece", note: 5, tags: ["normal episode","favorite","rank:1"] },
 ];

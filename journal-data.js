@@ -1250,4 +1250,5 @@ const journalData = [
 { d: "2026-12-01", t: "anime", title: "Yani Neko", img: "anime/yanineko.jpg", note: "normal episode, 9-10/12", status: "en cours" },
 { d: "2026-12-01", t: "musique", title: "Blo", img: "music/blo.webp", note: "réécoute" },
 { d: "2026-12-02", t: "musique", title: "GNX", img: "music/GNX.webp", note: "réécoute" },
+{ d: "2026-12-03", t: "anime", title: "Yani Neko", img: "anime/yanineko.jpg", note: "normal episode, 11-12/12, ce fut un bon visionnage, j'ai passé un bon moment et c'était marrant" },
 ];
