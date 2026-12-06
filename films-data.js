@@ -379,4 +379,10 @@ const filmsData = {
   "Lance Oppenheim": [
     { title: "Primetime", note: 2, cover: "films/primetime.webp", link: "https://www.senscritique.com/film/primetime/134875883", tags: ["archived"] },
   ],
+    "Piotr Kamler": [
+    { title: "Le Labyrinthe", note: null, cover: "films/labyrinthe.webp", link: "https://www.senscritique.com/film/le_labyrinthe/477555", tags: ["court métrage","archived"] },
+  ],
+    "James Watkins": [
+    { title: "Clayface", note: 3, cover: "films/clayface.webp", link: "https://www.senscritique.com/film/clayface/104794510", tags: ["archived"] },
+  ],
 };

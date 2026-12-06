@@ -169,6 +169,7 @@ const musicData = {
   ],
   "JPEGMAFIA": [
     { title: "I Lay Down My Life for You", note: 3.5, cover: "music/ilaydown.webp", link: "https://rateyourmusic.com/release/album/jpegmafia/i-lay-down-my-life-for-you/" },
+    { title: "Scaring the Hoes", note: 3.5, cover: "music/hoes.webp", link: "https://rateyourmusic.com/release/album/jpegmafia-danny-brown/scaring-the-hoes/", tags: ["réécoute"] },
   ],
   "Siboy": [
     { title: "Mula", note: 4.5, cover: "music/mula.webp", link: "https://rateyourmusic.com/release/single/siboy/mula/", format: "single" },
@@ -311,5 +312,14 @@ const musicData = {
   ],
   "Kendrick Lamar": [
     { title: "GNX", note: 3.5, cover: "music/GNX.webp", link: "https://rateyourmusic.com/release/album/kendrick-lamar/gnx/", tags: ["réécoute"] },
+  ],
+  "Magdalena Bay": [
+    { title: "Imaginal Disk", note: 3, cover: "music/imaginaldisk.webp", link: "https://rateyourmusic.com/release/album/magdalena-bay/imaginal-disk/" },
+  ],
+  "Don Toliver": [
+    { title: "Nitrous", note: 3, cover: "music/nitrous.webp", link: "https://rateyourmusic.com/release/album/don-toliver/nitrous/" },
+  ],
+  "A Tribe Called Quest": [
+    { title: "The Low End Theory", note: 3, cover: "music/thelowendtheory.webp", link: "https://rateyourmusic.com/release/album/a-tribe-called-quest/the-low-end-theory/" },
   ]
 };
