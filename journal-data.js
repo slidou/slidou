@@ -1264,7 +1264,7 @@ const journalData = [
 { d: "2026-12-05", t: "musique", title: "Scaring the Hoes", img: "music/hoes.webp", note: "réécoute" },
 { d: "2026-12-05", t: "musique", title: "Nitrous", img: "music/nitrous.webp", note: "première écoute" },
 { d: "2026-12-05", t: "anime", title: "Fool Night", img: "anime/foolnight.jpg", note: "normal episode, 6-12/12" },
-{ d: "2026-12-05", t: "musique", title: "The Low End Theory", img: "music/thelowendtheory.webp", note: "première écoute, je peux comprendre que ce soit considéré comme un classique mais c'est bien son plus" },
+{ d: "2026-12-05", t: "musique", title: "The Low End Theory", img: "music/thelowendtheory.webp", note: "première écoute, je peux comprendre que ce soit considéré comme un classique, mais c'est bien son plus" },
 { d: "2026-12-06", t: "film", title: "Clayface", img: "films/clayface.webp", note: "" },
 { d: "2026-12-06", t: "anime", title: "Youjo Senki Movie: Manner Eizou", img: "anime/youjo.jpg", note: "short" },
 { d: "2026-12-06", t: "anime", title: "No Game No Life: Zero - Manner Movie", img: "anime/ngnlz.jpg", note: "short" },
