@@ -1293,5 +1293,5 @@ const journalData = [
 { d: "2026-12-06", t: "anime", title: "Senpuuki Vibrato feat. Fukuwa", img: "anime/fukuwa.jpg", note: "music" },
 { d: "2026-12-06", t: "anime", title: "Neoki Yashinoki feat. Ririmu Makaino", img: "anime/makaino.jpg", note: "music" },
 { d: "2026-12-06", t: "anime", title: "Surprise Box", img: "anime/surpriseb.jpg", note: "music" },
-{ d: "2026-12-06", t: "film", title: "Pierrot le Fou", img: "films/pierrot.webp", note: "" },
+{ d: "2026-12-07", t: "film", title: "Pierrot le Fou", img: "films/pierrot.webp", note: "" },
 ];
