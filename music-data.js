@@ -130,6 +130,7 @@ const musicData = {
     { title: "The Real Me", note: 2, cover: "music/therealme.webp", link: "https://rateyourmusic.com/release/album/future/the-real-me/" },
     { title: "Future Hndrxx Presents: The WIZRD", note: 3, cover: "music/hndrxx.webp", link: "https://rateyourmusic.com/release/album/future/future-hndrxx-presents-the-wizrd/" },
     { title: "Ya Hit", note: 3, cover: "music/yahit.webp", link: "https://rateyourmusic.com/release/single/future/ya-hit/", format: "single", tags: ["réécoute"] },
+    { title: "We Still Don't Trust You", note: 2, cover: "music/wsdtu.webp", link: "https://rateyourmusic.com/release/album/future-and-metro-boomin/we-still-dont-trust-you/" },
   ],
   "Nirvana": [
     { title: "Nevermind", note: 2.5, cover: "music/nevermind.webp", link: "https://rateyourmusic.com/release/album/nirvana/nevermind/" },
@@ -242,6 +243,7 @@ const musicData = {
   ],
   "Jamiroquai": [
     { title: "A Funk Odyssey", note: 4, cover: "music/funkodyssey.webp", link: "https://rateyourmusic.com/release/album/jamiroquai/a-funk-odyssey/" },
+    { title: "Dynamite", note: 3.5, cover: "music/dynamite.webp", link: "https://rateyourmusic.com/release/album/jamiroquai/dynamite/" },
   ],
   "Huntrill": [
     { title: "Nouvelle Trap 2", note: 3.5, cover: "music/nouvelletrap2.webp", link: "https://rateyourmusic.com/release/album/huntrill/nouvelle-trap-2/", tags: ["réécoute"] },

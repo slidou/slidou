@@ -386,4 +386,7 @@ const filmsData = {
     "James Watkins": [
     { title: "Clayface", note: 3, cover: "films/clayface.webp", link: "https://www.senscritique.com/film/clayface/104794510", tags: ["archived"] },
   ],
+    "Yuval Abraham": [
+    { title: "Naza", note: null, cover: "films/naza.webp", link: "https://www.senscritique.com/film/naza/139313262", tags: ["documentaire"] },
+  ],
 };

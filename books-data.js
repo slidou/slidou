@@ -55,6 +55,7 @@ Les personnages sont mis en avant, mais aucun ne m’a vraiment intéressé, imp
 
 Ni les dialogues ni le style de l’auteur ne m’ont touché. Une lecture qui ne m’a pas convaincu.` },
     { title: "Le Bouffon", note: 2, cover: "books/lebouffon.jpg", link: "https://www.goodreads.com/book/show/34694060-le-bouffon" },
+    { title: "Monsieur Prokhartchine", note: 2.5, cover: "books/prokhartchine.jpg", link: "https://www.goodreads.com/book/show/12510662-monsieur-prokhartchine", review: `Je trouve la conception de l'œuvre nettement supérieure à son exécution.` },
   ],
   "Franz Kafka": [
     { title: "La métamorphose", note: 4, cover: "books/la-metamorphose.jpg", link: "https://www.goodreads.com/book/show/193988.La_M_tamorphose", review: `Ce qui est intéressant dans ce livre, c'est que l'auteur ne prend pas la démarche classique de montrer uniquement la transformation et l'évolution d'un personnage dans son changement physique. Là, nous suivons surtout la métamorphose de tout un groupe, la métamorphose des liens qu'ils ont avec le personnage principal, le propos ici n'est pas vraiment l'insecte qu'il est devenu mais l'isolement social derrière qui en résulte.
