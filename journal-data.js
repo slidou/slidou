@@ -1320,4 +1320,5 @@ const journalData = [
 { d: "2026-12-09", t: "anime", title: "Zettai Seiten!!", img: "anime/zettai.jpg", note: "music" },
 { d: "2026-12-09", t: "anime", title: "Frypan DJ!", img: "anime/frypan.jpg", note: "music" },
 { d: "2026-12-09", t: "anime", title: "Ano Door no Mukou ni", img: "anime/anodoor.jpg", note: "music" },
+{ d: "2026-12-09", t: "musique", title: "Dancing in the Rain", img: "music/intherain.webp", note: "première écoute" },
 ];

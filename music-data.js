@@ -323,5 +323,8 @@ const musicData = {
   ],
   "A Tribe Called Quest": [
     { title: "The Low End Theory", note: 3, cover: "music/thelowendtheory.webp", link: "https://rateyourmusic.com/release/album/a-tribe-called-quest/the-low-end-theory/" },
+  ],
+  "63KLUF": [
+    { title: "Dancing in the Rain", note: 1.5, cover: "music/intherain.webp", link: "https://rateyourmusic.com/release/album/63kluf/dancing-in-the-rain/" },
   ]
 };
