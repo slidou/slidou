@@ -99,7 +99,7 @@ const musicData = {
     { title: "PUBLIC ENEMY", note: 2.5, cover: "music/publicenemy.jpg", link: "https://rateyourmusic.com/release/ep/hamza/public-enemy/", format: "ep" },
     { title: "1994", note: 4, cover: "music/1994.webp", link: "https://rateyourmusic.com/release/mixtape/hamza/1994/", format: "mixtape", tags: ["réécoute"] },
   ],
-  "Josman": [
+  "Josman [completed]": [
     { title: "HHHH²", note: 2.5, cover: "music/hhhh².jpg", link: "https://rateyourmusic.com/release/album/josman/hhhh2/" },
     { title: "000$", note: 4.5, cover: "music/000$.webp", link: "https://rateyourmusic.com/release/mixtape/josman/000/", format: "mixtape", tags: ["réécoute"] },
     { title: "J.O.$", note: 4, cover: "music/J.O.$.webp", link: "https://rateyourmusic.com/release/album/josman/j_o/", tags: ["réécoute"] },
@@ -108,6 +108,20 @@ const musicData = {
     { title: "Split", note: 3.5, cover: "music/split.webp", link: "https://rateyourmusic.com/release/album/josman/split/", tags: ["réécoute"] },
     { title: "J.000.$", note: 3.5, cover: "music/j000.webp", link: "https://rateyourmusic.com/release/mixtape/josman/j_000/", format: "mixtape", tags: ["réécoute"] },
     { title: "Armistice", note: 2.5, cover: "music/armistice.webp", link: "https://rateyourmusic.com/release/single/josman/armistice/", format: "single", tags: ["réécoute"] },
+    { title: "Memento Mori", note: 3, cover: "music/mementomori.webp", link: "https://rateyourmusic.com/release/mixtape/josman/memento-mori/", format: "mixtape" },
+    { title: "F*cked Up 4", note: 4, cover: "music/fuckedup4.webp", link: "https://rateyourmusic.com/release/single/josman/f_cked-up-4/", format: "single", tags: ["réécoute"] },
+    { title: "Loto", note: 4.5, cover: "music/loto.webp", link: "https://rateyourmusic.com/release/single/josman/loto/", format: "single", tags: ["réécoute"] },
+    { title: "Tulum, México", note: 3.5, cover: "music/tulum.webp", link: "https://rateyourmusic.com/release/single/josman-sofiane-pamart/tulum-mexico/", format: "single", tags: ["réécoute"] },
+    { title: "MYSTR J.O.$.", note: 3.5, cover: "music/mystrjos.webp", link: "https://rateyourmusic.com/release/ep/josman/mystr-j_o/", format: "ep", tags: ["réécoute"] },
+    { title: "J’allume", note: 2.5, cover: "music/jallume.webp", link: "https://rateyourmusic.com/release/single/josman/j%E2%80%99allume/", format: "single", tags: ["réécoute"] },
+    { title: "Petite Bulle", note: 3.5, cover: "music/petitebulle.webp", link: "https://rateyourmusic.com/release/single/josman/petite-bulle/", format: "single", tags: ["réécoute"] },
+    { title: "Bambi", note: 4, cover: "music/bambi.webp", link: "https://rateyourmusic.com/release/single/josman/bambi/", format: "single", tags: ["réécoute"] },
+    { title: "Factice / Feu.Bi", note: 3.5, cover: "music/factice.webp", link: "https://rateyourmusic.com/release/single/josman/factice-feu_bi/", format: "single", tags: ["réécoute"] },
+    { title: "V&V", note: 3.5, cover: "music/V&V.webp", link: "https://rateyourmusic.com/release/single/josman/vandv/", format: "single", tags: ["réécoute"] },
+    { title: "WOW", note: 3.5, cover: "music/wow.webp", link: "https://rateyourmusic.com/release/single/josman/wow/", format: "single", tags: ["réécoute"] },
+    { title: "HHHH", note: 3, cover: "music/hhhh.webp", link: "https://rateyourmusic.com/release/ep/josman/hhhh/", format: "ep" },
+    { title: "Echecs positifs", note: 2.5, cover: "music/echecspositifs.webp", link: "https://rateyourmusic.com/release/mixtape/josman/echecs-positifs/", format: "mixtape" },
+    { title: "DOM PERIGNON CRYING", note: 3, cover: "music/domperignon.webp", link: "https://rateyourmusic.com/release/album/josman/dom-perignon-crying/", tags: ["réécoute"] },
   ],
   "Krisy [completed]": [
     { title: "Edward Risky", note: 3.5, cover: "music/edwardrisky.jpg", link: "https://rateyourmusic.com/release/album/krisy/edward-risky/" },
@@ -326,5 +340,8 @@ const musicData = {
   ],
   "63KLUF": [
     { title: "Dancing in the Rain", note: 1.5, cover: "music/intherain.webp", link: "https://rateyourmusic.com/release/album/63kluf/dancing-in-the-rain/" },
+  ],
+  "Alpha Wann": [
+    { title: "Du pain et des jeux", note: 2, cover: "music/dupain.webp", link: "https://rateyourmusic.com/release/album/alpha-wann/du-pain-et-des-jeux/" },
   ]
 };
