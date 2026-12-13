@@ -343,5 +343,8 @@ const musicData = {
   ],
   "Alpha Wann": [
     { title: "Du pain et des jeux", note: 2, cover: "music/dupain.webp", link: "https://rateyourmusic.com/release/album/alpha-wann/du-pain-et-des-jeux/" },
+  ],
+  "Risette": [
+    { title: "Risette", note: 3.5, cover: "music/risette.webp", link: "https://rateyourmusic.com/release/album/risette/risette/" },
   ]
 };
