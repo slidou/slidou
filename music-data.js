@@ -346,5 +346,14 @@ const musicData = {
   ],
   "Risette": [
     { title: "Risette", note: 3.5, cover: "music/risette.webp", link: "https://rateyourmusic.com/release/album/risette/risette/" },
+  ],
+  "Isobel": [
+    { title: "Scarlet", note: 2.5, cover: "music/scarlet.webp", link: "https://rateyourmusic.com/release/album/isobel/scarlet/" },
+  ],
+  "Pomodorosa": [
+    { title: "Pomodorosa", note: 3.5, cover: "music/pomodorosa.webp", link: "https://rateyourmusic.com/release/album/pomodorosa/pomodorosa/" },
+  ],
+  "Naran Ratan": [
+    { title: "trees etc.", note: 3, cover: "music/trees.webp", link: "https://rateyourmusic.com/release/album/naran-ratan/trees-etc/" },
   ]
 };
