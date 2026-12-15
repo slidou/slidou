@@ -1368,4 +1368,10 @@ const journalData = [
 { d: "2026-12-13", t: "musique", title: "trees etc.", img: "music/trees.webp", note: "première écoute" },
 { d: "2026-12-13", t: "anime", title: "The Balloon Catcher", img: "anime/balloon.jpg", note: "short" },
 { d: "2026-12-13", t: "anime", title: "Iki ga Dekinai", img: "anime/dekinai.jpg", note: "short" },
+{ d: "2026-12-14", t: "anime", title: "Sonny Boy", img: "anime/sonnyboy.jpg", note: "normal episode, 4-5/12", status: "en cours" },
+{ d: "2026-12-15", t: "anime", title: "Oxygen199", img: "anime/oxygen199.jpg", note: "music" },
+{ d: "2026-12-15", t: "anime", title: "Rail", img: "anime/rail.jpg", note: "music" },
+{ d: "2026-12-15", t: "anime", title: "Film Grain", img: "anime/filmgrain.jpg", note: "music" },
+{ d: "2026-12-15", t: "anime", title: "Gaki Biwa-houshi", img: "anime/biwa.jpg", note: "short" },
+{ d: "2026-12-15", t: "anime", title: "PapA", img: "anime/papa.jpg", note: "short" },
 ];

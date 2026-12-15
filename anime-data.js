@@ -8154,5 +8154,10 @@ They managed to make it suck even more than the manga, and I must admit, I wasn'
   { id: 65723, title: "Negai no Kaze to Sangoshou (December 9, 2026)", note: 3, tags: ["music","archived"] },
   { id: 65697, title: "The Balloon Catcher", note: 4, tags: ["short","gem","archived"] },
   { id: 65696, title: "Iki ga Dekinai", note: null, tags: ["short","archived"] },
+  { id: 65750, title: "Oxygen199", note: 2.5, tags: ["music","archived"] },
+  { id: 65741, title: "Rail", note: 3, tags: ["music","archived"] },
+  { id: 65704, title: "Film Grain", note: 3, tags: ["music","archived"] },
+  { id: 65736, title: "Gaki Biwa-houshi", note: null, tags: ["short","archived"] },
+  { id: 65735, title: "PapA", note: null, tags: ["short","archived"] },
   { id: 21, title: "One Piece", note: 5, tags: ["normal episode","favorite","rank:1"] },
 ];
