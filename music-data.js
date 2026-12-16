@@ -355,5 +355,8 @@ const musicData = {
   ],
   "Naran Ratan": [
     { title: "trees etc.", note: 3, cover: "music/trees.webp", link: "https://rateyourmusic.com/release/album/naran-ratan/trees-etc/" },
+  ],
+  "Rourourourous": [
+    { title: "ひとびと", note: 3, cover: "music/ひとびと.webp", link: "https://rateyourmusic.com/release/album/%E3%83%AB%E3%83%AB%E3%83%AB%E3%83%AB%E3%82%BA/%E3%81%B2%E3%81%A8%E3%81%B3%E3%81%A8/" },
   ]
 };

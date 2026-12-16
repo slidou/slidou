@@ -1374,4 +1374,6 @@ const journalData = [
 { d: "2026-12-15", t: "anime", title: "Film Grain", img: "anime/filmgrain.jpg", note: "music" },
 { d: "2026-12-15", t: "anime", title: "Gaki Biwa-houshi", img: "anime/biwa.jpg", note: "short" },
 { d: "2026-12-15", t: "anime", title: "PapA", img: "anime/papa.jpg", note: "short" },
+{ d: "2026-12-15", t: "musique", title: "ひとびと", img: "music/ひとびと.webp", note: "première écoute" },
+{ d: "2026-12-15", t: "anime", title: "Sonny Boy", img: "anime/sonnyboy.jpg", note: "normal episode, 6/12", status: "en cours" },
 ];
