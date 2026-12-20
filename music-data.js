@@ -74,6 +74,7 @@ const musicData = {
     { title: "Maid of Honour", note: 1, cover: "music/maidofhonour.webp", link: "https://rateyourmusic.com/release/album/drake/maid-of-honour/" },
     { title: "Habibti", note: 1, cover: "music/habibti.webp", link: "https://rateyourmusic.com/release/album/drake/habibti/" },
     { title: "Certified Lover Boy", note: 3.5, cover: "music/clb.webp", link: "https://rateyourmusic.com/release/album/drake/certified-lover-boy/" },
+    { title: "Her Loss", note: 3, cover: "music/herloss.webp", link: "https://rateyourmusic.com/release/album/drake-21-savage/her-loss/", tags: ["réécoute"] },
   ],
   "Hiroshi Suzuki": [
     { title: "キャット", note: 3, cover: "music/キャット.webp", link: "https://rateyourmusic.com/release/album/%E9%88%B4%E6%9C%A8%E5%BC%98/%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88/" },
@@ -358,5 +359,14 @@ const musicData = {
   ],
   "Rourourourous": [
     { title: "ひとびと", note: 3, cover: "music/ひとびと.webp", link: "https://rateyourmusic.com/release/album/%E3%83%AB%E3%83%AB%E3%83%AB%E3%83%AB%E3%82%BA/%E3%81%B2%E3%81%A8%E3%81%B3%E3%81%A8/" },
+  ],
+  "DJ小女孩": [
+    { title: "节奏的主人", note: 4, cover: "music/节奏的主人.webp", link: "https://rateyourmusic.com/release/ep/dj%E5%B0%8F%E5%A5%B3%E5%AD%A9/%E8%8A%82%E5%A5%8F%E7%9A%84%E4%B8%BB%E4%BA%BA/", format: "ep", tags: ["réécoute"] },
+  ],
+  "Eikichi Yazawa": [
+    { title: "Goldrush", note: 3, cover: "music/goldrush.webp", link: "https://rateyourmusic.com/release/album/eikichi-yazawa/goldrush/" },
+  ],
+  "後藤まりこ": [
+    { title: "299792458", note: 2.5, cover: "music/299792458.webp", link: "https://rateyourmusic.com/release/album/%E5%BE%8C%E8%97%A4%E3%81%BE%E3%82%8A%E3%81%93/299792458/" },
   ]
 };
