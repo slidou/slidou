@@ -1380,6 +1380,7 @@ const journalData = [
 { d: "2026-12-17", t: "manga", title: "One Piece", img: "manga/onepiece.jpg", note: "1202/?", status: "en cours" },
 { d: "2026-12-17", t: "musique", title: "节奏的主人", img: "music/节奏的主人.webp", note: "première écoute" },
 { d: "2026-12-17", t: "musique", title: "节奏的主人", img: "music/节奏的主人.webp", note: "réécoute" },
+{ d: "2026-12-18", t: "jeu", title: "Cassette Beasts", img: "games/cassette.jpg", note: "j'ai vite fait commencé, on verra ce que ça donne", status: "en cours" },
 { d: "2026-12-19", t: "anime", title: "Wonderism: Kimi wo Yobu Koe", img: "anime/wonderism.jpg", note: "music" },
 { d: "2026-12-19", t: "anime", title: "Shinai naru Virus-tachi e", img: "anime/shinai.jpg", note: "short" },
 { d: "2026-12-19", t: "anime", title: "Umi Kanade Lullaby", img: "anime/kanade.jpg", note: "music" },
