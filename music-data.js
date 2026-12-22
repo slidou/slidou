@@ -368,5 +368,17 @@ const musicData = {
   ],
   "後藤まりこ": [
     { title: "299792458", note: 2.5, cover: "music/299792458.webp", link: "https://rateyourmusic.com/release/album/%E5%BE%8C%E8%97%A4%E3%81%BE%E3%82%8A%E3%81%93/299792458/" },
+  ],
+  "المصريين": [
+    { title: "موسيقي حديثة", note: 3, cover: "music/موسيقي حديثة.webp", link: "https://rateyourmusic.com/release/album/%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%8A-%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-1/" },
+  ],
+  "elliebell": [
+    { title: "Epiphanies Tore Through", note: 2.5, cover: "music/epiphanies.webp", link: "https://rateyourmusic.com/release/album/elliebell/epiphanies-tore-through/" },
+  ],
+  "Forest Spirit, Sun on Your Back": [
+    { title: "Winnowing", note: 3, cover: "music/winnowing.webp", link: "https://rateyourmusic.com/release/album/forest-spirit-sun-on-your-back/winnowing/" },
+  ],
+  "iza tkm": [
+    { title: "I Music Listen", note: 3, cover: "music/imusiclisten.webp", link: "https://rateyourmusic.com/release/album/iza-tkm/i-music-listen/" },
   ]
 };
