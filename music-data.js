@@ -261,7 +261,7 @@ const musicData = {
     { title: "Dynamite", note: 3.5, cover: "music/dynamite.webp", link: "https://rateyourmusic.com/release/album/jamiroquai/dynamite/" },
   ],
   "Huntrill": [
-    { title: "Nouvelle Trap 2", note: 3.5, cover: "music/nouvelletrap2.webp", link: "https://rateyourmusic.com/release/album/huntrill/nouvelle-trap-2/", tags: ["réécoute"] },
+    { title: "Nouvelle Trap 2", note: 3.5, cover: "music/nouvelletrap2.webp", link: "https://rateyourmusic.com/release/album/huntrill/nouvelle-trap-2/", tags: ["réécoute x2"] },
     { title: "Le bruit de la machine à billets", note: 3, cover: "music/machineàbillets.webp", link: "https://rateyourmusic.com/release/album/huntrill/le-bruit-de-la-machine-a-billets/" },
   ],
   "Laufey": [

@@ -1418,4 +1418,5 @@ const journalData = [
 { d: "2026-12-22", t: "musique", title: "Ballad of You", img: "music/balladofyou.webp", note: "première écoute" },
 { d: "2026-12-22", t: "musique", title: "Glory of the King's Hand", img: "music/gloryking.webp", note: "première écoute" },
 { d: "2026-12-22", t: "musique", title: "一張羅", img: "music/張羅.webp", note: "première écoute" },
+{ d: "2026-12-23", t: "musique", title: "Nouvelle Trap 2", img: "music/nouvelletrap2.webp", note: "réécoute à nouveau" },
 ];
