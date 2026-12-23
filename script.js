@@ -38,6 +38,128 @@ try { musique = musicData; } catch(e) { musique = {}; }
 try { journal = Array.isArray(journalData) ? journalData : []; } catch(e) { journal = []; }
 let ecransSearchQuery = '';
 
+// ── Tags de revisite : cumul, sans chronologie ajoutée ──
+const REVISIT_TAGS = { film: 're-watched', 'série': 're-watched', anime: 're-watched',
+  manga: 're-read', livre: 're-read', musique: 'réécoute', jeu: 'rejoué' };
+function parseRevisitTag(value) {
+  if (typeof value !== 'string') return null;
+  const match = /^(re-watched|re-read|réécoute|rejoué)(?:\s*[x×]\s*([1-9]\d*))?$/.exec(value.normalize('NFC').trim());
+  if (!match) return null;
+  const count = match[2] ? Number(match[2]) : 1;
+  return Number.isSafeInteger(count) && count < Number.MAX_SAFE_INTEGER ? { tag: match[1], count } : null;
+}
+function getRevisitCount(item, tag) {
+  return (Array.isArray(item.tags) ? item.tags : []).reduce((count, value) => {
+    const parsed = parseRevisitTag(value);
+    return parsed && parsed.tag === tag ? Math.max(count, parsed.count) : count;
+  }, 0);
+}
+function getFilterTags(item) {
+  return [...new Set((Array.isArray(item.tags) ? item.tags : []).map(value => {
+    const parsed = parseRevisitTag(value);
+    return parsed ? parsed.tag : value;
+  }))];
+}
+function getRevisitLabel(item, type) {
+  const count = getRevisitCount(item, REVISIT_TAGS[type]);
+  if (!count) return '';
+  const total = count + 1;
+  const words = { film: ['Revu', 'visionnages'], 'série': ['Revue', 'visionnages'], anime: ['Revu', 'visionnages'],
+    manga: ['Relu', 'lectures'], livre: ['Relu', 'lectures'],
+    musique: [item.format === 'mixtape' ? 'Réécoutée' : 'Réécouté', 'écoutes'], jeu: ['Rejoué', 'parties terminées'] }[type];
+  return words[0] + ' ' + count + ' fois · ' + total + ' ' + words[1] + ' au total';
+}
+
+// ── Consommations : totaux non datés et événements du journal restent séparés ──
+// Fonction pure, également testée avec des catalogues et journaux synthétiques.
+function createConsumptionTracker(catalog, entries) {
+  const normalize = value => String(value || '').normalize('NFC').trim().toLowerCase();
+  const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  const byType = new Map(), events = new Map();
+  catalog.forEach(record => {
+    if (!byType.has(record.type)) byType.set(record.type, []);
+    byType.get(record.type).push(record);
+    events.set(record.item, []);
+  });
+  function resolve(item, type, journalEntry) {
+    const records = byType.get(type) || [];
+    const id = journalEntry ? item.workId : item.id;
+    if (id != null) {
+      const matches = records.filter(r => String(r.item.id) === String(id));
+      return matches.length === 1 ? matches[0] : null;
+    }
+    const image = item.cover || item.img;
+    if (image) {
+      const matches = records.filter(r => (r.item.cover || r.item.img) === image);
+      if (matches.length) return matches.length === 1 ? matches[0] : null;
+    }
+    const title = normalize(item.title);
+    const matches = records.filter(r => normalize(r.item.title) === title || normalize(r.title) === title);
+    // Une image différente désigne potentiellement une autre édition/saison.
+    return matches.length === 1 && (!image || !(matches[0].item.cover || matches[0].item.img)) ? matches[0] : null;
+  }
+  function classify(entry) {
+    if (entry.status === 'en cours' || entry.status === 'abandonné') return [];
+    // Reconnaissance volontairement stricte : aucun épisode, chapitre, session,
+    // commentaire libre ou simple tag de collection ne devient une fin d'œuvre.
+    const note = normalize(entry.note);
+    const revisits = { film: ['re-watched', 'revisionnage'], 'série': ['re-watched', 'revisionnage'],
+      anime: ['re-watched', 'revisionnage'], manga: ['re-read', 'relecture'],
+      livre: ['re-read', 'relecture'], musique: ['réécoute'], jeu: ['rejoué, terminé', 'replay terminé'] };
+    const firsts = { film: 'premier visionnage', 'série': 'premier visionnage', anime: 'premier visionnage',
+      manga: 'première lecture', livre: 'première lecture', musique: 'première écoute', jeu: 'première partie terminée' };
+    if (entry.t === 'musique' && note === 'première écoute et réécoute') return ['first', 'revisit'];
+    if ((revisits[entry.t] || []).includes(note) ||
+        (['film', 'série', 'anime'].includes(entry.t) && /^re-watched, (short|short film|music|movie|special|ova|ona)$/.test(note))) return ['revisit'];
+    return note === firsts[entry.t] ? ['first'] : [];
+  }
+  const seen = new Set();
+  entries.forEach(entry => {
+    if (!validDate(entry.d)) return;
+    const record = resolve(entry, entry.t, true);
+    if (!record) return;
+    classify(entry).forEach(kind => {
+      const key = catalog.indexOf(record) + '|' + kind + '|' + entry.d;
+      if (seen.has(key)) return;
+      seen.add(key);
+      events.get(record.item).push({ date: entry.d, kind });
+    });
+  });
+  return {
+    summary(item, type) {
+      const record = catalog.find(r => r.type === type && r.item === item) || resolve(item, type, false);
+      const datedEvents = record ? events.get(record.item).slice().sort((a, b) => a.date.localeCompare(b.date)) : [];
+      const tag = REVISIT_TAGS[type];
+      const count = getRevisitCount(item, tag);
+      // Le tag est un cumul éditorial : jamais additionné au journal.
+      // Les événements datés restent séparés pour un futur bilan.
+      const knownRevisits = datedEvents.filter(e => e.kind === 'revisit').length;
+      const revisits = count || knownRevisits;
+      return { total: revisits ? revisits + 1 : datedEvents.length ? 1 : 0,
+        revisits, atLeast: !count, datedEvents };
+    }
+  };
+}
+
+let consumptionTracker, consumptionJournal;
+function getConsumptionSummary(item, type) {
+  if (!consumptionTracker || consumptionJournal !== journal) {
+    const catalog = [];
+    const add = (data, type) => {
+      if (Array.isArray(data)) data.forEach(item => catalog.push({ item, type }));
+      else Object.keys(data || {}).forEach(group => data[group].forEach(item => catalog.push({ item, type,
+        title: type === 'série' ? group.replace(' [completed]', '') + ' — ' + item.title : item.title })));
+    };
+    add(books, 'livre'); add(films, 'film'); add(series, 'série'); add(games, 'jeu'); add(musique, 'musique');
+    if (typeof animeList !== 'undefined') add(animeList, 'anime');
+    if (typeof mangaData !== 'undefined') add(mangaData, 'manga');
+    consumptionTracker = createConsumptionTracker(catalog, journal);
+    consumptionJournal = journal;
+  }
+  return consumptionTracker.summary(item, type);
+}
+
 // ── Tri utilitaire ──
 function sortDataKeys(data) {
   return Object.keys(data).sort(function(a, b) {
@@ -97,20 +219,17 @@ function getMusicFormatBadge(item) {
 }
 
 // ── Helper pour les badges de Collection (Archived, Bought, Re-watch/read) ──
-function getCollectionBadges(item) {
+function getCollectionBadges(item, type) {
   let badges = '';
-  // On vérifie tous les tags possibles de re-conso — le title reprend le tag exact
-  // (re-read sur un livre ≠ re-watched sur un film, réécoute sur un album, rejoué sur un jeu)
-  const rewatchTag = item.tags
-    ? ['re-watched', 're-read', 'réécoute', 'rejoué'].find(function(t) { return item.tags.indexOf(t) !== -1; })
-    : null;
+  const revisitLabel = getRevisitLabel(item, type);
+  const rewatchTag = revisitLabel !== '';
   const hasBought = item.tags && item.tags.indexOf('bought') !== -1;
   const hasAr = item.tags && item.tags.indexOf('archived') !== -1;
 
   if (rewatchTag || hasBought || hasAr) {
     badges = '<div class="anime-badges">';
     // L'icône de re-conso (la petite flèche qui tourne)
-    if (rewatchTag) badges += '<span class="anime-badge" title="' + rewatchTag + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>';
+    if (rewatchTag) badges += '<button type="button" class="anime-badge revisit-trigger" aria-label="' + escapeHtml(revisitLabel) + '" aria-expanded="false" data-revisit-label="' + escapeHtml(revisitLabel) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>';
     // L'icône archived (le petit livre)
     if (hasAr) badges += '<span class="anime-badge" title="archived"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a9 9 0 0 1 9 9z"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="9" x2="13" y2="9"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span>';
     // L'icône bought (le petit sac)
@@ -119,6 +238,81 @@ function getCollectionBadges(item) {
   }
   return badges;
 }
+
+// Une infobulle commune, hors des liens et des cartes qui peuvent être transformées.
+// Les boutons sont frères du lien couvrant la fiche (voir separateReviewLink).
+(function setupRevisitTooltip() {
+  const tip = document.createElement('div');
+  tip.id = 'revisit-tooltip';
+  tip.className = 'revisit-tooltip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  let trigger = null, pinned = false, dismissed = null, leaveTimer;
+  function hide() {
+    clearTimeout(leaveTimer);
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.removeAttribute('aria-describedby');
+    }
+    tip.hidden = true;
+    trigger = null;
+    pinned = false;
+  }
+  function show(button) {
+    clearTimeout(leaveTimer);
+    if (dismissed === button) return;
+    if (trigger !== button) hide();
+    trigger = button;
+    tip.textContent = button.dataset.revisitLabel;
+    tip.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    button.setAttribute('aria-describedby', tip.id);
+    const r = button.getBoundingClientRect();
+    const width = tip.offsetWidth, height = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - width - 8, r.left + r.width / 2 - width / 2)) + 'px';
+    const below = r.bottom + 8;
+    tip.style.top = Math.max(8, below + height <= window.innerHeight - 8 ? below : r.top - height - 8) + 'px';
+  }
+  document.addEventListener('click', function(e) {
+    const button = e.target.closest('.revisit-trigger');
+    if (button) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (trigger === button && pinned) { dismissed = button; hide(); }
+      else { dismissed = null; show(button); pinned = true; }
+    } else if (!tip.contains(e.target)) { dismissed = null; hide(); }
+  });
+  document.addEventListener('focusin', function(e) {
+    if (e.target.matches('.revisit-trigger')) { dismissed = null; show(e.target); }
+  });
+  document.addEventListener('focusout', function(e) {
+    if (e.target === trigger || e.target === dismissed) { dismissed = null; hide(); }
+  });
+  document.addEventListener('pointerover', function(e) {
+    const button = e.target.closest('.revisit-trigger');
+    if (button && !pinned && window.matchMedia('(hover: hover)').matches) show(button);
+  });
+  document.addEventListener('pointerout', function(e) {
+    const button = e.target.closest('.revisit-trigger');
+    if (button && !button.contains(e.relatedTarget) && !tip.contains(e.relatedTarget)) {
+      if (dismissed === button) dismissed = null;
+      if (!pinned && document.activeElement !== button) leaveTimer = setTimeout(hide, 180);
+    }
+  });
+  tip.addEventListener('pointerenter', function() { clearTimeout(leaveTimer); });
+  tip.addEventListener('pointerleave', function(e) {
+    if (!pinned && trigger !== document.activeElement && !(trigger && trigger.contains(e.relatedTarget))) hide();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && trigger) { dismissed = trigger; hide(); }
+  });
+  window.addEventListener('resize', hide);
+  document.addEventListener('scroll', hide, true);
+  // Une navigation ou un filtre peut supprimer le bouton focalisé sans focusout.
+  new MutationObserver(function() { if (trigger && !trigger.isConnected) hide(); })
+    .observe(document.body, { childList: true, subtree: true });
+})();
 
 // ── Helper pour le badge Intégrale ──
 // role=button + tabindex + aria-expanded : les titres de créateurs se replient au clavier aussi
@@ -391,10 +585,10 @@ function filterData(data, query) {
 // (cover 404 → placeholder .book-cover-ph via coverImgFallback, comme anime/manga)
 const BOOK_PLACEHOLDER = '<div class="book-cover-ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>';
 
-// Lien couvrant la carte et bouton review frères : deux cibles natives distinctes.
+// Lien couvrant la carte, review et icône de revisite : cibles natives distinctes.
 function separateReviewLink(card) {
   const review = card.querySelector('.review-btn');
-  if (!review) return card;
+  if (!review && !card.querySelector('.revisit-trigger')) return card;
   const wrapper = document.createElement('div');
   for (const attr of card.attributes) {
     if (!['href', 'target', 'rel'].includes(attr.name)) wrapper.setAttribute(attr.name, attr.value);
@@ -406,7 +600,7 @@ function separateReviewLink(card) {
   link.rel = card.rel;
   const title = card.querySelector('.book-title').textContent;
   link.setAttribute('aria-label', title);
-  review.setAttribute('aria-label', 'lire la review de ' + title);
+  if (review) review.setAttribute('aria-label', 'lire la review de ' + title);
   wrapper.appendChild(link);
   while (card.firstChild) wrapper.appendChild(card.firstChild);
   return wrapper;
@@ -423,7 +617,7 @@ function buildBookCard(book) {
   const reviewHtml = book.review ? '<button class="review-btn">review</button><span class="review-data" style="display:none">' + escapeHtml(book.review) + '</span>' : '';
 
   card.innerHTML = '<img loading="lazy" src="' + escapeHtml(book.cover) + '" alt="' + escapeHtml(book.title) + '" data-ph="' + encodeURIComponent(BOOK_PLACEHOLDER) + '" onerror="coverImgFallback(this)">'
-    + getCollectionBadges(book)
+    + getCollectionBadges(book, 'livre')
     + '<div class="book-title">' + escapeHtml(book.title) + '</div>'
     + starsHtml
     + getOldNote(book)
@@ -442,14 +636,14 @@ function buildFilmCard(movie) {
   card.href = movie.link;
   card.target = '_blank';
   card.rel = 'noopener';
-  card.className = 'book-card' + (movie.tags && movie.tags.indexOf('coup de coeur') !== -1 ? ' coup-de-coeur-card' : '');
+  card.className = 'book-card' + (movie.tags && getFilterTags(movie).indexOf('coup de coeur') !== -1 ? ' coup-de-coeur-card' : '');
 
   const starsHtml = movie.note !== null ? '<div class="book-meta">' + getStars(movie.note) + '</div>' : '';
   const reviewHtml = movie.review ? '<button class="review-btn">review</button><span class="review-data" style="display:none">' + escapeHtml(movie.review) + '</span>' : '';
 
   card.innerHTML = '<img loading="lazy" src="' + escapeHtml(movie.cover) + '" alt="' + escapeHtml(movie.title) + '" data-ph="' + encodeURIComponent(FILM_PLACEHOLDER) + '" onerror="coverImgFallback(this)">'
     + getFilmFormatBadge(movie)
-    + getCollectionBadges(movie)
+    + getCollectionBadges(movie, 'film')
     + '<div class="book-title">' + escapeHtml(movie.title) + '</div>'
     + starsHtml
     + getOldNote(movie)
@@ -462,7 +656,7 @@ function buildSeasonCard(season, showName, compositeTitle) {
   card.href = season.link;
   card.target = '_blank';
   card.rel = 'noopener';
-  card.className = 'book-card' + (season.tags && season.tags.indexOf('coup de coeur') !== -1 ? ' coup-de-coeur-card' : '');
+  card.className = 'book-card' + (season.tags && getFilterTags(season).indexOf('coup de coeur') !== -1 ? ' coup-de-coeur-card' : '');
 
   // v29 (S4) : « Breaking Bad — Saison 1 » — utile en vue plate (tri), où « Saison 1 » seul est anonyme
   const fullTitle = showName.replace(' [completed]', '') + ' — ' + season.title;
@@ -470,7 +664,7 @@ function buildSeasonCard(season, showName, compositeTitle) {
   const reviewHtml = season.review ? '<button class="review-btn">review</button><span class="review-data" style="display:none">' + escapeHtml(season.review) + '</span>' : '';
 
   card.innerHTML = '<img loading="lazy" src="' + escapeHtml(season.cover) + '" alt="' + escapeHtml(fullTitle) + '" data-ph="' + encodeURIComponent(SERIE_PLACEHOLDER) + '" onerror="coverImgFallback(this)">'
-    + getCollectionBadges(season)
+    + getCollectionBadges(season, 'série')
     + '<div class="book-title">' + escapeHtml(compositeTitle ? fullTitle : season.title) + '</div>'
     + starsHtml
     + getOldNote(season)
@@ -492,7 +686,7 @@ function generateBibliography(data = books, isSearch = false) {
     for (const aut in books) {
       books[aut].forEach(function(b) {
         if (b.review) hasReview = true;
-        if (b.tags) b.tags.forEach(function(t) { if (collCounts[t] !== undefined) collCounts[t]++; });
+        if (b.tags) getFilterTags(b).forEach(function(t) { if (collCounts[t] !== undefined) collCounts[t]++; });
       });
     }
     const topRow = document.createElement('div');
@@ -545,7 +739,7 @@ function generateBibliography(data = books, isSearch = false) {
     for (const a in books) {
       books[a].forEach(function(b) {
         totalB++;
-        if (b.tags && b.tags.indexOf('re-read') !== -1) rereadCount++;
+        if (b.tags && getFilterTags(b).indexOf('re-read') !== -1) rereadCount++;
       });
     }
     if (totalB > 0) {
@@ -558,7 +752,7 @@ function generateBibliography(data = books, isSearch = false) {
     const filteredBiblio = {};
     for (const auth in data) {
       const validBooks = data[auth].filter(function(b) {
-        return b.tags && biblioCollectionFilters.some(function(t) { return b.tags.indexOf(t) !== -1; });
+        return b.tags && biblioCollectionFilters.some(function(t) { return getFilterTags(b).indexOf(t) !== -1; });
       });
       if (validBooks.length > 0) filteredBiblio[auth] = validBooks;
     }
@@ -874,7 +1068,7 @@ function generateFilms(data = films, isSearch = false) {
     const fGenreCounts = { 'documentaire': 0 };
     for (const dG in films) {
       films[dG].forEach(function(mG) {
-        if (mG.tags) mG.tags.forEach(function(t) { if (fGenreCounts[t] !== undefined) fGenreCounts[t]++; });
+        if (mG.tags) getFilterTags(mG).forEach(function(t) { if (fGenreCounts[t] !== undefined) fGenreCounts[t]++; });
       });
     }
     const fGenreSection = document.createElement('div'); fGenreSection.className = 'anime-tag-section';
@@ -896,7 +1090,7 @@ function generateFilms(data = films, isSearch = false) {
     const fCollCounts = { 're-watched': 0, 'archived': 0, 'bought': 0 };
     for (const d in films) {
       films[d].forEach(function(m) {
-        if (m.tags) m.tags.forEach(function(t) { if (fCollCounts[t] !== undefined) fCollCounts[t]++; });
+        if (m.tags) getFilterTags(m).forEach(function(t) { if (fCollCounts[t] !== undefined) fCollCounts[t]++; });
       });
     }
     const fCollSection = document.createElement('div'); fCollSection.className = 'anime-tag-section';
@@ -918,7 +1112,7 @@ function generateFilms(data = films, isSearch = false) {
     const fQualCounts = { 'coup de coeur': 0 };
     for (const d2 in films) {
       films[d2].forEach(function(m2) {
-        if (m2.tags) m2.tags.forEach(function(t) { if (fQualCounts[t] !== undefined) fQualCounts[t]++; });
+        if (m2.tags) getFilterTags(m2).forEach(function(t) { if (fQualCounts[t] !== undefined) fQualCounts[t]++; });
       });
     }
     const fQualSection = document.createElement('div'); fQualSection.className = 'anime-tag-section';
@@ -943,7 +1137,7 @@ function generateFilms(data = films, isSearch = false) {
       const validMovies = data[director].filter(function(movie) {
         const isShort = movie.tags && movie.tags.indexOf('court métrage') !== -1;
         const fmtOk = filmsFormatFilters.length === 0 || filmsFormatFilters.some(function(f) { return f === 'court' ? isShort : !isShort; });
-        const collOk = filmsCollectionFilters.length === 0 || (movie.tags && filmsCollectionFilters.some(function(t) { return movie.tags.indexOf(t) !== -1; }));
+        const collOk = filmsCollectionFilters.length === 0 || (movie.tags && filmsCollectionFilters.some(function(t) { return getFilterTags(movie).indexOf(t) !== -1; }));
         return fmtOk && collOk;
       });
       if (validMovies.length > 0) filteredData[director] = validMovies;
@@ -957,7 +1151,7 @@ function generateFilms(data = films, isSearch = false) {
 
   const sBase = filterData(series, ecransSearchQuery); // la part séries du compteur doit tenir compte de la recherche
   const sCount = Object.values(sBase).reduce(function(acc, arr) {
-    return acc + (seriesCollectionFilters.length ? arr.filter(function(s) { return s.tags && seriesCollectionFilters.some(function(t) { return s.tags.indexOf(t) !== -1; }); }).length : arr.length);
+    return acc + (seriesCollectionFilters.length ? arr.filter(function(s) { return s.tags && seriesCollectionFilters.some(function(t) { return getFilterTags(s).indexOf(t) !== -1; }); }).length : arr.length);
   }, 0);
   setEcransCounter(fCount, sCount, isFilt, isSearch || seriesCollectionFilters.length);
 
@@ -967,7 +1161,7 @@ function generateFilms(data = films, isSearch = false) {
     for (const dir in films) {
       films[dir].forEach(function(m) {
         fTotal++;
-        if (m.tags && m.tags.indexOf('re-watched') !== -1) fRewatchCount++;
+        if (m.tags && getFilterTags(m).indexOf('re-watched') !== -1) fRewatchCount++;
       });
     }
     if (fTotal > 0) {
@@ -1030,7 +1224,7 @@ function generateSeries(data = series, isSearch = false) {
     const sCollCounts = { 're-watched': 0, 'archived': 0 };
     for (const show in series) {
       series[show].forEach(function(s) {
-        if (s.tags) s.tags.forEach(function(t) { if (sCollCounts[t] !== undefined) sCollCounts[t]++; });
+        if (s.tags) getFilterTags(s).forEach(function(t) { if (sCollCounts[t] !== undefined) sCollCounts[t]++; });
       });
     }
     const sTopRow = document.createElement('div');
@@ -1065,7 +1259,7 @@ function generateSeries(data = series, isSearch = false) {
     const sQualCounts = { 'coup de coeur': 0 };
     for (const sh2 in series) {
       series[sh2].forEach(function(s2) {
-        if (s2.tags) s2.tags.forEach(function(t) { if (sQualCounts[t] !== undefined) sQualCounts[t]++; });
+        if (s2.tags) getFilterTags(s2).forEach(function(t) { if (sQualCounts[t] !== undefined) sQualCounts[t]++; });
       });
     }
     const sQualSection = document.createElement('div'); sQualSection.className = 'anime-tag-section';
@@ -1090,7 +1284,7 @@ function generateSeries(data = series, isSearch = false) {
     for (const sh in series) {
       series[sh].forEach(function(s) {
         sTotal++;
-        if (s.tags && s.tags.indexOf('re-watched') !== -1) sRewatchCount++;
+        if (s.tags && getFilterTags(s).indexOf('re-watched') !== -1) sRewatchCount++;
       });
     }
     if (sTotal > 0) {
@@ -1103,7 +1297,7 @@ function generateSeries(data = series, isSearch = false) {
     const filteredSeriesData = {};
     for (const showKey in data) {
       const validSeasons = data[showKey].filter(function(season) {
-        return season.tags && seriesCollectionFilters.some(function(t) { return season.tags.indexOf(t) !== -1; });
+        return season.tags && seriesCollectionFilters.some(function(t) { return getFilterTags(season).indexOf(t) !== -1; });
       });
       if (validSeasons.length > 0) filteredSeriesData[showKey] = validSeasons;
     }
@@ -1120,7 +1314,7 @@ function generateSeries(data = series, isSearch = false) {
     return acc + (filmsFormatFilters.length || filmsCollectionFilters.length ? arr.filter(function(m) {
       const isShort = m.tags && m.tags.indexOf('court métrage') !== -1;
       const fmtOk = filmsFormatFilters.length === 0 || filmsFormatFilters.some(function(f) { return f === 'court' ? isShort : !isShort; });
-      const collOk = filmsCollectionFilters.length === 0 || (m.tags && filmsCollectionFilters.some(function(t) { return m.tags.indexOf(t) !== -1; }));
+      const collOk = filmsCollectionFilters.length === 0 || (m.tags && filmsCollectionFilters.some(function(t) { return getFilterTags(m).indexOf(t) !== -1; }));
       return fmtOk && collOk;
     }).length : arr.length);
   }, 0);
@@ -1187,7 +1381,7 @@ function buildGameCard(game) {
   const reviewHtml = game.review ? '<button class="review-btn">review</button><span class="review-data" style="display:none">' + escapeHtml(game.review) + '</span>' : '';
 
   card.innerHTML = '<img loading="lazy" src="' + escapeHtml(game.cover) + '" alt="' + escapeHtml(game.title) + '">'
-    + getCollectionBadges(game)
+    + getCollectionBadges(game, 'jeu')
     + '<div class="book-title">' + escapeHtml(game.title) + '</div>'
     + starsHtml
     + getOldNote(game)
@@ -1204,7 +1398,7 @@ function generateGames(data = games, isSearch = false) {
     gF.innerHTML = '';
     const gCollCounts = { 'rejoué': 0, 'archived': 0 };
     games.forEach(function(g) {
-      if (g.tags) g.tags.forEach(function(t) { if (gCollCounts[t] !== undefined) gCollCounts[t]++; });
+      if (g.tags) getFilterTags(g).forEach(function(t) { if (gCollCounts[t] !== undefined) gCollCounts[t]++; });
     });
     // v33 (S3) : purge silencieuse des tags fantômes — un chip mémorisé qui n'existe plus dans
     // les données laisserait un filtre invisible actif (le chip n'est plus rendu) jusqu'au clic
@@ -1254,7 +1448,7 @@ function generateGames(data = games, isSearch = false) {
   if (gBar) {
     let gReplayCount = 0; const gTotal = games.length;
     games.forEach(function(g) {
-      if (g.tags && g.tags.indexOf('rejoué') !== -1) gReplayCount++;
+      if (g.tags && getFilterTags(g).indexOf('rejoué') !== -1) gReplayCount++;
     });
     if (gTotal > 0) {
       const gPct = (gReplayCount / gTotal * 100).toFixed(1);
@@ -1265,7 +1459,7 @@ function generateGames(data = games, isSearch = false) {
   // Application du filtre
   if (jeuxCollectionFilters.length) {
     data = data.filter(function(g) {
-      return g.tags && jeuxCollectionFilters.some(function(t) { return g.tags.indexOf(t) !== -1; });
+      return g.tags && jeuxCollectionFilters.some(function(t) { return getFilterTags(g).indexOf(t) !== -1; });
     });
   }
 
@@ -1376,7 +1570,7 @@ function buildMusicCard(album) {
 
   card.innerHTML = '<img loading="lazy" src="' + escapeHtml(album.cover) + '" alt="' + escapeHtml(album.title) + '">'
     + getMusicFormatBadge(album)
-    + getCollectionBadges(album)
+    + getCollectionBadges(album, 'musique')
     + '<div class="book-title">' + escapeHtml(album.title) + '</div>'
     + starsHtml
     + getOldNote(album)
@@ -1402,7 +1596,7 @@ function generateMusique(data = musique, isSearch = false) {
   const mCollCounts = { 'réécoute': 0, 'archived': 0, 'bought': 0 };
   for (const art in musique) {
     musique[art].forEach(function(m) {
-      if (m.tags) m.tags.forEach(function(t) { if (mCollCounts[t] !== undefined) mCollCounts[t]++; });
+      if (m.tags) getFilterTags(m).forEach(function(t) { if (mCollCounts[t] !== undefined) mCollCounts[t]++; });
     });
   }
   const purgedFormats = musiqueFormatFilters.filter(function(f) { return formatCounts[f] > 0; });
@@ -1492,7 +1686,7 @@ function generateMusique(data = musique, isSearch = false) {
       const validAlbums = data[artist].filter(function(album) {
         const fmt = album.format ? album.format.toLowerCase() : 'album';
         const fmtOk = musiqueFormatFilters.length === 0 || musiqueFormatFilters.indexOf(fmt) !== -1;
-        const collOk = musiqueCollectionFilters.length === 0 || (album.tags && musiqueCollectionFilters.some(function(t) { return album.tags.indexOf(t) !== -1; }));
+        const collOk = musiqueCollectionFilters.length === 0 || (album.tags && musiqueCollectionFilters.some(function(t) { return getFilterTags(album).indexOf(t) !== -1; }));
         return fmtOk && collOk;
       });
       if (validAlbums.length > 0) filteredData[artist] = validAlbums;
@@ -1522,7 +1716,7 @@ function generateMusique(data = musique, isSearch = false) {
     for (const artist in musique) {
       musique[artist].forEach(function(album) {
         globalTotal++;
-        if (album.tags && album.tags.indexOf('réécoute') !== -1) globalRelisten++;
+        if (album.tags && getFilterTags(album).indexOf('réécoute') !== -1) globalRelisten++;
       });
     }
     
@@ -3088,7 +3282,7 @@ function generateAnime() {
   }
   // v30 (A3) : l'écriture du compteur ici était morte — applyAnimeFilter (appelé plus bas) le réécrit dans ses 4 états
 
-  const rewatches = animeList.filter(function(a) { return a.tags.indexOf('re-watched') !== -1; }).length;
+  const rewatches = animeList.filter(function(a) { return getFilterTags(a).indexOf('re-watched') !== -1; }).length;
   const pct = animeList.length ? (rewatches / animeList.length * 100).toFixed(1) : 0;
   const barHtml = '<div class="project-bar"><span class="project-label">projet revisionnage : ' + rewatches + ' / ' + animeList.length + ' (' + pct + '%)</span><div class="project-track"><div class="project-fill" style="width:' + pct + '%"></div></div></div>';
   document.getElementById('anime-project-bar').innerHTML = barHtml;
@@ -3144,7 +3338,7 @@ function generateAnime() {
   animeList.forEach(function(a) {
     const hasHentai = a.tags.indexOf('hentai') !== -1;
     const hasCommercial = a.tags.indexOf('commercial') !== -1;
-    a.tags.forEach(function(t) {
+    getFilterTags(a).forEach(function(t) {
       if (TAG_BLACKLIST.indexOf(t) !== -1 || t.indexOf('rank:') === 0) return;
       if (hasHentai && (t === 'normal episode' || t === 'short episode')) return;
       if (hasCommercial && (t === 'short' || t === 'music' || t === 'short episode')) return;
@@ -3339,7 +3533,7 @@ function renderAnimeBatch() {
 
     // v30 (A2) : getCollectionBadges (motif v28 unique) remplace le bloc inline —
     // les 3 SVG re-watched/archived/bought y étaient reconstruits mot pour mot à l'identique
-    const badges = getCollectionBadges(a);
+    const badges = getCollectionBadges(a, 'anime');
 
     // v30 (A4) : l'inline de style est supprimé — le CSS .anime-card img porte exactement ces valeurs
     // et le cover-stack (v22) l'écrase de toute façon : l'inline était du code mort depuis v22
@@ -3454,7 +3648,7 @@ function toggleArr(arr, val) {
 }
 // Éligibilité d'une œuvre à un chip (règles auteur conservées du filtre mono)
 function animeMatchesTag(a, tag) {
-  if (a.tags.indexOf(tag) === -1) return false;
+  if (getFilterTags(a).indexOf(tag) === -1) return false;
   if (tag === 'normal episode' || tag === 'short episode') {
     if (a.tags.indexOf('hentai') !== -1) return false;
   }
@@ -3464,7 +3658,7 @@ function animeMatchesTag(a, tag) {
   return true;
 }
 function mangaMatchesTag(m, tag) {
-  if (m.tags.indexOf(tag) === -1) return false;
+  if (getFilterTags(m).indexOf(tag) === -1) return false;
   if (tag === 'one-shot' && m.tags.indexOf('hentai') !== -1) return false;
   return true;
 }
@@ -3542,7 +3736,7 @@ function buildMangaCard(m) {
   const phManga = '<div class="manga-placeholder anime-placeholder" style="--hue:' + hue + '"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>';
 
   card.innerHTML = '<img loading="lazy" src="' + escapeHtml(coverSrc('manga', m.id, m.title, m.img)) + '" alt="" class="manga-img-render" data-ph="' + encodeURIComponent(phManga) + '" onerror="coverImgFallback(this)">'
-    + getCollectionBadges(m)
+    + getCollectionBadges(m, 'manga')
     + '<div class="book-title">' + escapeHtml(m.title) + '</div>'
     + starsHtml
     + getOldNote(m)
@@ -3562,7 +3756,7 @@ function generateManga() {
   let rereads = 0;
   for (const a in mangaData) {
 mangaData[a].forEach(function(m) {
-    if (m.tags && m.tags.indexOf('re-read') !== -1) {
+    if (m.tags && getFilterTags(m).indexOf('re-read') !== -1) {
         rereads++;
     }
 });
@@ -3639,7 +3833,7 @@ mangaData[a].forEach(function(m) {
   for (const a in mangaData) {
     mangaData[a].forEach(function(m) {
       const isHentai = m.tags.indexOf('hentai') !== -1;
-      m.tags.forEach(function(t) {
+      getFilterTags(m).forEach(function(t) {
         if (t === 'one-shot' && isHentai) return;
         mangaTagCount[t] = (mangaTagCount[t] || 0) + 1;
       });

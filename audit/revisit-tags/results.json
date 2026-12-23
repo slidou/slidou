@@ -1,0 +1,2433 @@
+{
+  "checks": [
+    {
+      "name": "navigation données existantes bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible bibliographie 390 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran bibliographie 390 light",
+      "ok": true,
+      "details": {
+        "x": 38.4375,
+        "y": 777.34375,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible ecrans 390 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran ecrans 390 light",
+      "ok": true,
+      "details": {
+        "x": 123.046875,
+        "y": 724.1875,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre series 390 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches series 390 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent series 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée series 390 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible series 390 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible series 390 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre series 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran series 390 light",
+      "ok": true,
+      "details": {
+        "x": 120.046875,
+        "y": 621.1875,
+        "width": 215.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien series 390 light",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme series 390 light",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre series 390 light",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme series 390 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme series 390 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre series 390 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme series 390 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif series 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique series 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs series 390 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée series 390 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible jeux 390 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran jeux 390 light",
+      "ok": true,
+      "details": {
+        "x": 119.796875,
+        "y": 458.84375,
+        "width": 247.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible musique 390 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran musique 390 light",
+      "ok": true,
+      "details": {
+        "x": 122.046875,
+        "y": 612.34375,
+        "width": 210.796875,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible anime 390 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran anime 390 light",
+      "ok": true,
+      "details": {
+        "x": 26.9375,
+        "y": 456.4375,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible manga 390 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran manga 390 light",
+      "ok": true,
+      "details": {
+        "x": 38.4375,
+        "y": 533.34375,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "thème conservé 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible bibliographie 390 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran bibliographie 390 dark",
+      "ok": true,
+      "details": {
+        "x": 38.4375,
+        "y": 777.34375,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible ecrans 390 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran ecrans 390 dark",
+      "ok": true,
+      "details": {
+        "x": 123.046875,
+        "y": 724.1875,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible series 390 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran series 390 dark",
+      "ok": true,
+      "details": {
+        "x": 120.046875,
+        "y": 621.1875,
+        "width": 215.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée series 390 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible jeux 390 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran jeux 390 dark",
+      "ok": true,
+      "details": {
+        "x": 119.796875,
+        "y": 458.84375,
+        "width": 247.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible musique 390 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran musique 390 dark",
+      "ok": true,
+      "details": {
+        "x": 122.046875,
+        "y": 612.34375,
+        "width": 210.796875,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible anime 390 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran anime 390 dark",
+      "ok": true,
+      "details": {
+        "x": 26.9375,
+        "y": 456.4375,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible manga 390 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran manga 390 dark",
+      "ok": true,
+      "details": {
+        "x": 38.4375,
+        "y": 533.34375,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "second appui ferme manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "nouvel appui ouvre manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "appui ailleurs ferme manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "thème conservé 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible bibliographie 1440 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran bibliographie 1440 light",
+      "ok": true,
+      "details": {
+        "x": 574.796875,
+        "y": 619.65625,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible ecrans 1440 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran ecrans 1440 light",
+      "ok": true,
+      "details": {
+        "x": 538.046875,
+        "y": 591.53125,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible series 1440 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran series 1440 light",
+      "ok": true,
+      "details": {
+        "x": 535.046875,
+        "y": 519.53125,
+        "width": 215.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée series 1440 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible jeux 1440 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran jeux 1440 light",
+      "ok": true,
+      "details": {
+        "x": 514.796875,
+        "y": 347.1875,
+        "width": 247.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible musique 1440 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran musique 1440 light",
+      "ok": true,
+      "details": {
+        "x": 547.046875,
+        "y": 683.6875,
+        "width": 210.796875,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible anime 1440 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran anime 1440 light",
+      "ok": true,
+      "details": {
+        "x": 562.296875,
+        "y": 352.78125,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "trois fiches manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible manga 1440 light",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran manga 1440 light",
+      "ok": true,
+      "details": {
+        "x": 574.796875,
+        "y": 444.65625,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "Espace referme manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "review conservée manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "thème conservé 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation données existantes manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible bibliographie 1440 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran bibliographie 1440 dark",
+      "ok": true,
+      "details": {
+        "x": 574.796875,
+        "y": 619.65625,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible ecrans 1440 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran ecrans 1440 dark",
+      "ok": true,
+      "details": {
+        "x": 538.046875,
+        "y": 591.53125,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible series 1440 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran series 1440 dark",
+      "ok": true,
+      "details": {
+        "x": 535.046875,
+        "y": 519.53125,
+        "width": 215.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée series 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible jeux 1440 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran jeux 1440 dark",
+      "ok": true,
+      "details": {
+        "x": 514.796875,
+        "y": 347.1875,
+        "width": 247.453125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible musique 1440 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran musique 1440 dark",
+      "ok": true,
+      "details": {
+        "x": 547.046875,
+        "y": 683.6875,
+        "width": 210.796875,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible anime 1440 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran anime 1440 dark",
+      "ok": true,
+      "details": {
+        "x": 562.296875,
+        "y": 352.78125,
+        "width": 208.78125,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "progression par œuvre manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "trois fiches manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "deux icônes sans texte permanent manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle cumulée manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "ancien tag compatible manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "mini-icône 18px accessible manga 1440 dark",
+      "ok": true,
+      "details": {
+        "width": 18,
+        "height": 18,
+        "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 4 23 10 17 10\"></polyline><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>",
+        "tab": 0
+      }
+    },
+    {
+      "name": "appui ou survol ouvre manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "infobulle dans écran manga 1440 dark",
+      "ok": true,
+      "details": {
+        "x": 574.796875,
+        "y": 444.65625,
+        "width": 184.09375,
+        "height": 36
+      }
+    },
+    {
+      "name": "aucune ouverture du lien manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Échap ferme manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Entrée ouvre manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "Espace referme manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "focus clavier natif manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre de base unique manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "filtre inclut multiplicateurs manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "review conservée manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "thème conservé 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "aucune erreur JS",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "données protégées inchangées",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "protectedHashes": {
+    "anime-data.js": "c030f7259e2cc1727d280c0b7a2543f55196947bf39cc948dc63c3cae8a98f2f",
+    "books-data.js": "1247e819840fa17901b960106729081512ad23391fb074e28278cde0466addea",
+    "films-data.js": "e91e6090d40899f9814d271fe5309fef13c43366bd076ff57f938495793f84ee",
+    "games-data.js": "cd291d2fc057652de7e2389218613eb92ccc8dadfba4ab624995ba3fc86a1d23",
+    "journal-data.js": "1bbbe0f7a858720b1f1cdaa8113d2fa1d6136876fdfe716a77f18e906b54d302",
+    "manga-data.js": "c3045b864485bf1c59144725a241bb22f5c3ea82430a505426cb83e884ac243c",
+    "music-data.js": "a2769b642cfd495647d6d52432c7ebc67d68fc7c6f9d6a32ae685cc80ae8da90",
+    "player-data.js": "03b62f7930af644e355f742316a50d7acf2255f5dd38fb5fc05ea6cc451281b1",
+    "series-data.js": "9812d35dd837ba3325d69c5f7b493026d9b2db69ed98616b2c5f2728a5602597"
+  }
+}

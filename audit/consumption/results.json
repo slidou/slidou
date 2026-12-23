@@ -1,0 +1,425 @@
+{
+  "checks": [
+    {
+      "name": "navigation bibliographie 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation ecrans 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation jeux 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation musique 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation anime 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation manga 390 light",
+      "ok": true
+    },
+    {
+      "name": "libellés sept catégories 390 light",
+      "ok": true,
+      "details": {
+        "labels": [
+          "Lu 4 fois",
+          "Vu 4 fois",
+          "Vu 4 fois",
+          "Terminé 4 fois",
+          "Écouté 4 fois",
+          "Lu 4 fois",
+          "Vu 4 fois"
+        ],
+        "hidden": true,
+        "topWorks": true,
+        "minimumWorks": true
+      }
+    },
+    {
+      "name": "compteur unique masqué et favoris 390 light",
+      "ok": true
+    },
+    {
+      "name": "minimum du journal affiché 390 light",
+      "ok": true
+    },
+    {
+      "name": "compteurs sans débordement 390 light",
+      "ok": true,
+      "details": [
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        }
+      ]
+    },
+    {
+      "name": "couleur secondaire du thème 390 light",
+      "ok": true
+    },
+    {
+      "name": "thème appliqué 390 light",
+      "ok": true
+    },
+    {
+      "name": "navigation bibliographie 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation ecrans 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation jeux 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation musique 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation anime 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation manga 390 dark",
+      "ok": true
+    },
+    {
+      "name": "libellés sept catégories 390 dark",
+      "ok": true,
+      "details": {
+        "labels": [
+          "Lu 4 fois",
+          "Vu 4 fois",
+          "Vu 4 fois",
+          "Terminé 4 fois",
+          "Écouté 4 fois",
+          "Lu 4 fois",
+          "Vu 4 fois"
+        ],
+        "hidden": true,
+        "topWorks": true,
+        "minimumWorks": true
+      }
+    },
+    {
+      "name": "compteur unique masqué et favoris 390 dark",
+      "ok": true
+    },
+    {
+      "name": "minimum du journal affiché 390 dark",
+      "ok": true
+    },
+    {
+      "name": "compteurs sans débordement 390 dark",
+      "ok": true,
+      "details": [
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        }
+      ]
+    },
+    {
+      "name": "couleur secondaire du thème 390 dark",
+      "ok": true
+    },
+    {
+      "name": "thème appliqué 390 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation bibliographie 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation ecrans 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation jeux 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation musique 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation anime 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation manga 1440 light",
+      "ok": true
+    },
+    {
+      "name": "libellés sept catégories 1440 light",
+      "ok": true,
+      "details": {
+        "labels": [
+          "Lu 4 fois",
+          "Vu 4 fois",
+          "Vu 4 fois",
+          "Terminé 4 fois",
+          "Écouté 4 fois",
+          "Lu 4 fois",
+          "Vu 4 fois"
+        ],
+        "hidden": true,
+        "topWorks": true,
+        "minimumWorks": true
+      }
+    },
+    {
+      "name": "compteur unique masqué et favoris 1440 light",
+      "ok": true
+    },
+    {
+      "name": "minimum du journal affiché 1440 light",
+      "ok": true
+    },
+    {
+      "name": "compteurs sans débordement 1440 light",
+      "ok": true,
+      "details": [
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(92, 92, 92)",
+          "expected": "rgb(92, 92, 92)"
+        }
+      ]
+    },
+    {
+      "name": "couleur secondaire du thème 1440 light",
+      "ok": true
+    },
+    {
+      "name": "thème appliqué 1440 light",
+      "ok": true
+    },
+    {
+      "name": "navigation bibliographie 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation ecrans 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation jeux 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation musique 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation anime 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "navigation manga 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "libellés sept catégories 1440 dark",
+      "ok": true,
+      "details": {
+        "labels": [
+          "Lu 4 fois",
+          "Vu 4 fois",
+          "Vu 4 fois",
+          "Terminé 4 fois",
+          "Écouté 4 fois",
+          "Lu 4 fois",
+          "Vu 4 fois"
+        ],
+        "hidden": true,
+        "topWorks": true,
+        "minimumWorks": true
+      }
+    },
+    {
+      "name": "compteur unique masqué et favoris 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "minimum du journal affiché 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "compteurs sans débordement 1440 dark",
+      "ok": true,
+      "details": [
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        },
+        {
+          "fits": true,
+          "color": "rgb(160, 160, 160)",
+          "expected": "rgb(160, 160, 160)"
+        }
+      ]
+    },
+    {
+      "name": "couleur secondaire du thème 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "thème appliqué 1440 dark",
+      "ok": true
+    },
+    {
+      "name": "shell v38 hors ligne",
+      "ok": true
+    },
+    {
+      "name": "aucune erreur JS",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "données protégées inchangées pendant tests",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "protectedHashes": {
+    "anime-data.js": "c030f7259e2cc1727d280c0b7a2543f55196947bf39cc948dc63c3cae8a98f2f",
+    "books-data.js": "1247e819840fa17901b960106729081512ad23391fb074e28278cde0466addea",
+    "films-data.js": "e91e6090d40899f9814d271fe5309fef13c43366bd076ff57f938495793f84ee",
+    "games-data.js": "cd291d2fc057652de7e2389218613eb92ccc8dadfba4ab624995ba3fc86a1d23",
+    "journal-data.js": "1bbbe0f7a858720b1f1cdaa8113d2fa1d6136876fdfe716a77f18e906b54d302",
+    "manga-data.js": "c3045b864485bf1c59144725a241bb22f5c3ea82430a505426cb83e884ac243c",
+    "music-data.js": "a2769b642cfd495647d6d52432c7ebc67d68fc7c6f9d6a32ae685cc80ae8da90",
+    "player-data.js": "03b62f7930af644e355f742316a50d7acf2255f5dd38fb5fc05ea6cc451281b1",
+    "series-data.js": "9812d35dd837ba3325d69c5f7b493026d9b2db69ed98616b2c5f2728a5602597"
+  }
+}
