@@ -1412,4 +1412,10 @@ const journalData = [
 { d: "2026-12-21", t: "anime", title: "Koukaku Kidoutai: Stand Alone Complex 2nd GIG - Individual Eleven - Tachikoma na Hibi", img: "anime/kidoutai.jpg", note: "short" },
 { d: "2026-12-21", t: "musique", title: "I Music Listen", img: "music/imusiclisten.webp", note: "première écoute" },
 { d: "2026-12-22", t: "jeu", title: "Cassette Beasts", img: "games/cassette.jpg", note: "", status: "en cours" },
+{ d: "2026-12-22", t: "anime", title: "Jiyi Guanli Ju", img: "anime/guanli.jpg", note: "normal episode, 1/1" },
+{ d: "2026-12-22", t: "musique", title: "Heaven Ain't Sold", img: "music/heaven.webp", note: "première écoute" },
+{ d: "2026-12-22", t: "anime", title: "Jiyi Guanli Ju (2026)", img: "anime/guanli26.jpg", note: "normal episode, 1-3/7", status: "en cours" },
+{ d: "2026-12-22", t: "musique", title: "Ballad of You", img: "music/balladofyou.webp", note: "première écoute" },
+{ d: "2026-12-22", t: "musique", title: "Glory of the King's Hand", img: "music/gloryking.webp", note: "première écoute" },
+{ d: "2026-12-22", t: "musique", title: "一張羅", img: "music/張羅.webp", note: "première écoute" },
 ];

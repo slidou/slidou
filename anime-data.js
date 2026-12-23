@@ -8181,5 +8181,6 @@ They managed to make it suck even more than the manga, and I must admit, I wasn'
   { id: 65792, title: "Garou Densetsu: CotW x Street Fighter", note: null, tags: ["short","commercial","archived"] },
   { id: 65788, title: "Zan Pilot Film", note: null, tags: ["short","archived"] },
   { id: 10948, title: "Koukaku Kidoutai: Stand Alone Complex 2nd GIG - Individual Eleven - Tachikoma na Hibi", note: null, tags: ["short","+","archived"] },
+  { id: 50462, title: "Jiyi Guanli Ju", note: 3.5, tags: ["normal episode","archived"] },
   { id: 21, title: "One Piece", note: 5, tags: ["normal episode","favorite","rank:1"] },
 ];

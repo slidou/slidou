@@ -380,5 +380,17 @@ const musicData = {
   ],
   "iza tkm": [
     { title: "I Music Listen", note: 3, cover: "music/imusiclisten.webp", link: "https://rateyourmusic.com/release/album/iza-tkm/i-music-listen/" },
+  ],
+  "Choker": [
+    { title: "Heaven Ain't Sold", note: 3, cover: "music/heaven.webp", link: "https://rateyourmusic.com/release/album/choker/heaven-aint-sold/" },
+  ],
+  "실리카겔": [
+    { title: "Ballad of You", note: 3, cover: "music/balladofyou.webp", link: "https://rateyourmusic.com/release/album/%EC%8B%A4%EB%A6%AC%EC%B9%B4%EA%B2%94/ballad-of-you/" },
+  ],
+  "Chuck Strangers": [
+    { title: "Glory of the King's Hand", note: 2.5, cover: "music/gloryking.webp", link: "https://rateyourmusic.com/release/album/chuck-strangers/glory-of-the-kings-hand/" },
+  ],
+  "小袋成彬": [
+    { title: "一張羅", note: 3, cover: "music/張羅.webp", link: "https://rateyourmusic.com/release/album/%E5%B0%8F%E8%A2%8B%E6%88%90%E5%BD%AC-5lack/%E4%B8%80%E5%BC%B5%E7%BE%85/" },
   ]
 };
