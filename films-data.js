@@ -387,6 +387,10 @@ const filmsData = {
     { title: "Clayface", note: 3, cover: "films/clayface.webp", link: "https://www.senscritique.com/film/clayface/104794510", tags: ["archived"] },
   ],
     "Yuval Abraham": [
-    { title: "Naza", note: null, cover: "films/naza.webp", link: "https://www.senscritique.com/film/naza/139313262", tags: ["documentaire"] },
+    { title: "Naza", note: null, cover: "films/naza.webp", link: "https://www.senscritique.com/film/naza/139313262", tags: ["documentaire","archived"] },
+  ],
+    "Hong Sang-Soo": [
+    { title: "Nowhere To Lay My Eyes", note: 3.5, cover: "films/ntlme.webp", link: "https://www.senscritique.com/film/nowhere_to_lay_my_eyes/139091813", tags: ["archived"] },
+    { title: "Small Flower", note: null, cover: "films/smallflower.webp", link: "https://www.senscritique.com/film/small_flower/129189024", tags: ["court métrage","archived"] },
   ],
 };
