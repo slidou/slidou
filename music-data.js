@@ -62,7 +62,7 @@ const musicData = {
   "Ino Casablanca": [
     { title: "Extasia", note: 4, cover: "music/extasia.webp", link: "https://rateyourmusic.com/release/mixtape/ino-casablanca/extasia/", format: "mixtape", tags: ["réécoute"] },
     { title: "Tamara", note: 3, cover: "music/tamara.webp", link: "https://rateyourmusic.com/release/mixtape/ino-casablanca/tamara/", format: "mixtape" },
-    { title: "EXTASIAAAAA", note: 3.5, cover: "music/EXTASIAAAAA.webp", link: "https://rateyourmusic.com/release/album/ino-casablanca/extasiaaaaa/" },
+    { title: "EXTASIAAAAA", note: 3.5, cover: "music/EXTASIAAAAA.webp", link: "https://rateyourmusic.com/release/album/ino-casablanca/extasiaaaaa/", tags: ["bought"] },
   ],
   "Mac Miller": [
     { title: "Circles", note: 5, cover: "music/circles.webp", link: "https://rateyourmusic.com/release/album/mac-miller/circles/", tags: ["réécoute","bought"] },
@@ -392,5 +392,11 @@ const musicData = {
   ],
   "小袋成彬": [
     { title: "一張羅", note: 3, cover: "music/張羅.webp", link: "https://rateyourmusic.com/release/album/%E5%B0%8F%E8%A2%8B%E6%88%90%E5%BD%AC-5lack/%E4%B8%80%E5%BC%B5%E7%BE%85/" },
+  ],
+  "Rockie Rode": [
+    { title: "Rockie", note: 3, cover: "music/rockie.webp", link: "https://rateyourmusic.com/release/album/rockie-rode/rockie/" },
+  ],
+  "Red Velvet": [
+    { title: "The Perfect Red Velvet", note: 3, cover: "music/redvelvet.webp", link: "https://rateyourmusic.com/release/ep/red-velvet/the-perfect-red-velvet/", format: "ep" },
   ]
 };
