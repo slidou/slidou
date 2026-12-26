@@ -1445,4 +1445,9 @@ const journalData = [
 { d: "2026-12-25", t: "anime", title: "Majo no Kokoro wa Koneko no Me", img: "anime/koneko.jpg", note: "short" },
 { d: "2026-12-25", t: "anime", title: "Sweet Dreams", img: "anime/sweetdreams.jpg", note: "music" },
 { d: "2026-12-25", t: "anime", title: "#Compass 10-shuunen Kinen Anime", img: "anime/kinen.jpg", note: "short" },
+{ d: "2026-12-25", t: "musique", title: "Pink Tape", img: "music/pinktape.webp", note: "première écoute" },
+{ d: "2026-12-25", t: "manga", title: "One Piece", img: "manga/onepiece.jpg", note: "1203/?", status: "en cours" },
+{ d: "2026-12-25", t: "musique", title: "Trying Times", img: "music/ttimes.webp", note: "première écoute" },
+{ d: "2026-12-26", t: "jeu", title: "Cassette Beasts", img: "games/cassette.jpg", note: "", status: "en cours" },
+{ d: "2026-12-26", t: "musique", title: "Bulldawg: Graveyard Shift", img: "music/bulldawg.webp", note: "première écoute" },
 ];

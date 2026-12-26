@@ -397,6 +397,14 @@ const musicData = {
     { title: "Rockie", note: 3, cover: "music/rockie.webp", link: "https://rateyourmusic.com/release/album/rockie-rode/rockie/" },
   ],
   "Red Velvet": [
-    { title: "The Perfect Red Velvet", note: 3, cover: "music/redvelvet.webp", link: "https://rateyourmusic.com/release/ep/red-velvet/the-perfect-red-velvet/", format: "ep" },
+  ],
+  "f(x)": [
+    { title: "Pink Tape", note: 2, cover: "music/pinktape.webp", link: "https://rateyourmusic.com/release/album/f_x/pink-tape/" },
+  ],
+  "James Blake": [
+    { title: "Trying Times", note: 3, cover: "music/ttimes.webp", link: "https://rateyourmusic.com/release/album/james-blake/trying-times/" },
+  ],
+  "Kenny Mason": [
+    { title: "Bulldawg: Graveyard Shift", note: 3.5, cover: "music/bulldawg.webp", link: "https://rateyourmusic.com/release/album/kenny-mason/bulldawg-graveyard-shift-1/" },
   ]
 };
