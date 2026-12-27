@@ -406,5 +406,11 @@ const musicData = {
   ],
   "Kenny Mason": [
     { title: "Bulldawg: Graveyard Shift", note: 3.5, cover: "music/bulldawg.webp", link: "https://rateyourmusic.com/release/album/kenny-mason/bulldawg-graveyard-shift-1/" },
+  ],
+  "⣎⡇ꉺლ༽இ•̛)ྀ◞ ༎ຶ ༽ৣৢ؞ৢ؞ؖ ꉺლ": [
+    { title: "ʅ():: ● o ● o ●  ҈҈҈҈҈ :()(", note: 3.5, cover: "music/●.webp", link: "https://rateyourmusic.com/release/album/%E2%A3%8E%E2%A1%87%EA%89%BA%E1%83%9A%E0%BC%BD%E0%AE%87%E2%80%A2%CC%9B_%E0%BE%80%E2%97%9E-%E0%BC%8E%E0%BA%B6-%E0%BC%BD%E0%A7%A3%E0%A7%A2%D8%9E%E0%A7%A2%D8%9E%D8%96-%EA%89%BA%E1%83%9A/%CA%85-%E2%97%8F-o-%E2%97%8F-o-%E2%97%8F-%D2%88%D2%88%D2%88%D2%88%D2%88-/" },
+  ],
+  "Tinashe": [
+    { title: "Popstar", note: 3, cover: "music/popstar.webp", link: "https://rateyourmusic.com/release/album/tinashe/popstar/" },
   ]
 };
