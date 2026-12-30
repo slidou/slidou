@@ -140,6 +140,8 @@ const musicData = {
   "Playboi Carti": [
     { title: "Whole Lotta Red", note: 4, cover: "music/wholelottared.webp", link: "https://rateyourmusic.com/release/album/playboi-carti/whole-lotta-red/", tags: ["réécoute","bought"] },
     { title: "Music", note: 3, cover: "music/music.webp", link: "https://rateyourmusic.com/release/album/playboi-carti/music/", tags: ["réécoute"] },
+    { title: "Playboi Carti", note: 2.5, cover: "music/playcar.webp", link: "https://rateyourmusic.com/release/mixtape/playboi-carti/playboi-carti/", format: "mixtape" },
+    { title: "Die Lit", note: 3.5, cover: "music/dielit.webp", link: "https://rateyourmusic.com/release/album/playboi-carti/die-lit/" },
   ],
   "Future": [
     { title: "The Real Me", note: 2, cover: "music/therealme.webp", link: "https://rateyourmusic.com/release/album/future/the-real-me/" },
@@ -412,5 +414,11 @@ const musicData = {
   ],
   "Tinashe": [
     { title: "Popstar", note: 3, cover: "music/popstar.webp", link: "https://rateyourmusic.com/release/album/tinashe/popstar/" },
+  ],
+  "NewJeans": [
+    { title: "Get Up", note: 4, cover: "music/getup.webp", link: "https://rateyourmusic.com/release/ep/newjeans/get-up/", format: "ep" },
+  ],
+  "BTS": [
+    { title: "Love Yourself 轉 'Tear'", note: 1.5, cover: "music/tear.webp", link: "https://rateyourmusic.com/release/album/bts/love-yourself-%E8%BD%89-tear/" },
   ]
 };

@@ -514,5 +514,8 @@ Et je dois bien l’avouer, ça fait très bizarre de lire un roman aussi incisi
   ],
   "Olga Tokarczuk": [
     { title: "Les enfants verts. Zielone dzieci", note: 2.5, cover: "books/enfantsverts.jpg", link: "https://www.goodreads.com/book/show/34408565-les-enfants-verts-zielone-dzieci" }
+  ],
+  "Alexander Pushkin": [
+    { title: "Le Cavalier de bronze", note: 2.5, cover: "books/cavalierbronze.jpg", link: "https://www.goodreads.com/book/show/40848779-le-cavalier-de-bronze" }
   ]
 };
