@@ -99,27 +99,12 @@ function createConsumptionTracker(catalog, entries) {
     // Une image différente désigne potentiellement une autre édition/saison.
     return matches.length === 1 && (!image || !(matches[0].item.cover || matches[0].item.img)) ? matches[0] : null;
   }
-  function classify(entry) {
-    if (entry.status === 'en cours' || entry.status === 'abandonné') return [];
-    // Reconnaissance volontairement stricte : aucun épisode, chapitre, session,
-    // commentaire libre ou simple tag de collection ne devient une fin d'œuvre.
-    const note = normalize(entry.note);
-    const revisits = { film: ['re-watched', 'revisionnage'], 'série': ['re-watched', 'revisionnage'],
-      anime: ['re-watched', 'revisionnage'], manga: ['re-read', 'relecture'],
-      livre: ['re-read', 'relecture'], musique: ['réécoute'], jeu: ['rejoué, terminé', 'replay terminé'] };
-    const firsts = { film: 'premier visionnage', 'série': 'premier visionnage', anime: 'premier visionnage',
-      manga: 'première lecture', livre: 'première lecture', musique: 'première écoute', jeu: 'première partie terminée' };
-    if (entry.t === 'musique' && note === 'première écoute et réécoute') return ['first', 'revisit'];
-    if ((revisits[entry.t] || []).includes(note) ||
-        (['film', 'série', 'anime'].includes(entry.t) && /^re-watched, (short|short film|music|movie|special|ova|ona)$/.test(note))) return ['revisit'];
-    return note === firsts[entry.t] ? ['first'] : [];
-  }
   const seen = new Set();
   entries.forEach(entry => {
     if (!validDate(entry.d)) return;
     const record = resolve(entry, entry.t, true);
     if (!record) return;
-    classify(entry).forEach(kind => {
+    SlidouAnnual.classify(entry).forEach(kind => {
       const key = catalog.indexOf(record) + '|' + kind + '|' + entry.d;
       if (seen.has(key)) return;
       seen.add(key);
@@ -142,24 +127,27 @@ function createConsumptionTracker(catalog, entries) {
   };
 }
 
+function buildConsumptionCatalog() {
+  const catalog = [];
+  const add = (data, type) => {
+    if (Array.isArray(data)) data.forEach(item => catalog.push({ item, type }));
+    else Object.keys(data || {}).forEach(group => data[group].forEach(item => catalog.push({ item, type,
+      title: type === 'série' ? group.replace(' [completed]', '') + ' — ' + item.title : item.title })));
+  };
+  add(books, 'livre'); add(films, 'film'); add(series, 'série'); add(games, 'jeu'); add(musique, 'musique');
+  if (typeof animeList !== 'undefined') add(animeList, 'anime');
+  if (typeof mangaData !== 'undefined') add(mangaData, 'manga');
+  return catalog;
+}
+
 let consumptionTracker, consumptionJournal;
 function getConsumptionSummary(item, type) {
   if (!consumptionTracker || consumptionJournal !== journal) {
-    const catalog = [];
-    const add = (data, type) => {
-      if (Array.isArray(data)) data.forEach(item => catalog.push({ item, type }));
-      else Object.keys(data || {}).forEach(group => data[group].forEach(item => catalog.push({ item, type,
-        title: type === 'série' ? group.replace(' [completed]', '') + ' — ' + item.title : item.title })));
-    };
-    add(books, 'livre'); add(films, 'film'); add(series, 'série'); add(games, 'jeu'); add(musique, 'musique');
-    if (typeof animeList !== 'undefined') add(animeList, 'anime');
-    if (typeof mangaData !== 'undefined') add(mangaData, 'manga');
-    consumptionTracker = createConsumptionTracker(catalog, journal);
+    consumptionTracker = createConsumptionTracker(buildConsumptionCatalog(), journal);
     consumptionJournal = journal;
   }
   return consumptionTracker.summary(item, type);
 }
-
 // ── Tri utilitaire ──
 function sortDataKeys(data) {
   return Object.keys(data).sort(function(a, b) {
@@ -2671,11 +2659,17 @@ function recapUnits(note) {
   return Math.max(1, parts[parts.length - 1] - parts[0] + 1);
 }
 
+function analyzeAnnualJournal(yearStr) {
+  return SlidouAnnual.analyze(buildConsumptionCatalog(), journal, yearStr, {
+    categories: RECAP_CATS, isMainAnime: recapIsMainAnime, endlessGames: ENDLESS_GAMES,
+    revisitCount: (item, type) => getRevisitCount(item, REVISIT_TAGS[type])
+  });
+}
+
 function renderRecap() {
   const yearStr = recapYear.toString();
-  const yearEntries = journal.filter(e => (e.d || '').startsWith(yearStr))
-    .slice()
-    .sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const report = analyzeAnnualJournal(yearStr);
+  const { yearEntries, works, finished, ongoing, endless, precision, categories } = report;
 
   const elEmpty = document.getElementById('recap-empty');
   const elContent = document.getElementById('recap-content');
@@ -2688,40 +2682,16 @@ function renderRecap() {
   elEmpty.style.display = 'none';
   elContent.style.display = '';
 
-  // Œuvres uniques de l'année (titre + type), entrées triées chronologiquement
-  const works = {};
-  yearEntries.forEach(e => {
-    const k = e.t + '|' + e.title;
-    if (!works[k]) works[k] = { t: e.t, title: e.title, img: e.img, blur: !!e.blur, entries: [] };
-    works[k].entries.push(e);
-  });
-
-  // Classement : terminées / en cours / sans fin (+ entrées anime 100 % secondaires écartées)
-  const finished = {}, ongoing = {}, endless = [];
-  RECAP_CATS.forEach(t => { finished[t] = []; ongoing[t] = []; });
-  Object.values(works).forEach(w => {
-    // Type improvisé dans le journal (hors des 7 catégories connues) → géré à la volée
-    if (RECAP_CATS.indexOf(w.t) === -1) {
-      RECAP_CATS.push(w.t);
-      RECAP_PLURAL[w.t] = w.t + 's';
-      finished[w.t] = []; ongoing[w.t] = [];
-    }
-    if (w.t === 'anime' && !w.entries.some(e => recapIsMainAnime(e.note))) return; // clips, pubs…
-    if (w.t === 'jeu' && ENDLESS_GAMES.indexOf(w.title) !== -1) { endless.push(w); return; }
-    const last = w.entries[w.entries.length - 1];
-    (last.status === 'en cours' ? ongoing[w.t] : finished[w.t]).push(w);
-  });
-
   // ── Bandeau principal ──
-  const totalFinished = RECAP_CATS.reduce((n, t) => n + finished[t].length, 0);
-  const totalOngoing = RECAP_CATS.reduce((n, t) => n + ongoing[t].length, 0);
-  const fmtCat = arr => arr.length + ' ' + (arr.length > 1 ? RECAP_PLURAL[arr[0].t] : arr[0].t);
+  const totalFinished = categories.reduce((n, t) => n + finished[t].length, 0);
+  const totalOngoing = categories.reduce((n, t) => n + ongoing[t].length, 0);
+  const fmtCat = arr => arr.length + ' ' + (arr.length > 1 ? (RECAP_PLURAL[arr[0].t] || arr[0].t + 's') : arr[0].t);
   document.getElementById('recap-finished-count').textContent = totalFinished;
   document.getElementById('recap-finished-detail').textContent =
-    RECAP_CATS.map(t => finished[t]).filter(a => a.length > 0).map(fmtCat).join(' · ');
+    categories.map(t => finished[t]).filter(a => a.length > 0).map(fmtCat).join(' · ');
   document.getElementById('recap-ongoing-count').textContent = totalOngoing;
   document.getElementById('recap-ongoing-detail').textContent =
-    RECAP_CATS.map(t => ongoing[t]).filter(a => a.length > 0).map(fmtCat).join(' · ') || '—';
+    categories.map(t => ongoing[t]).filter(a => a.length > 0).map(fmtCat).join(' · ') || '—';
 
   // ── Heatmap ──
   buildRecapHeatmap(yearStr, yearEntries);
@@ -2759,11 +2729,6 @@ function renderRecap() {
   yearEntries.forEach(e => {
     if (e.t === 'film' && /court[- ](métrage|metrage|documentaire)/i.test(e.note || '')) courtMetra.add(e.title);
   });
-  // Musique : premières écoutes / réécoutes
-  const mus = yearEntries.filter(e => e.t === 'musique');
-  const premE = mus.filter(e => /premi[èe]re écoute/i.test(e.note || '')).length;
-  const reE = mus.filter(e => /r[ée][ée]coute/i.test(e.note || '')).length;
-
   // v36 (O1) : lignes « en précision » réordonnées comme les onglets du site
   // (livres, films, séries, jeux, projets, animes, mangas — avant : animes/mangas
   // entre films et séries).
@@ -2781,7 +2746,7 @@ function renderRecap() {
     precisionLines.push(l);
   }
   if (finished.musique.length) {
-    precisionLines.push('projets — ' + finished.musique.length + ' écouté' + (finished.musique.length > 1 ? 's' : '') + (premE ? ' · ' + premE + ' premières écoutes' : '') + (reE ? ' · ' + reE + ' réécoutes' : ''));
+    precisionLines.push('projets — ' + finished.musique.length + ' écouté' + (finished.musique.length > 1 ? 's' : ''));
   }
   if (finished.anime.length || ongoing.anime.length) {
     let l = 'animes — ';
@@ -2811,28 +2776,23 @@ function renderRecap() {
     if (chapitres) l += ' · ~' + chapitres + ' chapitres lus';
     precisionLines.push(l);
   }
+  // Les revisites ne proviennent que des événements datés du journal.
+  categories.forEach(t => {
+    const p = precision[t], parts = [];
+    if (p.first) parts.push(p.first + ' découverte' + (p.first > 1 ? 's' : '') + ' attestée' + (p.first > 1 ? 's' : ''));
+    if (p.revisit) parts.push(p.revisit + ' revisite' + (p.revisit > 1 ? 's' : '') + ' datée' + (p.revisit > 1 ? 's' : ''));
+    if (p.firstTrace) parts.push(p.firstTrace + ' première' + (p.firstTrace > 1 ? 's' : '') + ' trace' + (p.firstTrace > 1 ? 's' : '') + ' non confirmée' + (p.firstTrace > 1 ? 's' : ''));
+    if (p.uncertain) parts.push(p.uncertain + ' date' + (p.uncertain > 1 ? 's' : '') + ' de découverte inconnue' + (p.uncertain > 1 ? 's' : ''));
+    if (parts.length) precisionLines.push((RECAP_PLURAL[t] || t) + ' — ' + parts.join(' · '));
+  });
+  if (categories.some(t => precision[t].firstTrace || precision[t].uncertain)) {
+    precisionLines.push('Les premières traces ne prouvent pas la date de découverte. Les tags cumulés ne sont pas répartis par année.');
+  }
   document.getElementById('recap-precision').innerHTML =
     precisionLines.map(l => '<div class="recap-precision-row">' + l + '</div>').join('');
 
   // ── Coups de cœur (note 5/5, via les listes du site) ──
-  const noteLookup = {};
-  function feedLookup(type, items) {
-    (items || []).forEach(it => { if (it && it.title && typeof it.note === 'number') noteLookup[type + '|' + it.title.toLowerCase()] = it.note; });
-  }
-  try { Object.values(books).forEach(arr => feedLookup('livre', arr)); } catch (e) {}
-  try { Object.values(films).forEach(arr => feedLookup('film', arr)); } catch (e) {}
-  try { Object.values(musique).forEach(arr => feedLookup('musique', arr)); } catch (e) {}
-  try { feedLookup('jeu', Array.isArray(games) ? games : []); } catch (e) {}
-  // v35 (A1) : animes et mangas nourris eux aussi — deux coups de cœur 5/5 (Ping Pong
-  // the Animation, Tekkon Kinkreet) manquaient aux favoris du bilan. animeList est un
-  // tableau plat (cas spécial Array.isArray, comme games), mangaData un objet de listes
-  // (comme books/films). Gardes typeof (motif v34).
-  try { if (typeof animeList !== 'undefined' && Array.isArray(animeList)) feedLookup('anime', animeList); } catch (e) {}
-  try { if (typeof mangaData !== 'undefined') Object.values(mangaData).forEach(arr => feedLookup('manga', arr)); } catch (e) {}
-  const favs = [];
-  RECAP_CATS.forEach(t => finished[t].forEach(w => {
-    if (noteLookup[t + '|' + w.title.toLowerCase()] === 5) favs.push(w);
-  }));
+  const favs = report.favorites;
   // v35 (A2/H1) : gabarit carte unique pour favoris + galeries (avant : deux copies),
   // titres et images échappés comme tous les autres gabarits du site (motif v28-v32).
   function buildRecapCard(item, extraClass) {
@@ -2856,13 +2816,13 @@ function renderRecap() {
   const visualContainer = document.getElementById('recap-visual');
   visualContainer.innerHTML = '';
 
-  RECAP_CATS.forEach(cat => {
+  categories.forEach(cat => {
     const all = cat === 'jeu'
       ? finished[cat].concat(ongoing[cat], endless)
       : finished[cat].concat(ongoing[cat]);
     if (all.length === 0) return;
 
-    const label = all.length > 1 ? RECAP_PLURAL[cat] : cat;
+    const label = all.length > 1 ? (RECAP_PLURAL[cat] || cat + 's') : cat;
     let header = label + ' (' + all.length + ')';
     if (ongoing[cat].length > 0) {
       header += ' — ' + finished[cat].length + ' terminé' + (finished[cat].length > 1 ? 's' : '') + ' · ' + ongoing[cat].length + ' en cours';
@@ -4917,30 +4877,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   }
 
   function wrappedCollect(yearStr) {
-    var yearEntries = journal.filter(function (e) { return (e.d || '').startsWith(yearStr); })
-      .slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+    var report = analyzeAnnualJournal(yearStr);
+    var yearEntries = report.yearEntries, finished = report.finished, ongoing = report.ongoing, categories = report.categories;
     if (!yearEntries.length) return null;
 
-    var works = {};
-    yearEntries.forEach(function (e) {
-      var k = e.t + '|' + e.title;
-      if (!works[k]) works[k] = { t: e.t, title: e.title, img: e.img, blur: !!e.blur, first: e.d, entries: [] };
-      works[k].entries.push(e);
-    });
-
-    var finished = {}, ongoing = {}, endless = [];
-    RECAP_CATS.forEach(function (t) { finished[t] = []; ongoing[t] = []; });
-    Object.values(works).forEach(function (w) {
-      if (w.t === 'anime' && !w.entries.some(function (e) { return recapIsMainAnime(e.note); })) return;
-      if (w.t === 'jeu' && ENDLESS_GAMES.indexOf(w.title) !== -1) { endless.push(w); return; }
-      var last = w.entries[w.entries.length - 1];
-      (last.status === 'en cours' ? ongoing[w.t] : finished[w.t]).push(w);
-    });
-
-    var totalFinished = RECAP_CATS.reduce(function (n, t) { return n + finished[t].length; }, 0);
-    var totalOngoing = RECAP_CATS.reduce(function (n, t) { return n + ongoing[t].length; }, 0);
-    var detail = RECAP_CATS.map(function (t) { return finished[t]; }).filter(function (a) { return a.length > 0; })
-      .map(function (arr) { return arr.length + ' ' + (arr.length > 1 ? RECAP_PLURAL[arr[0].t] : arr[0].t); }).join('  ·  ');
+    var totalFinished = categories.reduce(function (n, t) { return n + finished[t].length; }, 0);
+    var totalOngoing = categories.reduce(function (n, t) { return n + ongoing[t].length; }, 0);
+    var detail = categories.map(function (t) { return finished[t]; }).filter(function (a) { return a.length > 0; })
+      .map(function (arr) { return arr.length + ' ' + (arr.length > 1 ? (RECAP_PLURAL[arr[0].t] || arr[0].t + 's') : arr[0].t); }).join('  ·  ');
 
     /* heatmap : mêmes paliers que le bilan */
     var counts = {};
@@ -4966,26 +4910,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
 
     /* coups de cœur 5/5 — hors couvertures floutées (carte publique) */
-    var noteLookup = {};
-    function feed(type, items) {
-      (items || []).forEach(function (it) {
-        if (it && it.title && typeof it.note === 'number') noteLookup[type + '|' + it.title.toLowerCase()] = it.note;
-      });
-    }
-    try { Object.values(books).forEach(function (arr) { feed('livre', arr); }); } catch (e) {}
-    try { Object.values(films).forEach(function (arr) { feed('film', arr); }); } catch (e) {}
-    try { Object.values(musique).forEach(function (arr) { feed('musique', arr); }); } catch (e) {}
-    try { feed('jeu', Array.isArray(games) ? games : []); } catch (e) {}
-    /* v35 (A1) : animes + mangas nourris eux aussi (même correctif que le bilan).
-       Picks vérifiés inchangés : les 2 animes 5/5 ajoutés ne dépassent pas le top 3. */
-    try { if (typeof animeList !== 'undefined' && Array.isArray(animeList)) feed('anime', animeList); } catch (e) {}
-    try { if (typeof mangaData !== 'undefined') Object.values(mangaData).forEach(function (arr) { feed('manga', arr); }); } catch (e) {}
-    var favs = [];
-    RECAP_CATS.forEach(function (t) {
-      finished[t].forEach(function (w) {
-        if (!w.blur && noteLookup[t + '|' + w.title.toLowerCase()] === 5) favs.push(w);
-      });
-    });
+    var favs = report.favorites.filter(function (w) { return !w.blur; });
     /* v36 (W1) : les 3 coups de cœur de la carte sont tirés AU HASARD dans les
        5/5 de l'année à CHAQUE génération (Fisher-Yates) — fini le trio fixe.
        La variété d'étagère est conservée : si les 3 picks sortent tous de la
@@ -5004,6 +4929,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
        quittent la carte — la ligne de signature ne garde que le « encore en
        cours », qui n'est pas un compteur de progression. */
     var stats = [];
+    var datedRevisits = categories.reduce(function(n,t) { return n + report.precision[t].revisit; },0);
+    if (datedRevisits) stats.push(datedRevisits + ' revisite' + (datedRevisits > 1 ? 's' : '') + ' datée' + (datedRevisits > 1 ? 's' : ''));
     if (totalOngoing > 0) stats.push(totalOngoing + ' œuvre' + (totalOngoing > 1 ? 's' : '') + ' encore en cours');
 
     return { year: yearStr, totalFinished: totalFinished, detail: detail, cells: cells, weeks: weeks,
