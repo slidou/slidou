@@ -2241,9 +2241,6 @@ h2.collapsed-creator .creator-arrow {
   opacity: 0.85;
 }
 
-/* ── Mobile : plus petite, s'efface pendant le scroll ── */
-.budgie-ambient.ba-scroll-hide { opacity: 0 !important; }
-
 /* ── Accessibilité : mouvement réduit → apparitions fondues, poses statiques ── */
 @media (prefers-reduced-motion: reduce) {
   .budgie-ambient,

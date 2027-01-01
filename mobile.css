@@ -420,7 +420,7 @@
   #page-statistiques.active { padding-top: 22px; }
 
   /* ── 12. DÉCOR : PERRUCHES ET SAISONS AU-DESSUS DE LA BARRE ── */
-  .budgie-ambient { bottom: calc(var(--mn-h) + env(safe-area-inset-bottom, 0px) + 6px); }
+  .budgie-ambient { bottom: calc(var(--mn-h) + env(safe-area-inset-bottom, 0px) + var(--bb, 6px)); }
   .season-chip { bottom: calc(var(--mn-h) + env(safe-area-inset-bottom, 0px) + 10px); }
 
 }

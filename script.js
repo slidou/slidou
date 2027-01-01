@@ -2107,7 +2107,7 @@ var budgieAmbient = {
   pose: 'idle',
   page: '',
   arrivalTimer: null, poseTimer: null, leaveTimer: null, safetyTimer: null,
-  hopTimer: null, markTimer: null, landTimer: null, scrollTimer: null,
+  hopTimer: null, markTimer: null, landTimer: null,
   wanderTimer: null,   // perchoir ambulant : prochain déménagement
   spot: null,          // position actuelle { r, b } en px (right / bottom)
   wanderTo: null,      // destination du vol en cours
@@ -2247,7 +2247,6 @@ function budgieWanderSpots() {
 function budgieWander() {
   var a = budgieAmbient;
   if (!a.el || a.state !== 'perched' || a.reducedMotion || !a.spot) return;
-  if (a.el.classList.contains('ba-scroll-hide')) { budgieScheduleWander(4000); return; }
   var spots = budgieWanderSpots();
   var pick = spots[Math.floor(Math.random() * spots.length)];
   var guard = 0;
@@ -2450,15 +2449,6 @@ document.addEventListener('click', function(e) {
   var t = e.target;
   if (t && t.closest && t.closest('.manga-filters button, .anime-tags button')) budgieReact('hop');
 }, true);
-
-// Mobile : elle s'efface pendant le scroll, revient quand ça se calme
-window.addEventListener('scroll', function() {
-  var a = budgieAmbient;
-  if (!a.el || a.state !== 'perched' || window.innerWidth > 768) return;
-  a.el.classList.add('ba-scroll-hide');
-  clearTimeout(a.scrollTimer);
-  a.scrollTimer = setTimeout(function() { if (a.el) a.el.classList.remove('ba-scroll-hide'); }, 650);
-}, { passive: true });
 
 // ── Pensées vivantes : ancrées dans les vraies données du site ──
 var budgieStatsCache = null;
