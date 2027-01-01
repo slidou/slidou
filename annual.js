@@ -16,14 +16,18 @@
     manga:['re-read','relecture'], livre:['re-read','relecture'], musique:['r\u00e9\u00e9coute','reecoute'], jeu:['rejou\u00e9, termin\u00e9','replay termin\u00e9'] };
   const fullMarker = (note, marker) => marker && (note === marker || (note.startsWith(marker) &&
     /^(?:\s*[,;:.!?\u2013\u2014-]|\s+m\u00eame si\b)/.test(note.slice(marker.length))));
+  function hasPartialProgress(entry) {
+    if (!['anime', 's\u00e9rie', 'manga', 'livre'].includes(entry.t)) return false;
+    const progress = [...normalize(entry.note).matchAll(/(\d+(?:-\d+)*)\s*\/\s*(\d+|\?)/g)];
+    return progress.some(m => m[2] === '?' || Number(m[1].split('-').pop()) < Number(m[2]));
+  }
   function classify(entry) {
     if (!Object.hasOwn(firstNotes, entry.t)) return [];
     const status = normalize(entry.status);
     if (status === 'en cours' || status === 'abandonn\u00e9' || status === 'en pause') return [];
     const note = normalize(entry.note);
     // A partial episode/chapter count is not evidence that an entire work was completed.
-    const progress = [...note.matchAll(/(\d+(?:-\d+)*)\s*\/\s*(\d+|\?)/g)];
-    if (progress.some(m => m[2] === '?' || Number(m[1].split('-').pop()) < Number(m[2]))) return [];
+    if (hasPartialProgress(entry)) return [];
     if (entry.t === 'musique' && fullMarker(note, 'premi\u00e8re \u00e9coute et r\u00e9\u00e9coute')) return ['first','revisit'];
     if ((revisitNotes[entry.t] || []).some(marker => fullMarker(note, marker))) return ['revisit'];
     return (fullMarker(note, firstNotes[entry.t]) || (firstNotes[entry.t] && fullMarker(note, 'premi\u00e8re d\u00e9couverte'))) ? ['first'] : [];
@@ -35,8 +39,10 @@
       if (!index.has(record.type)) index.set(record.type, { ids:new Map(), titles:new Map(), images:new Map() });
       const ix = index.get(record.type), recordKey = { ...record, key: 'catalog:'+i };
       add(ix.ids, record.item.id == null ? '' : String(record.item.id), recordKey);
-      add(ix.titles, titleKey(record.type, record.title || record.item.title), recordKey);
-      if (normalize(record.title) !== normalize(record.item.title) && record.type !== 's\u00e9rie') add(ix.titles, normalize(record.item.title), recordKey);
+      const displayTitle = titleKey(record.type, record.title || record.item.title);
+      const itemTitle = titleKey(record.type, record.item.title);
+      add(ix.titles, displayTitle, recordKey);
+      if (displayTitle !== itemTitle && record.type !== 's\u00e9rie') add(ix.titles, itemTitle, recordKey);
       add(ix.images, record.item.cover || record.item.img, recordKey);
     });
     function resolve(e) {
@@ -62,14 +68,22 @@
     const entries = journal.filter(e => e && validDate(e.d) && e.t && e.title)
       .slice().sort((a,b) => a.d.localeCompare(b.d));
     const yearEntries = entries.filter(e => e.d.slice(0,4) === yearStr);
-    entries.forEach(e => {
-      // Ignore future entries when evaluating an earlier year; they cannot create history.
-      if (e.d.slice(0,4) > yearStr) return;
-      const record = resolve(e);
+    // Future entries cannot establish an identity or create history for an earlier year.
+    const datedRecords = entries.filter(e => e.d.slice(0,4) <= yearStr)
+      .map(e => ({e, record:resolve(e), title:'journal:'+e.t+'|'+titleKey(e.t,e.title)}));
+    const journalImages = new Map();
+    datedRecords.forEach(({e, record, title}) => {
+      const image = e.img || e.cover;
+      if (record || !image) return;
+      if (!journalImages.has(title)) journalImages.set(title, new Set());
+      journalImages.get(title).add(image);
+    });
+    datedRecords.forEach(({e, record, title}) => {
+      const image = e.img || e.cover;
       const ix = index.get(e.t), names = ix?.titles.get(titleKey(e.t, e.title)) || [];
-      const ambiguous = names.length > 1 || e.workId != null ||
-        (names.length === 1 && e.img && (names[0].item.cover || names[0].item.img) && !record);
-      const key = record ? record.key : 'journal:'+e.t+'|'+titleKey(e.t,e.title)+(ambiguous?'|'+(e.workId ?? e.img ?? ''):'');
+      const ambiguous = names.length > 1 || e.workId != null || journalImages.get(title)?.size > 1 ||
+        (names.length === 1 && image && (names[0].item.cover || names[0].item.img) && !record);
+      const key = record ? record.key : title+(ambiguous?'|'+(e.workId ?? image ?? ''):'');
       if (!groups.has(key)) groups.set(key,{record,all:[]});
       groups.get(key).all.push(e);
     });
@@ -107,7 +121,10 @@
       const isEndless=t==='jeu'&&options.endlessGames.includes(w.title);
       if(isEndless){endless.push(w); continue;}
       if(!main) continue;
-      if(status==='en cours'||status==='en pause'||status==='abandonn\u00e9'){ongoing[t].push(w);continue;}
+      const completedOnLastDay = allEvents.some(event => event.date === last.d);
+      if(!completedOnLastDay && (status==='en cours'||status==='en pause'||status==='abandonn\u00e9'||hasPartialProgress(last))){
+        ongoing[t].push(w);continue;
+      }
       finished[t].push(w);
       if(firstTrace) precision[t].firstTrace++;
       if(!confirmed && !firstTrace && !before && !revisitCount) precision[t].uncertain++;
