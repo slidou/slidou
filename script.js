@@ -175,12 +175,16 @@ function sortDataKeys(data) {
   });
 }
 
+function compareCollectionEntries(a, b, mode, dir, titleOf = item => item.title) {
+  const titleOrder = String(titleOf(a) ?? "").localeCompare(String(titleOf(b) ?? ""));
+  if (mode !== "note") return titleOrder * dir;
+  const aRated = Number.isFinite(a.note), bRated = Number.isFinite(b.note);
+  if (aRated !== bRated) return aRated ? -1 : 1;
+  return (aRated ? (b.note - a.note) * dir : 0) || titleOrder;
+}
+
 function sortEntriesByNote(entries) {
-  return entries.slice().sort(function(a, b) {
-    if (a.note === null && b.note === null) return a.title.localeCompare(b.title);
-    if (a.note === null) return 1; if (b.note === null) return -1;
-    return b.note - a.note;
-  });
+  return entries.slice().sort((a, b) => compareCollectionEntries(a, b, "note", 1));
 }
 
 // ── Dark Mode Toggle ──
@@ -779,7 +783,7 @@ function generateBibliography(data = books, isSearch = false) {
     // Tri Bibliographie
   const sortContainer = document.getElementById('biblio-sort');
   sortContainer.innerHTML = '<span class="anime-sort-label">tri :</span>';
-  ['auteur', 'note', 'titre'].forEach(function(mode) {
+  ['note', 'titre', 'auteur'].forEach(function(mode) {
     const btn = document.createElement('button');
     const internalMode = mode === 'titre' ? 'alpha' : mode;
     btn.className = 'anime-sort-btn' + (biblioSortMode === internalMode ? ' active' : '');
@@ -820,15 +824,7 @@ function generateBibliography(data = books, isSearch = false) {
       data[author].forEach(function(book) { allBooks.push(book); });
     }
 
-    allBooks.sort(function(a, b) {
-      if (biblioSortMode === 'note') {
-        if (a.note === null && b.note === null) return (a.title.localeCompare(b.title)) * biblioSortDir;
-        if (a.note === null) return 1; if (b.note === null) return -1;
-        return (b.note - a.note) * biblioSortDir;
-      } else {
-        return (a.title.localeCompare(b.title)) * biblioSortDir;
-      }
-    });
+    allBooks.sort((a, b) => compareCollectionEntries(a, b, biblioSortMode, biblioSortDir));
 
     if (allBooks.length === 0) {
       container.innerHTML = '<p class="empty-state">aucun résultat</p>';
@@ -894,33 +890,28 @@ function generateBibliography(data = books, isSearch = false) {
 }
 
 function setupEcransSort(subpage) {
-  // v29 (A1) : le mode « titre » (alpha) n'existe que sur Films — en entrant sur Séries on repasse en « série »
-  // (avant : la fuite laissait la vue plate des séries sans aucun bouton de tri actif)
-  if (subpage === 'series' && ecransSortMode === 'alpha') {
-    ecransSortMode = 'réalisateur';
-    ecransSortDir = 1;
-    savePrefs('films', { sortMode: ecransSortMode, sortDir: ecransSortDir });
-  }
+  const isSeries = subpage === "series";
+  let modeState = isSeries ? seriesSortMode : ecransSortMode;
+  let dirState = isSeries ? seriesSortDir : ecransSortDir;
 
   const sortContainer = document.getElementById('ecrans-sort');
   sortContainer.innerHTML = '<span class="anime-sort-label">tri :</span>';
 
-  // Si on est sur Séries, on enlève le bouton "titre"
-  const modes = subpage === 'series'
-    ? ['série', 'note']
-    : ['réalisateur', 'note', 'titre'];
+  const modes = isSeries
+    ? ['note', 'titre', 'série']
+    : ['note', 'titre', 'réalisateur'];
 
   modes.forEach(function(mode) {
     // On fait correspondre "série" à "réalisateur" en interne pour pas casser le code
     const internalMode = mode === 'titre' ? 'alpha' : (mode === 'série' ? 'réalisateur' : mode);
 
     const btn = document.createElement('button');
-    btn.className = 'anime-sort-btn' + (ecransSortMode === internalMode ? ' active' : '');
-    btn.setAttribute('aria-pressed', ecransSortMode === internalMode ? 'true' : 'false'); // v29 (S1)
+    btn.className = 'anime-sort-btn' + (modeState === internalMode ? ' active' : '');
+    btn.setAttribute('aria-pressed', modeState === internalMode ? 'true' : 'false'); // v29 (S1)
     btn.textContent = mode;
     // v29 (S2) : flèche de sens sur le bouton actif (note : 1 = de la meilleure à la moins bonne ; titre : 1 = de A à Z)
-    if (ecransSortMode === internalMode && internalMode !== 'réalisateur') {
-      const isDesc = internalMode === 'note' ? ecransSortDir === 1 : ecransSortDir === -1;
+    if (modeState === internalMode && internalMode !== 'réalisateur') {
+      const isDesc = internalMode === 'note' ? dirState === 1 : dirState === -1;
       const arrowSpan = document.createElement('span');
       arrowSpan.className = 'sort-arrow';
       arrowSpan.textContent = isDesc ? '▼' : '▲';
@@ -928,14 +919,16 @@ function setupEcransSort(subpage) {
     }
     btn.addEventListener('click', function() {
       // v36 (N2) : déjà en vue « réalisateur/série » → clic inerte (pas de re-rendu/flash)
-      if (ecransSortMode === internalMode && internalMode === 'réalisateur') return;
-      if (ecransSortMode === internalMode && internalMode !== 'réalisateur') {
-        ecransSortDir *= -1;
+      if (modeState === internalMode && internalMode === 'réalisateur') return;
+      if (modeState === internalMode && internalMode !== 'réalisateur') {
+        dirState *= -1;
       } else {
-        ecransSortMode = internalMode;
-        ecransSortDir = 1;
+        modeState = internalMode;
+        dirState = 1;
       }
-      savePrefs('films', { sortMode: ecransSortMode, sortDir: ecransSortDir });
+      if (isSeries) { seriesSortMode = modeState; seriesSortDir = dirState; }
+      else { ecransSortMode = modeState; ecransSortDir = dirState; }
+      savePrefs(subpage, { sortMode: modeState, sortDir: dirState });
       // v29 (S1/S2) : états à jour sans reconstruire la rangée (le focus clavier est préservé)
       sortContainer.querySelectorAll('.anime-sort-btn').forEach(function(b) {
         b.classList.remove('active');
@@ -946,7 +939,7 @@ function setupEcransSort(subpage) {
       btn.classList.add('active');
       btn.setAttribute('aria-pressed', 'true');
       if (internalMode !== 'réalisateur') {
-        const isDesc = internalMode === 'note' ? ecransSortDir === 1 : ecransSortDir === -1;
+        const isDesc = internalMode === 'note' ? dirState === 1 : dirState === -1;
         const arrowSpan = document.createElement('span');
         arrowSpan.className = 'sort-arrow';
         arrowSpan.textContent = isDesc ? '▼' : '▲';
@@ -1175,15 +1168,7 @@ function generateFilms(data = films, isSearch = false) {
     for (const dir in data) {
       data[dir].forEach(function(movie) { allMovies.push(movie); });
     }
-    allMovies.sort(function(a, b) {
-      if (ecransSortMode === 'note') {
-        if (a.note === null && b.note === null) return (a.title.localeCompare(b.title)) * ecransSortDir;
-        if (a.note === null) return 1; if (b.note === null) return -1;
-        return (b.note - a.note) * ecransSortDir;
-      } else {
-        return (a.title.localeCompare(b.title)) * ecransSortDir;
-      }
-    });
+    allMovies.sort((a, b) => compareCollectionEntries(a, b, ecransSortMode, ecransSortDir));
     if (allMovies.length === 0) { container.innerHTML = '<p class="empty-state">aucun résultat</p>'; return; }
     const div = document.createElement('div'); div.className = 'books';
     allMovies.forEach(function(movie) {
@@ -1320,21 +1305,13 @@ function generateSeries(data = series, isSearch = false) {
   }, 0);
   setEcransCounter(fCount, sCount, isSearch || filmsCollectionFilters.length || filmsFormatFilters.length, sFilt);
 
-  if (ecransSortMode !== 'réalisateur') {
+  if (seriesSortMode !== 'réalisateur') {
     const allSeries = [];
     for (const show in data) {
       // v29 (S4) : le nom du show voyage avec la saison pour le titre composé en vue plate
       data[show].forEach(function(season) { allSeries.push(Object.assign({}, season, { showName: show })); });
     }
-    allSeries.sort(function(a, b) {
-      if (ecransSortMode === 'note') {
-        if (a.note === null && b.note === null) return (a.title.localeCompare(b.title)) * ecransSortDir;
-        if (a.note === null) return 1; if (b.note === null) return -1;
-        return (b.note - a.note) * ecransSortDir;
-      } else {
-        return (a.title.localeCompare(b.title)) * ecransSortDir;
-      }
-    });
+    allSeries.sort((a, b) => compareCollectionEntries(a, b, seriesSortMode, seriesSortDir, item => item.showName.replace(" [completed]", "") + " - " + item.title));
     if (allSeries.length === 0) { container.innerHTML = '<p class="empty-state">aucun résultat</p>'; return; }
     const div = document.createElement('div'); div.className = 'books';
     allSeries.forEach(function(season) {
@@ -1424,7 +1401,7 @@ function generateGames(data = games, isSearch = false) {
       jeuxCollectionFilters = []; savePrefs('jeux', { tags: jeuxCollectionFilters }); generateGames(filterData(games, gSearchVal), !!gSearchVal);
     });
     gTopRow.appendChild(gAllBtn);
-    gF.appendChild(gTopRow);
+    if (jeuxCollectionFilters.length) gF.appendChild(gTopRow);
 
     const gCollSection = document.createElement('div'); gCollSection.className = 'anime-tag-section';
     const gCollLabel = document.createElement('div'); gCollLabel.className = 'anime-tag-section-label'; gCollLabel.textContent = 'collection'; gCollSection.appendChild(gCollLabel);
@@ -1441,19 +1418,7 @@ function generateGames(data = games, isSearch = false) {
       }
     }
     if (gCollWrap.children.length > 0) { gCollSection.appendChild(gCollWrap); gF.appendChild(gCollSection); }
-  }
-
-  // Barre progression replay Jeux
-  const gBar = document.getElementById('jeux-project-bar');
-  if (gBar) {
-    let gReplayCount = 0; const gTotal = games.length;
-    games.forEach(function(g) {
-      if (g.tags && getFilterTags(g).indexOf('rejoué') !== -1) gReplayCount++;
-    });
-    if (gTotal > 0) {
-      const gPct = (gReplayCount / gTotal * 100).toFixed(1);
-      gBar.innerHTML = '<div class="project-bar"><span class="project-label">projet replay : ' + gReplayCount + ' / ' + gTotal + ' (' + gPct + '%)</span><div class="project-track"><div class="project-fill" style="width:' + gPct + '%"></div></div></div>';
-    } else { gBar.innerHTML = ''; }
+    gF.style.display = gF.children.length ? "" : "none";
   }
 
   // Application du filtre
@@ -1525,16 +1490,7 @@ function generateGames(data = games, isSearch = false) {
   // On copie le tableau pour ne pas modifier l'original lors du tri
   const allGames = data.slice();
 
-  allGames.sort(function(a, b) {
-    if (jeuxSortMode === 'note') {
-      if (a.note === null && b.note === null) return (a.title.localeCompare(b.title)) * jeuxSortDir;
-      if (a.note === null) return 1; 
-      if (b.note === null) return -1;
-      return (b.note - a.note) * jeuxSortDir;
-    } else {
-      return (a.title.localeCompare(b.title)) * jeuxSortDir;
-    }
-  });
+  allGames.sort((a, b) => compareCollectionEntries(a, b, jeuxSortMode, jeuxSortDir));
 
   if (allGames.length === 0) {
     container.innerHTML = '<p class="empty-state">aucun résultat</p>';
@@ -1731,7 +1687,7 @@ function generateMusique(data = musique, isSearch = false) {
   // Tri Musique
   const sortContainer = document.getElementById('musique-sort');
   sortContainer.innerHTML = '<span class="anime-sort-label">tri :</span>';
-  ['artiste', 'note', 'titre'].forEach(function(mode) {
+  ['note', 'titre', 'artiste'].forEach(function(mode) {
     const btn = document.createElement('button');
     const internalMode = mode === 'titre' ? 'alpha' : mode;
     btn.className = 'anime-sort-btn' + (musiqueSortMode === internalMode ? ' active' : '');
@@ -1789,15 +1745,7 @@ function generateMusique(data = musique, isSearch = false) {
       data[artist].forEach(function(album) { allAlbums.push(album); });
     }
 
-    allAlbums.sort(function(a, b) {
-      if (musiqueSortMode === 'note') {
-        if (a.note === null && b.note === null) return (a.title.localeCompare(b.title)) * musiqueSortDir;
-        if (a.note === null) return 1; if (b.note === null) return -1;
-        return (b.note - a.note) * musiqueSortDir;
-      } else {
-        return (a.title.localeCompare(b.title)) * musiqueSortDir;
-      }
-    });
+    allAlbums.sort((a, b) => compareCollectionEntries(a, b, musiqueSortMode, musiqueSortDir));
 
     if (allAlbums.length === 0) {
       container.innerHTML = '<p class="empty-state">aucun résultat</p>';
@@ -3476,17 +3424,7 @@ function applyAnimeFilter() {
     return true;
   });
 
-  animeFiltered.sort(function(a, b) {
-    if (animeSortMode === 'note') {
-      if (a.note === null && b.note === null) return (a.title.localeCompare(b.title)) * animeSortDir;
-      if (a.note === null) return 1;
-      if (b.note === null) return -1;
-      if (a.note !== b.note) return (b.note - a.note) * animeSortDir; // Le * animeSortDir fait la magie
-      return a.title.localeCompare(b.title);
-    } else {
-      return (a.title.localeCompare(b.title)) * animeSortDir; // Le * animeSortDir fait la magie
-    }
-  });
+  animeFiltered.sort((a, b) => compareCollectionEntries(a, b, animeSortMode, animeSortDir));
 
   const displayedIds = {};
   animeFiltered.forEach(function(a) { displayedIds[a.id] = true; });
@@ -3604,23 +3542,25 @@ function renderTopList(container, items, type) {
 // v31 (A8) : var→const/let zone manga (motif des tranches précédentes)
 const MANGA_COLLECTION_TAGS = ['bought', 'archived', 're-read'];
 let mangaActiveTags = [];
-let mangaSortMode = 'auteur';
+let mangaSortMode = 'note';
 let mangaSortDir = 1;
-let biblioSortMode = 'auteur';
+let biblioSortMode = 'note';
 let biblioSortDir = 1;
 let biblioCollectionFilters = [];
-let musiqueSortMode = 'artiste';
+let musiqueSortMode = 'note';
 let musiqueFormatFilters = [];
 let musiqueCollectionFilters = [];
 let musiqueSortDir = 1;
 let jeuxSortMode = 'note';
 let jeuxSortDir = 1;
 let jeuxCollectionFilters = [];
-let ecransSortMode = 'réalisateur';
+let ecransSortMode = 'note';
 let filmsFormatFilters = [];
 let filmsCollectionFilters = [];
 let seriesCollectionFilters = [];
 let ecransSortDir = 1;
+let seriesSortMode = 'note';
+let seriesSortDir = 1;
 
 // ── Mémorisation tris/filtres (chantier 8) : une clé localStorage pour toutes les pages ──
 // Chaque page stocke : tags/formats actifs, reviews, tri (mode + sens). Restauration silencieuse au chargement.
@@ -3665,7 +3605,7 @@ function mangaMatchesTag(m, tag) {
 // Restauration des préférences (une seule fois, avant le premier rendu de page)
 (function restoreSlidouPrefs() {
   const p = getAllPrefs();
-  const modes = { bibliographie: ['auteur', 'note', 'alpha'], films: ['réalisateur', 'note', 'alpha'], series: [], jeux: ['note', 'alpha'], musique: ['artiste', 'note', 'alpha'], anime: ['note', 'titre'], manga: ['auteur', 'note', 'alpha'] };
+  const modes = { bibliographie: ['auteur', 'note', 'alpha'], films: ['réalisateur', 'note', 'alpha'], series: ['réalisateur', 'note', 'alpha'], jeux: ['note', 'alpha'], musique: ['artiste', 'note', 'alpha'], anime: ['note', 'titre'], manga: ['auteur', 'note', 'alpha'] };
   Object.keys(modes).forEach(page => {
     const value = p[page];
     if (!value || typeof value !== 'object' || Array.isArray(value)) { delete p[page]; return; }
@@ -3689,6 +3629,8 @@ function mangaMatchesTag(m, tag) {
   }
   if (p['series']) {
     seriesCollectionFilters = (p['series'].tags || []).slice();
+    if (p['series'].sortMode) seriesSortMode = p['series'].sortMode;
+    if (p['series'].sortDir) seriesSortDir = p['series'].sortDir;
   }
   if (p['jeux']) {
     jeuxCollectionFilters = (p['jeux'].tags || []).slice();
@@ -3767,7 +3709,7 @@ mangaData[a].forEach(function(m) {
 
   const sortContainer = document.getElementById('manga-sort');
   sortContainer.innerHTML = '<span class="anime-sort-label">tri :</span>';
-  ['auteur', 'note', 'titre'].forEach(function(mode) {
+  ['note', 'titre', 'auteur'].forEach(function(mode) {
     const btn = document.createElement('button');
     const internalMode = mode === 'titre' ? 'alpha' : mode;
     btn.className = 'anime-sort-btn' + (mangaSortMode === internalMode ? ' active' : '');
@@ -3957,15 +3899,7 @@ function renderManga() {
       return true;
     });
 
-    filteredGlobal.sort(function(a, b) {
-      if (mangaSortMode === 'note') {
-        if (a.note === null && b.note === null) return (a.title.localeCompare(b.title)) * mangaSortDir;
-        if (a.note === null) return 1; if (b.note === null) return -1;
-        return (b.note - a.note) * mangaSortDir;
-      } else {
-        return (a.title.localeCompare(b.title)) * mangaSortDir;
-      }
-    });
+    filteredGlobal.sort((a, b) => compareCollectionEntries(a, b, mangaSortMode, mangaSortDir));
 
     const mangaLabel = q
       ? filteredGlobal.length + " manga" + (filteredGlobal.length !== 1 ? "s" : "") + " trouvé" + (filteredGlobal.length !== 1 ? "s" : "") // v31 (A4) : « 1 manga trouvé » (motif anime)
