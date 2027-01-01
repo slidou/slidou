@@ -8248,5 +8248,12 @@ They managed to make it suck even more than the manga, and I must admit, I wasn'
   { id: 45574, title: "Holy Knight Light", note: 3, tags: ["short","archived"] },
   { id: 64811, title: "Migun Nagala!", note: null, tags: ["short","archived"] },
   { id: 31738, title: "Nanairo Kakumei", note: null, tags: ["short","archived"] },
+  { id: 65090, title: "P-Oshikatsu Kyoudan e Youkoso", note: 3, tags: ["music","archived"] },
+  { id: 64881, title: "Monstruo", note: 2.5, tags: ["music","archived"] },
+  { id: 63893, title: "Ego", note: 2.5, tags: ["music","+","archived"] },
+  { id: 63344, title: "The Edge", note: 2, tags: ["music","archived"] },
+  { id: 62536, title: "Moonphase Waltz", note: 3, tags: ["music","archived"] },
+  { id: 63340, title: "Battou (2024)", note: 3, tags: ["music","archived"] },
+  { id: 65636, title: "Yuanshen: Liu Zhounian Zhutiqu - Feng de Laixin", note: 2.5, tags: ["music","archived"] },
   { id: 21, title: "One Piece", note: 5, tags: ["normal episode","favorite","rank:1"] },
 ];

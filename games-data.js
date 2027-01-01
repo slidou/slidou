@@ -55,5 +55,6 @@ const gamesData = [
   { title: "nophenia", note: 4, cover: "games/nophenia.jpg", link: "https://backloggd.com/games/nophenia/" },
   { title: "Land of Ghosts", note: 4, cover: "games/landofghosts.jpg", link: "https://backloggd.com/games/land-of-ghosts/" },
   { title: "Cirno! Lifts a Boulder", note: 3, cover: "games/cirno.jpg", link: "https://backloggd.com/games/cirno-lifts-a-boulder/" },
-  { title: "Cassette Beasts", note: 3, cover: "games/cassette.jpg", link: "https://backloggd.com/games/cassette-beasts/" }
+  { title: "Cassette Beasts", note: 3.5, cover: "games/cassette.jpg", link: "https://backloggd.com/games/cassette-beasts/" },
+  { title: "Vholume", note: 3.5, cover: "games/vholume.jpg", link: "https://backloggd.com/games/vholume/" }
 ];

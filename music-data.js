@@ -420,5 +420,11 @@ const musicData = {
   ],
   "BTS": [
     { title: "Love Yourself 轉 'Tear'", note: 1.5, cover: "music/tear.webp", link: "https://rateyourmusic.com/release/album/bts/love-yourself-%E8%BD%89-tear/" },
+  ],
+  "Wonder Girls": [
+    { title: "Reboot", note: 3, cover: "music/reboot.webp", link: "https://rateyourmusic.com/release/album/wonder-girls/reboot/" },
+  ],
+  "SHINee": [
+    { title: "1 of 1", note: 2.5, cover: "music/1of1.webp", link: "https://rateyourmusic.com/release/album/shinee/1-of-1/" },
   ]
 };
