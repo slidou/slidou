@@ -2452,3 +2452,12 @@ h2.collapsed-creator .creator-arrow {
   .recap-filters{gap:12px;padding:10px 0}.recap-filters button{min-height:44px}
   .recap-dist-row{grid-template-columns:70px minmax(0,1fr) 25px;gap:8px}
 }
+
+/* Coups de cœur : largeur intrinsèque plafonnée, écarts entre les images réguliers. */
+.home-recap #recap-favorites{--fav-height:217px;--fav-gap:22px;--fav-max:calc((100% - 3 * var(--fav-gap)) / 4);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--fav-gap);align-items:flex-start}
+.home-recap #recap-favorites .book-card{flex:0 0 auto;width:min(calc(var(--fav-height) * var(--fav-ratio,.68)),var(--fav-max));max-width:100%;margin:0}
+.home-recap #recap-favorites .cover-stack{height:var(--fav-height);width:100%;aspect-ratio:auto}
+.home-recap #recap-favorites .cover-stack>img{object-position:center!important}
+@media(max-width:1100px){.home-recap #recap-favorites{--fav-height:180px}}
+@media(max-width:768px){.home-recap #recap-favorites{--fav-height:167px;--fav-gap:17px;--fav-max:calc((100% - var(--fav-gap)) / 2)}}
+@media(max-width:480px){.home-recap #recap-favorites{justify-content:center}}

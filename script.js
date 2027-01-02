@@ -2878,7 +2878,14 @@ let currentRecap = null, recapChapter = "overview", recapFilter = "all";
 function recapCardClass(cat) { return cat === "musique" ? "recap-music-card" : (cat === "film" || cat === "série") ? "recap-ecrans-card" : ""; }
 function buildRecapCard(item, extraClass, favorite = false, status = "") {
   const card = document.createElement("div"); card.className = "book-card " + extraClass;
-  const img = document.createElement("img"); img.loading = "lazy"; img.alt = item.title; if (item.img) img.src = item.img; if (item.blur) img.style.filter = "blur(6px)";
+  const img = document.createElement("img"); img.loading = "lazy"; img.alt = item.title;
+  if (favorite) {
+    const applyRatio = () => { if (img.naturalWidth && img.naturalHeight) card.style.setProperty("--fav-ratio", img.naturalWidth / img.naturalHeight); };
+    img.addEventListener("load", applyRatio, {once:true});
+    if (item.img) img.src = item.img;
+    if (img.complete) applyRatio();
+  } else if (item.img) img.src = item.img;
+  if (item.blur) img.style.filter = "blur(6px)";
   const title = document.createElement("div"); title.className = "book-title"; title.textContent = item.title; card.append(img, title);
   if (favorite || status) { const meta = document.createElement("div"); meta.className = "recap-card-meta"; meta.textContent = favorite ? (RECAP_LABELS[item.t] || item.t) : status; card.append(meta); }
   return card;
