@@ -390,7 +390,50 @@ function getOldNote(item) {
 // v26 : l'ancien handler « menu-toggle → nav.open » est retiré — la nav
 // latérale est remplacée sur mobile par la barre basse + la feuille « plus »
 // (mobile.css v24) et le bouton ☰ est caché sur PC : ce code ne servait plus.
+// Reprise de navigation, uniquement pendant la session : garder les vues DOM et leurs lots.
+const collectionViews = new Set(['bibliographie', 'films', 'series', 'jeux', 'musique', 'anime', 'manga']);
+const renderedCollections = new Set();
+const collectionScroll = (() => {
+  const saved = new Map();
+  let active = null, generation = 0;
+  const box = () => document.querySelector('.content');
+  function put(position) {
+    window.scrollTo({ top: position.win, behavior: 'instant' });
+    box().scrollTo({ top: position.box, behavior: 'instant' });
+  }
+  return {
+    leave(key) {
+      ++generation;
+      if (collectionViews.has(key)) saved.set(key, { win: window.scrollY, box: box().scrollTop });
+    },
+    enter(key) {
+      active = key;
+      const token = ++generation;
+      const position = saved.get(key) || { win: 0, box: 0 };
+      put(position);
+      // Le menu mobile libère le scroll en fin de clic ; ne jamais écraser une recherche ultérieure.
+      if (document.body.style.overflow === 'hidden') queueMicrotask(() => {
+        if (token === generation) put(position);
+      });
+    },
+    reset(...keys) {
+      ++generation;
+      for (const key of keys) saved.delete(key);
+      if (keys.includes(active)) put({ win: 0, box: 0 });
+    }
+  };
+})();
+function collectionKey(page) {
+  return page === 'ecrans' ? document.querySelector('.sub-nav-link.active')?.dataset.subpage : page;
+}
+function renderCollectionOnce(key, render) {
+  if (renderedCollections.has(key)) return;
+  render();
+  renderedCollections.add(key);
+}
 function navigateTo(page) {
+  const previous = document.querySelector('.page.active')?.id.slice(5);
+  collectionScroll.leave(collectionKey(previous));
   document.querySelectorAll('[data-page]').forEach(l => l.classList.remove('active'));
   document.querySelector(`[data-page="${page}"]`).classList.add('active');
 
@@ -408,43 +451,24 @@ function navigateTo(page) {
   nextPage.setAttribute('tabindex', '-1');
   nextPage.focus({ preventScroll: true });
 
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  document.querySelector('.content').scrollTo({ top: 0, behavior: 'instant' });
-
   writeLocal('activePage', page);
   
   if (page === 'home') initHome();
   if (page === 'bibliographie') {
-    document.getElementById('bibliographyContent').dataset.initialized = '';
-    document.getElementById('search-biblio').value = '';
-    // v28 : on passe par biblioData() pour que le filtre « reviews » mémorisé s'applique aussi au retour sur la page
-    generateBibliography(biblioData(), false);
+    renderCollectionOnce('bibliographie', () => generateBibliography(biblioData(), !!document.getElementById('search-biblio').value));
   }
   if (page === 'ecrans') {
-    ecransSearchQuery = '';
-    document.getElementById('search-ecrans').value = '';
-    const activeSubEcran = document.querySelector('.sub-nav-link.active').dataset.subpage;
+    const activeSubEcran = collectionKey(page);
     setupEcransSort(activeSubEcran);
-    // v29 (A2) : on régénère la sous-page réellement active (avant : generateFilms même quand séries était active)
-    if (activeSubEcran === 'series') generateSeries();
-    else generateFilms();
+    renderCollectionOnce(activeSubEcran, () => {
+      if (activeSubEcran === 'series') generateSeries(filterData(series, ecransSearchQuery), !!ecransSearchQuery);
+      else generateFilms(filterData(films, ecransSearchQuery), !!ecransSearchQuery);
+    });
   }
-  if (page === 'jeux') {
-    document.getElementById('search-jeux').value = '';
-    generateGames();
-  }
-  if (page === 'musique') {
-    document.getElementById('search-musique').value = '';
-    generateMusique();
-  }
-  if (page === 'anime') {
-    document.getElementById('search-anime').value = '';
-    generateAnime();
-  }
-  if (page === 'manga') {
-    document.getElementById('search-manga').value = '';
-    generateManga();
-  }
+  if (page === 'jeux') renderCollectionOnce(page, () => generateGames());
+  if (page === 'musique') renderCollectionOnce(page, () => generateMusique());
+  if (page === 'anime') renderCollectionOnce(page, () => generateAnime());
+  if (page === 'manga') renderCollectionOnce(page, () => generateManga());
   if (page === 'statistiques') generateStats();
   if (page === 'apropos') {
     updateTamagotchiUI();
@@ -455,6 +479,7 @@ function navigateTo(page) {
 
   // v24 : synchronise l'état actif de la barre de navigation mobile
   if (typeof window.slidouSyncMobileNav === 'function') window.slidouSyncMobileNav(page);
+  collectionScroll.enter(collectionKey(page));
 }
 
 document.querySelectorAll('[data-page]').forEach(link => {
@@ -948,6 +973,7 @@ document.querySelectorAll('.sub-nav-link').forEach(link => {
     // v36 (N3) : sous-onglet déjà actif → clic inerte (pas de re-rendu)
     if (link.classList.contains('active')) return;
     const subpage = link.dataset.subpage;
+    collectionScroll.leave(collectionKey('ecrans'));
 
     setupEcransSort(subpage);
 
@@ -966,8 +992,11 @@ document.querySelectorAll('.sub-nav-link').forEach(link => {
     const isSearch = !!ecransSearchQuery;
 
     // v29 (A4) : plus d'écriture du compteur ici — generateFilms/generateSeries passent par setEcransCounter
-    if (subpage === 'films') generateFilms(filteredFilms, isSearch);
-    if (subpage === 'series') generateSeries(filteredSeries, isSearch);
+    renderCollectionOnce(subpage, () => {
+      if (subpage === 'films') generateFilms(filteredFilms, isSearch);
+      if (subpage === 'series') generateSeries(filteredSeries, isSearch);
+    });
+    collectionScroll.enter(subpage);
   });
 });
 
@@ -2501,6 +2530,7 @@ document.getElementById('search-biblio').addEventListener('input', e => {
   const query = e.target.value;
   let dataToSearch = showOnlyReviewsBiblio ? filterByReview(books) : books;
   generateBibliography(filterData(dataToSearch, query), true);
+  collectionScroll.reset('bibliographie');
 });
 
 document.getElementById('search-ecrans').addEventListener('input', e => {
@@ -2512,16 +2542,20 @@ document.getElementById('search-ecrans').addEventListener('input', e => {
   // v29 (A4) : plus d'écriture du compteur ici — les deux générateurs passent par setEcransCounter
   generateFilms(filteredFilms, isSearch);
   generateSeries(filteredSeries, isSearch);
+  renderedCollections.add('films'); renderedCollections.add('series');
+  collectionScroll.reset('films', 'series');
 });
 
 document.getElementById('search-jeux').addEventListener('input', e => {
   const query = e.target.value;
   generateGames(filterData(games, query), true);
+  collectionScroll.reset('jeux');
 });
 
 document.getElementById('search-musique').addEventListener('input', e => {
   const query = e.target.value;
   generateMusique(filterData(musique, query), true);
+  collectionScroll.reset('musique');
 });
 
 const typeColors = { film: "dot-film", livre: "dot-livre", jeu: "dot-jeu", musique: "dot-musique", anime: "dot-anime", "série": "dot-serie", manga: "dot-manga" };
@@ -4433,9 +4467,9 @@ document.getElementById('player-bar').addEventListener('click', function(e) {
 if (typeof playerTracks !== 'undefined' && playerTracks.length > 0) loadTrack(0);
 
 document.getElementById('toggle-tags-btn').addEventListener('click', function() { tagsExpanded = !tagsExpanded; renderAnimeTags(); });
-document.getElementById('search-anime').addEventListener('input', function() { animeDisplayed = 0; applyAnimeFilter(); });
+document.getElementById('search-anime').addEventListener('input', function() { animeDisplayed = 0; applyAnimeFilter(); collectionScroll.reset('anime'); });
 document.getElementById('load-more-anime').addEventListener('click', renderAnimeBatch);
-document.getElementById('search-manga').addEventListener('input', function() { renderManga(); });
+document.getElementById('search-manga').addEventListener('input', function() { renderManga(); collectionScroll.reset('manga'); });
 
 // ── RÉDUIRE LES CRÉATEURS (Écouteur global) ──
 document.addEventListener('click', function(e) {
@@ -4733,11 +4767,6 @@ function renderCurrently() {
   function openResult(m) {
     closePalette();
     navigateTo(pageMap[m.cat].page);
-    const localInput = document.getElementById(pageMap[m.cat].input);
-    if (localInput) {
-      localInput.value = m.title;
-      localInput.dispatchEvent(new Event('input'));
-    }
     // Page Écrans : bascule sur la bonne sous-page (films ou séries)
     if (m.cat === 'Film' || m.cat === 'Série') {
       const targetSub = (m.cat === 'Série') ? 'series' : 'films';
@@ -4746,6 +4775,11 @@ function renderCurrently() {
         const subLink = document.querySelector('.sub-nav-link[data-subpage="' + targetSub + '"]');
         if (subLink) subLink.click();
       }
+    }
+    const localInput = document.getElementById(pageMap[m.cat].input);
+    if (localInput) {
+      localInput.value = m.title;
+      localInput.dispatchEvent(new Event('input'));
     }
   }
 
