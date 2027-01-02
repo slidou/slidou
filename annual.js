@@ -101,7 +101,7 @@
       if (!cats.includes(t)) cats.push(t);
       ensure(t);
       const rating = group.record?.item.note;
-      const w={t,title:e.title,img:e.img,blur:annual.some(a=>!!a.blur),first:e.d,entries:annual,collectionRating:Number.isFinite(rating)&&rating>=0&&rating<=5?rating:null};
+      const w={t,title:e.title,img:e.img,blur:annual.some(a=>!!a.blur),first:e.d,entries:annual,collectionRating:Number.isFinite(rating)&&rating>=.5&&rating<=5?rating:null};
       works[key]=w;
       const before=group.all.some(item=>item.d.slice(0,4)<yearStr);
       const events=new Map();
