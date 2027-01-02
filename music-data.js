@@ -426,5 +426,8 @@ const musicData = {
   ],
   "SHINee": [
     { title: "1 of 1", note: 2.5, cover: "music/1of1.webp", link: "https://rateyourmusic.com/release/album/shinee/1-of-1/" },
+  ],
+  "underscores": [
+    { title: "Wallsocket", note: 2.5, cover: "music/wallsocket.webp", link: "https://rateyourmusic.com/release/album/underscores/wallsocket/" },
   ]
 };
