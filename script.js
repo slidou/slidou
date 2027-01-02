@@ -3105,8 +3105,10 @@ const yearSelect = document.getElementById("calendar-picker-year");
 function calendarPickerYears() {
   const years = new Set([new Date().getFullYear(), viewedYear]);
   for (const entry of (typeof journal !== "undefined" && Array.isArray(journal) ? journal : [])) {
-    if (typeof entry.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.d)) {
-      const year = Number(entry.d.slice(0,4));
+    const date = entry?.d;
+    if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
+        && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date) {
+      const year = Number(date.slice(0, 4));
       if (year >= 1000 && year <= 9999) years.add(year);
     }
   }
@@ -4927,6 +4929,7 @@ function renderCurrently() {
   document.addEventListener('keydown', function(e) {
     if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
       e.preventDefault();
+      if (monthPicker.open) return;
       if (palette.classList.contains('open')) input.focus(); else openPalette();
     } else if (e.key === 'Escape' && palette.classList.contains('open')) {
       closePalette();
