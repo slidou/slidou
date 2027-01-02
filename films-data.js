@@ -393,4 +393,7 @@ const filmsData = {
     { title: "Nowhere To Lay My Eyes", note: 3.5, cover: "films/ntlme.webp", link: "https://www.senscritique.com/film/nowhere_to_lay_my_eyes/139091813", tags: ["archived"] },
     { title: "Small Flower", note: null, cover: "films/smallflower.webp", link: "https://www.senscritique.com/film/small_flower/129189024", tags: ["court métrage","archived"] },
   ],
+    "Stephen Chow": [
+    { title: "Crazy Kung-Fu", note: 4, cover: "films/kung.webp", link: "https://www.senscritique.com/film/crazy_kung_fu/376932", tags: ["coup de coeur"] },
+  ],
 };
