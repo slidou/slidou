@@ -2886,11 +2886,36 @@ function buildRecapCard(item, extraClass, favorite = false, status = "") {
 function recapItems(cat) { let r = currentRecap; return [...r.finished[cat].map(w=>[w,"Terminée","finished"]), ...r.ongoing[cat].map(w=>[w,"En cours","ongoing"]), ...(cat==="jeu"?r.endless.map(w=>[w,"Sans fin","endless"]):[])]; }
 function renderRecapDistribution(r) {
   const host = document.getElementById("recap-distribution"); host.replaceChildren(); const max = Math.max(1,...r.categories.map(t=>r.finished[t].length));
-  for (const cat of r.categories) { const count=r.finished[cat].length; const row=document.createElement("div"); row.className="recap-dist-row"; const label=document.createElement("span"); label.textContent=RECAP_LABELS[cat]; const bar=document.createElement("span"); bar.className="recap-dist-track"; const fill=document.createElement("i"); fill.style.width=(100*count/max)+"%"; bar.append(fill); const num=document.createElement("b"); num.textContent=count; row.append(label,bar,num);host.append(row); }
+  for (const cat of r.categories) { const count=r.finished[cat].length; const row=document.createElement("div"); row.className="recap-dist-row"; const label=document.createElement("span"); label.textContent=RECAP_LABELS[cat] || cat; const bar=document.createElement("span"); bar.className="recap-dist-track"; const fill=document.createElement("i"); fill.style.width=(100*count/max)+"%"; bar.append(fill); const num=document.createElement("b"); num.textContent=count; row.append(label,bar,num);host.append(row); }
 }
 function renderRecapChapters() {
+  if (recapChapter !== "overview" && !currentRecap.categories.includes(recapChapter)) {
+    recapChapter = "overview";
+    recapFilter = "all";
+  }
   const list=document.getElementById("recap-chapter-list"); list.replaceChildren();
-  for (const cat of ["overview",...currentRecap.categories]) { const button=document.createElement("button"); button.type="button"; button.className="recap-chapter-button"; button.dataset.chapter=cat; button.setAttribute("aria-pressed",String(cat===recapChapter)); const label=document.createElement("span"); label.textContent=cat==="overview"?"Vue générale":RECAP_LABELS[cat]; button.append(label); if(cat!=="overview"){const n=document.createElement("small"); n.textContent=recapItems(cat).length;button.append(n);} button.addEventListener("click",()=>{if(recapChapter===cat)return;recapChapter=cat;recapFilter="all";showRecapChapter();});list.append(button); }
+  for (const cat of ["overview", ...currentRecap.categories]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "recap-chapter-button";
+    button.dataset.chapter = cat;
+    button.setAttribute("aria-pressed", String(cat === recapChapter));
+    const label = document.createElement("span");
+    label.textContent = cat === "overview" ? "Vue générale" : (RECAP_LABELS[cat] || cat);
+    button.append(label);
+    if (cat !== "overview") {
+      const count = document.createElement("small");
+      count.textContent = recapItems(cat).length;
+      button.append(count);
+    }
+    button.addEventListener("click", () => {
+      if (recapChapter === cat) return;
+      recapChapter = cat;
+      recapFilter = "all";
+      showRecapChapter();
+    });
+    list.append(button);
+  }
   showRecapChapter();
 }
 function showRecapChapter() {
@@ -2901,7 +2926,7 @@ function showRecapChapter() {
   if(overview){document.getElementById("recap-visual").replaceChildren();return;}
   const cat=recapChapter, items=recapItems(cat), p=r.precision[cat];
   document.getElementById("recap-chapter-kicker").textContent=recapYear+" · collection";
-  document.getElementById("recap-chapter-title").textContent=RECAP_LABELS[cat];
+  document.getElementById("recap-chapter-title").textContent=RECAP_LABELS[cat] || cat;
   const stats=document.getElementById("recap-chapter-stats");stats.replaceChildren();
   for(const [n,label] of [[r.finished[cat].length,cat==="musique"?"projets écoutés":"œuvres terminées"],[p.revisit,"revisites datées"],[p.first,"découvertes attestées"]]){const e=document.createElement("span"),b=document.createElement("strong");b.textContent=n;e.append(b," "+label);stats.append(e);}
   const filters=document.getElementById("recap-filters");filters.replaceChildren();
@@ -5026,6 +5051,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   function drawWrapped(canvas, data, mode, imgs) {
     var P = WRAPPED_MODES[mode];
+    var hasFavs = data.picks.length > 0;
+    // Sans couvertures, répartir les blocs sur la même carte au lieu de réserver leur emplacement.
+    var heroOffset = hasFavs ? 0 : 44;
+    var activityOffset = hasFavs ? 0 : 130;
     var ctx = canvas.getContext('2d');
     ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -5069,36 +5098,37 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     ctx.font = '170px "IM Fell English"';
     ctx.textAlign = 'center';
     ctx.fillStyle = P.secondary;
-    ctx.font = '500 16px "Space Grotesk"'; ctx.fillText('BILAN CULTUREL', W / 2, 224);
+    ctx.font = '500 16px "Space Grotesk"'; ctx.fillText('BILAN CULTUREL', W / 2, 224 + heroOffset);
     ctx.fillStyle = P.ink; ctx.font = '170px "IM Fell English"';
     const yearWidth = ctx.measureText(data.year + '.').width;
-    ctx.fillText(data.year, W / 2 - ctx.measureText('.').width / 2, 366);
-    ctx.fillStyle = P.hm[4]; ctx.textAlign = 'left'; ctx.fillText('.', (W-yearWidth)/2+ctx.measureText(data.year).width,366);ctx.textAlign='center';ctx.fillStyle=P.ink;
+    ctx.fillText(data.year, W / 2 - ctx.measureText('.').width / 2, 366 + heroOffset);
+    ctx.fillStyle = P.hm[4]; ctx.textAlign = 'left'; ctx.fillText('.', (W-yearWidth)/2+ctx.measureText(data.year).width,366 + heroOffset);ctx.textAlign='center';ctx.fillStyle=P.ink;
 
     /* ── œuvres terminées ── */
     ctx.font = '700 92px "Space Grotesk"';
-    ctx.fillText(String(data.totalFinished), W / 2, 478);
+    ctx.fillText(String(data.totalFinished), W / 2, 478 + heroOffset);
     ctx.fillStyle = P.secondary;
     ctx.font = '500 24px "Space Grotesk"';
     try { ctx.letterSpacing = '4px'; } catch (e) {}
-    ctx.fillText('ŒUVRES TERMINÉES', W / 2, 522);
+    ctx.fillText('ŒUVRES TERMINÉES', W / 2, 522 + heroOffset);
     try { ctx.letterSpacing = '0px'; } catch (e) {}
     if (data.detail) {
       var fs = 25;
       ctx.font = fs + 'px "Space Grotesk"';
       while (ctx.measureText(data.detail).width > 920 && fs > 16) { fs--; ctx.font = fs + 'px "Space Grotesk"'; }
-      ctx.fillText(data.detail, W / 2, 568);
+      ctx.fillText(data.detail, W / 2, 568 + heroOffset, 920);
     }
 
     /* ── heatmap ── */
     ctx.fillStyle = P.secondary;
     ctx.font = '500 19px "Space Grotesk"';
     try { ctx.letterSpacing = '5px'; } catch (e) {}
-    ctx.fillText("ACTIVITÉ DE L'ANNÉE", W / 2, 640);
+    ctx.fillText("ACTIVITÉ DE L'ANNÉE", W / 2, 640 + activityOffset);
     try { ctx.letterSpacing = '0px'; } catch (e) {}
     var cw = 11.5, gap = 3.4, step = cw + gap;
     var gw = data.weeks * step - gap;
-    var x0 = (W - gw) / 2, gy = 700;
+    var x0 = (W - gw) / 2, gy = 700 + activityOffset;
+    var rowStep = hasFavs ? step : 26;
     ctx.font = '15px "Space Grotesk"';
     ctx.fillStyle = P.faint;
     ctx.textAlign = 'left';
@@ -5108,16 +5138,17 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     for (var i = 0; i < data.cells.length; i++) {
       var lvl = data.cells[i];
       if (lvl < 0) continue;
-      var cx = x0 + Math.floor(i / 7) * step, cy = gy + (i % 7) * step;
+      var cx = x0 + Math.floor(i / 7) * step, cy = gy + (i % 7) * rowStep;
       ctx.fillStyle = lvl === 0 ? P.hmOff : P.hm[lvl];
       rr(ctx, cx, cy, cw, cw, 3); ctx.fill();
     }
 
     /* ── coups de cœur ── */
-    var hasFavs = data.picks.length > 0;
     ctx.strokeStyle=P.filetSoft; ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(90,600);ctx.lineTo(W-90,600);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(90,830);ctx.lineTo(W-90,830);ctx.stroke();
+    var activityStart = hasFavs ? 600 : 698;
+    var activityEnd = hasFavs ? 830 : 1030;
+    ctx.beginPath();ctx.moveTo(90,activityStart);ctx.lineTo(W-90,activityStart);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(90,activityEnd);ctx.lineTo(W-90,activityEnd);ctx.stroke();
     var favTop = 878;
     if (hasFavs) {
       ctx.fillStyle = P.secondary;
@@ -5142,8 +5173,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
 
     /* ── stats signature ── */
-    var sy = hasFavs ? 1265 : 1000;
-    ctx.strokeStyle=P.filetSoft;ctx.beginPath();ctx.moveTo(90,1224);ctx.lineTo(W-90,1224);ctx.stroke();
+    var sy = hasFavs ? 1265 : 1110;
+    if (hasFavs) {
+      ctx.strokeStyle=P.filetSoft;ctx.beginPath();ctx.moveTo(90,1224);ctx.lineTo(W-90,1224);ctx.stroke();
+    }
     ctx.fillStyle = P.secondary;
     ctx.textAlign = 'center';
     for (var s = 0; s < data.stats.length; s++) {
@@ -5158,10 +5191,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     var bh = 42, bw = bh * 84 / 90;
     var gtot = bw + 22 + tw;
     var gleft = W / 2 - gtot / 2;
-    if (imgs.budgie) ctx.drawImage(imgs.budgie, gleft, 1364 - bh + 8, bw, bh);
+    var signatureY = hasFavs ? 1368 : (data.stats.length ? 1280 : 1210);
+    if (imgs.budgie) ctx.drawImage(imgs.budgie, gleft, signatureY + 4 - bh, bw, bh);
     ctx.fillStyle = P.secondary;
     ctx.textAlign = 'left';
-    ctx.fillText(dev, gleft + bw + 22, 1368);
+    ctx.fillText(dev, gleft + bw + 22, signatureY);
   }
 
   /* ── modale ── */
