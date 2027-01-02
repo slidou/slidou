@@ -4914,7 +4914,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   var WRAPPED_MODES = {
     jour: {
-      bg: '#f4f1ea', ink: '#2b2b2b', secondary: 'rgba(43,43,43,.62)',
+      bg: '#f4f1ea', ink: '#2b2b2b', secondary: 'rgba(43,43,43,.68)',
       faint: 'rgba(43,43,43,.30)', filet: 'rgba(43,43,43,.40)', filetSoft: 'rgba(43,43,43,.18)',
       hm: ['rgba(43,91,158,.10)', 'rgba(43,91,158,.28)', 'rgba(43,91,158,.48)', 'rgba(43,91,158,.68)', 'rgba(43,91,158,.92)'],
       hmOff: 'rgba(43,43,43,.05)', accent: '#b8860b'
@@ -5079,12 +5079,22 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     while (remaining && lines.length < 3) {
       if (ctx.measureText(remaining).width <= width) { lines.push(remaining); break; }
       const last = lines.length === 2, units = Array.from(remaining);
-      let count = units.length;
-      while (count > 1 && ctx.measureText(units.slice(0, count).join('') + (last ? '…' : '')).width > width) count--;
+      const suffix = last ? '…' : '';
+      let low = 1, high = units.length - 1, count = 0;
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        if (ctx.measureText(units.slice(0, mid).join('') + suffix).width <= width) {
+          count = mid;
+          low = mid + 1;
+        } else {
+          high = mid - 1;
+        }
+      }
+      if (!count) { lines.push('…'); break; }
       let fits = units.slice(0, count).join('');
       const space = fits.lastIndexOf(' ');
       if (!last && space > 0) { count = Array.from(fits.slice(0, space)).length; fits = units.slice(0, count).join(''); }
-      lines.push(fits.trimEnd() + (last ? '…' : ''));
+      lines.push(fits.trimEnd() + suffix);
       if (last) break;
       remaining = units.slice(count).join('').trimStart();
     }
