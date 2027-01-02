@@ -1520,5 +1520,5 @@ const journalData = [
 { d: "2027-01-01", t: "musique", title: "Reboot'", img: "music/reboot.webp", note: "première écoute" },
 { d: "2027-01-01", t: "musique", title: "1 of 1", img: "music/1of1.webp", note: "première écoute" },
 { d: "2027-01-01", t: "musique", title: "Wallsocket", img: "music/wallsocket.webp", note: "première écoute" },
-{ d: "2026-01-02", t: "film", title: "Crazy Kung-Fu", img: "films/kung.webp", note: "excellent film et vraiment marrant, j'ai passé un bon moment" },
+{ d: "2027-01-02", t: "film", title: "Crazy Kung-Fu", img: "films/kung.webp", note: "excellent film et vraiment marrant, j'ai passé un bon moment" },
 ];
