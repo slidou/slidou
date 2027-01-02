@@ -2508,3 +2508,39 @@ h2.collapsed-creator .creator-arrow {
 @media(max-width:1100px){.home-recap #recap-favorites{--fav-height:180px}}
 @media(max-width:768px){.home-recap #recap-favorites{--fav-height:167px;--fav-gap:17px;--fav-max:calc((100% - var(--fav-gap)) / 2)}}
 @media(max-width:480px){.home-recap #recap-favorites{justify-content:center}}
+
+/* V50 - comparaison annuelle : un seul bouton discret, détails à la demande. */
+.recap-compare-btn{border:1px solid var(--border-color);border-radius:4px;padding:8px 11px;background:transparent;color:var(--secondary-text);font:500 13px "Space Grotesk",sans-serif;white-space:nowrap;cursor:pointer}
+.recap-compare-btn:hover{color:var(--link-color);border-color:var(--link-color)}
+.recap-compare-btn:focus-visible,.recap-compare-dialog :focus-visible{outline:2px solid var(--link-color);outline-offset:3px}
+.recap-compare-dialog{margin:auto;box-sizing:border-box;width:min(670px,calc(100vw - 24px));max-height:calc(100dvh - 26px);padding:24px;overflow:auto;background:var(--bg-color);color:var(--text-color);border:1px solid var(--border-color);border-radius:9px;box-shadow:0 12px 40px var(--shadow-color);font:14px "Space Grotesk",sans-serif;color-scheme:light;text-align:left}
+body.dark-mode .recap-compare-dialog{color-scheme:dark}
+.recap-compare-dialog::backdrop{background:rgba(0,0,0,.53)}
+.recap-compare-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}
+.recap-compare-head h2{font-size:21px;font-weight:500;line-height:1.2;color:var(--author-text);margin:0 0 6px}
+.recap-compare-head p,.recap-compare-note{color:var(--secondary-text);font-size:12px;line-height:1.5;margin:0}
+#recap-compare-close{display:grid;place-items:center;min-width:40px;height:40px;border:1px solid var(--border-color);border-radius:4px;background:transparent;color:var(--secondary-text);font:24px/1 "Space Grotesk",sans-serif;cursor:pointer}
+#recap-compare-close:hover{color:var(--link-color);border-color:var(--link-color)}
+.recap-compare-years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.recap-compare-years label{display:grid;gap:5px;font-size:12px;color:var(--secondary-text)}
+.recap-compare-years select{max-width:100%;min-width:0;width:100%;min-height:44px;background:var(--sidebar-bg);color:var(--text-color);border:1px solid var(--border-color);border-radius:4px;padding:8px;font:16px "Space Grotesk",sans-serif}
+.recap-compare-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}
+.recap-compare-table col:first-child{width:44%}.recap-compare-table col:not(:first-child){width:28%}
+.recap-compare-table th,.recap-compare-table td{padding:9px 5px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--border-color);overflow-wrap:anywhere}
+.recap-compare-table th:first-child{text-align:left;font-weight:400}
+.recap-compare-table thead th{color:var(--author-text);font-weight:500;padding-top:5px}
+.recap-compare-table thead small{display:block;color:var(--secondary-text);font-size:10px;font-weight:400;margin-top:3px}
+.recap-compare-table td{font-weight:500;color:var(--author-text)}
+.recap-compare-table td small{display:block;font-size:10px;font-weight:400;color:var(--secondary-text)}
+.recap-compare-table .compare-subheading th{text-align:left;color:var(--secondary-text);font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding-top:19px}
+.recap-compare-table .compare-category td{font-weight:400}
+.recap-compare-note{margin-top:14px}
+@media(max-width:600px){
+  .recap-toolbar-tools{flex-wrap:wrap}
+  .recap-compare-btn{font-size:12px;padding:7px 9px;min-height:36px}
+  .recap-compare-dialog{padding:16px}
+  .recap-compare-head h2{font-size:18px}
+  .recap-compare-table{font-size:12px}
+  .recap-compare-table th,.recap-compare-table td{padding:8px 3px}
+  #recap-compare-close{min-width:44px;height:44px}
+}

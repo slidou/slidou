@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=49">
+  <link rel="stylesheet" href="style.css?v=50">
   <link rel="stylesheet" href="season.css?v=39">
   <link rel="stylesheet" href="mobile.css?v=41">
   <link rel="stylesheet" href="fragments.css?v=46">
@@ -77,7 +77,7 @@
             <button class="calendar-nav-btn" id="recap-prev-year" aria-label="année précédente">‹</button>
             <span class="home-month-title" id="recap-year-title" aria-live="polite"></span>
             <button class="calendar-nav-btn" id="recap-next-year" aria-label="année suivante">›</button>
-          </div><button id="wrapped-open-btn" class="wrapped-open-btn">carte à partager</button></div>
+          </div><button type="button" class="recap-compare-btn" id="recap-compare-btn" aria-haspopup="dialog" aria-controls="recap-compare-dialog" aria-expanded="false">comparer</button><button id="wrapped-open-btn" class="wrapped-open-btn">carte à partager</button></div>
         </header>
         <div class="recap-empty" id="recap-empty" style="display:none">aucune activité cette année</div>
         <div id="recap-content" class="recap-exhibition">
@@ -106,6 +106,15 @@
         <div class="home-calendar-grid" id="home-calendar-grid"></div>
       </div>
 
+      <dialog class="recap-compare-dialog" id="recap-compare-dialog" aria-labelledby="recap-compare-title">
+        <header class="recap-compare-head"><div><h2 id="recap-compare-title">Comparer les années</h2><p>Les œuvres de ton journal, côte à côte.</p></div><button type="button" id="recap-compare-close" aria-label="fermer la comparaison">×</button></header>
+        <div class="recap-compare-years">
+          <label for="recap-compare-a">Première année<select id="recap-compare-a" autofocus></select></label>
+          <label for="recap-compare-b">Deuxième année<select id="recap-compare-b"></select></label>
+        </div>
+        <div id="recap-compare-result" aria-live="polite"></div>
+        <p class="recap-compare-note">Comptage identique au bilan annuel. Les notes sont celles du catalogue actuel, uniquement pour les œuvres terminées et notées. Une année en cours n'est pas directement comparable à une année complète.</p>
+      </dialog>
       <dialog class="calendar-month-picker" id="calendar-month-picker" aria-labelledby="calendar-picker-heading">
         <form id="calendar-picker-form">
           <h2 id="calendar-picker-heading">choisir une date</h2>
@@ -371,10 +380,10 @@
 <script src="series-data.js?v=48"></script>
 <script src="games-data.js"></script>
 <script src="music-data.js"></script>
-<script src="annual.js?v=42"></script>
+<script src="annual.js?v=50"></script>
 <script src="fragments-data.js"></script>
 <script src="fragments.js?v=46"></script>
-<script src="script.js?v=49"></script>
+<script src="script.js?v=50"></script>
 <script src="season.js?v=45"></script>
 </body>
 </html>

@@ -100,7 +100,8 @@
       const e=annual[0], t=e.t;
       if (!cats.includes(t)) cats.push(t);
       ensure(t);
-      const w={t,title:e.title,img:e.img,blur:annual.some(a=>!!a.blur),first:e.d,entries:annual};
+      const rating = group.record?.item.note;
+      const w={t,title:e.title,img:e.img,blur:annual.some(a=>!!a.blur),first:e.d,entries:annual,collectionRating:Number.isFinite(rating)&&rating>=0&&rating<=5?rating:null};
       works[key]=w;
       const before=group.all.some(item=>item.d.slice(0,4)<yearStr);
       const events=new Map();
@@ -132,5 +133,31 @@
     }
     return {year:yearStr, yearEntries, works, categories:cats, finished, ongoing, endless, precision, favorites};
   }
-  return { classify, analyze };
+  // Comparison uses the exact same finished works and dated revisits as the annual report.
+  function summarize(report) {
+    const byCategory = Object.create(null);
+    const ratings = [];
+    let finished = 0, revisits = 0;
+    for (const cat of report.categories) {
+      const works = report.finished[cat] || [];
+      byCategory[cat] = works.length;
+      finished += works.length;
+      revisits += report.precision[cat]?.revisit || 0;
+      for (const work of works) if (Number.isFinite(work.collectionRating)) ratings.push(work.collectionRating);
+    }
+    return { finished, revisits, byCategory, rated:ratings.length,
+      average:ratings.length ? ratings.reduce((sum,n)=>sum+n,0)/ratings.length : null,
+      entries:report.yearEntries.length };
+  }
+  function comparisonYears(journal, viewedYear, currentYear) {
+    const validYear = y => Number.isInteger(y) && y >= 1000 && y <= 9999;
+    const years = new Set([viewedYear, currentYear, currentYear-1].filter(validYear));
+    for (const item of journal) if (item && validDate(item.d) && item.t && item.title) {
+      const y = Number(item.d.slice(0,4)); if(validYear(y)) years.add(y);
+    }
+    const min=Math.min(...years),max=Math.max(...years);
+    if(max-min<=100) for(let y=min;y<=max;y++) years.add(y);
+    return [...years].sort((a,b)=>b-a);
+  }
+  return { classify, analyze, summarize, comparisonYears };
 });

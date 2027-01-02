@@ -2727,6 +2727,53 @@ function analyzeAnnualJournal(yearStr) {
   });
 }
 
+// Compare annual reports without altering recapYear, currentRecap or the journal.
+const recapCompareDialog = document.getElementById('recap-compare-dialog');
+const recapCompareButton = document.getElementById('recap-compare-btn');
+const recapCompareA = document.getElementById('recap-compare-a');
+const recapCompareB = document.getElementById('recap-compare-b');
+function renderRecapComparison() {
+  const years = [Number(recapCompareA.value),Number(recapCompareB.value)];
+  const currentYear = new Date().getFullYear();
+  if (years[0] === years[1] || !years.every(y=>Number.isInteger(y)&&y>=1000&&y<=9999)) return;
+  const reports = years.map(y=>SlidouAnnual.summarize(analyzeAnnualJournal(String(y))));
+  for (const [select,other] of [[recapCompareA,years[1]],[recapCompareB,years[0]]]) {
+    for (const option of select.options) option.disabled = Number(option.value) === other;
+  }
+  const host=document.getElementById('recap-compare-result');
+  const table=document.createElement('table'); table.className='recap-compare-table';
+  const colgroup=document.createElement('colgroup');for(let i=0;i<3;i++)colgroup.append(document.createElement('col'));table.append(colgroup);
+  const thead=table.createTHead(),heading=thead.insertRow();
+  const topLabel=document.createElement('th');topLabel.scope='col';topLabel.textContent='Indicateurs';heading.append(topLabel);
+  const status=(y,r)=>y===currentYear?(r.entries?'En cours':'En cours · aucune activité'):y>currentYear?(r.entries?'Année future':'Aucune activité'):(r.entries?'':'Aucune activité');
+  years.forEach((y,i)=>{const th=document.createElement('th');th.scope='col';th.textContent=String(y);const label=status(y,reports[i]);if(label){const small=document.createElement('small');small.textContent=label;th.append(small);}heading.append(th);});
+  const body=table.createTBody(); const format=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+  const row=(label,get,category=false)=>{const tr=body.insertRow();if(category)tr.className='compare-category';const th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);for(const r of reports){const td=tr.insertCell();const v=get(r);td.textContent=v.text;if(v.detail){const small=document.createElement('small');small.textContent=v.detail;td.append(small);}}};
+  row('Œuvres terminées',r=>({text:format.format(r.finished)}));
+  row('Revisites datées',r=>({text:format.format(r.revisits)}));
+  row('Note moyenne',r=>({text:r.average===null?'—':format.format(r.average)+'/5',detail:r.rated?format.format(r.rated)+(r.rated===1?' notée':' notées'):'aucune note'}));
+  const split=body.insertRow(),section=document.createElement('th');split.className='compare-subheading';section.colSpan=3;section.textContent='Répartition des œuvres terminées';split.append(section);
+  const cats=[...new Set([...RECAP_CATS,...reports.flatMap(r=>Object.keys(r.byCategory))])];
+  for(const cat of cats) row(RECAP_LABELS[cat]||cat,r=>({text:format.format(r.byCategory[cat]||0)}),true);
+  host.replaceChildren(table);
+}
+function openRecapComparison() {
+  if (recapCompareDialog.open) return;
+  const years=SlidouAnnual.comparisonYears(journal,recapYear,new Date().getFullYear());
+  const a=years.includes(recapYear)?recapYear:years[0];
+  const b=years.find(y=>y<a)??years.find(y=>y!==a);
+  if(b===undefined)return;
+  for(const select of [recapCompareA,recapCompareB]) select.replaceChildren(...years.map(y=>new Option(String(y),String(y))));
+  recapCompareA.value=String(a);recapCompareB.value=String(b);
+  renderRecapComparison();
+  recapCompareDialog.showModal();recapCompareButton.setAttribute('aria-expanded','true');recapCompareA.focus({preventScroll:true});
+}
+recapCompareButton.addEventListener('click',openRecapComparison);
+for(const select of [recapCompareA,recapCompareB])select.addEventListener('change',renderRecapComparison);
+document.getElementById('recap-compare-close').addEventListener('click',()=>recapCompareDialog.close());
+recapCompareDialog.addEventListener('close',()=>{recapCompareButton.setAttribute('aria-expanded','false');if(recapCompareButton.getClientRects().length)recapCompareButton.focus({preventScroll:true});});
+recapCompareDialog.addEventListener('click',e=>{if(e.target!==recapCompareDialog)return;const b=recapCompareDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)recapCompareDialog.close();});
+
 function renderRecap() {
   const yearStr = recapYear.toString();
   const report = analyzeAnnualJournal(yearStr);
@@ -4929,7 +4976,7 @@ function renderCurrently() {
   document.addEventListener('keydown', function(e) {
     if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
       e.preventDefault();
-      if (monthPicker.open) return;
+      if (monthPicker.open || recapCompareDialog.open) return;
       if (palette.classList.contains('open')) input.focus(); else openPalette();
     } else if (e.key === 'Escape' && palette.classList.contains('open')) {
       closePalette();
