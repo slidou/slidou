@@ -2275,6 +2275,20 @@ h2.collapsed-creator .creator-arrow {
   border: 1px solid var(--border-color); border-radius: 8px;
 }
 .wrapped-actions { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+.wrapped-stage { position: relative; }
+.wrapped-lock { position: absolute; transform: translateX(-100%); width: 34px; height: 34px; display: grid; place-items: center; padding: 5px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--secondary-text); border-radius: 50%; cursor: pointer; opacity: .9; }
+.wrapped-lock[hidden], .wrapped-reroll[hidden] { display: none; }
+.wrapped-lock svg { width: 20px; height: 20px; }
+.wrapped-lock .lock-closed, .wrapped-lock[aria-pressed="true"] .lock-open { display: none; }
+.wrapped-lock[aria-pressed="true"] .lock-closed { display: inline; }
+.wrapped-lock[aria-pressed="true"] { border-color: var(--link-color); color: var(--link-color); opacity: 1; }
+.wrapped-lock:hover, .wrapped-lock:focus-visible { opacity: 1; }
+.wrapped-overlay[data-wrapped-mode="nuit"] .wrapped-lock { background: #1b1b1b; border-color: #777; color: #e0e0e0; }
+.wrapped-overlay[data-wrapped-mode="nuit"] .wrapped-lock[aria-pressed="true"] { border-color: #9dc5ff; color: #9dc5ff; }
+.wrapped-reroll { background: transparent; border: 1px solid var(--border-color); border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 13px; color: var(--text-color); cursor: pointer; white-space: nowrap; }
+.wrapped-reroll:disabled, .wrapped-dl:disabled { opacity: .45; cursor: not-allowed; }
+.wrapped-actions { flex-wrap: wrap; gap: 10px; }
+.wrapped-dialog { max-height: calc(100dvh - 24px); overflow: auto; }
 .wrapped-mode {
   background: none; border: none; font-size: 20px; cursor: pointer;
   color: var(--text-color); transition: transform .2s;

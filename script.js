@@ -4961,13 +4961,37 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   function wrappedFonts() {
     var l = [];
     try { l.push(document.fonts.load('700 92px "Space Grotesk"')); } catch (e) {}
+    try { l.push(document.fonts.load('500 31px "Space Grotesk"')); } catch (e) {}
     try { l.push(document.fonts.load('500 25px "Space Grotesk"')); } catch (e) {}
     try { l.push(document.fonts.load('170px "IM Fell English"')); } catch (e) {}
     try { l.push(document.fonts.load('italic 28px "IM Fell English"')); } catch (e) {}
     return Promise.all(l).catch(function () {});
   }
 
-  function wrappedCollect(yearStr) {
+  // Tirage par emplacement : les choix verrouillés restent en place, sans doublons.
+  function wrappedPick(favorites, previous = [], locks = new Set()) {
+    const pool = favorites.slice(), oldKeys = new Set(previous.map(w => w.key));
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const size = Math.min(3, pool.length), picks = new Array(size), used = new Set();
+    for (let i = 0; i < size; i++) {
+      const old = previous[i], match = old && locks.has(old.key) && pool.find(w => w.key === old.key);
+      if (match && !used.has(match.key)) { picks[i] = match; used.add(match.key); }
+    }
+    const available = pool.filter(w => !used.has(w.key));
+    // Privilégier les nouveaux choix, compléter avec les anciens si nécessaire.
+    const order = available.filter(w => !oldKeys.has(w.key)).concat(available.filter(w => oldKeys.has(w.key)));
+    for (let i = 0; i < size; i++) if (!picks[i]) { picks[i] = order.find(w => !used.has(w.key)); used.add(picks[i].key); }
+    if (picks.length === 3 && picks.every(w => w.t === picks[0].t)) {
+      const alt = order.find(w => !used.has(w.key) && w.t !== picks[0].t);
+      const swap = picks.map((w, i) => locks.has(w.key) ? -1 : i).filter(i => i >= 0).pop();
+      if (alt && swap !== undefined) picks[swap] = alt;
+    }
+    return picks;
+  }
+
+  function wrappedCollect(yearStr, previous, locks) {
     var report = analyzeAnnualJournal(yearStr);
     var yearEntries = report.yearEntries, finished = report.finished, ongoing = report.ongoing, categories = report.categories;
     if (!yearEntries.length) return null;
@@ -5001,20 +5025,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
 
     /* coups de cœur 5/5 — hors couvertures floutées (carte publique) */
-    var favs = report.favorites.filter(function (w) { return !w.blur; });
-    /* v36 (W1) : les 3 coups de cœur de la carte sont tirés AU HASARD dans les
-       5/5 de l'année à CHAQUE génération (Fisher-Yates) — fini le trio fixe.
-       La variété d'étagère est conservée : si les 3 picks sortent tous de la
-       même famille, on tente un échange avec une autre famille restée au sac. */
-    for (var sh = favs.length - 1; sh > 0; sh--) {
-      var sj = Math.floor(Math.random() * (sh + 1));
-      var st = favs[sh]; favs[sh] = favs[sj]; favs[sj] = st;
-    }
-    var picks = favs.slice(0, 3);
-    if (picks.length === 3 && picks.every(function (w) { return w.t === picks[0].t; })) {
-      var alt = favs.slice(3).find(function (w) { return w.t !== picks[0].t; });
-      if (alt) picks[2] = alt;
-    }
+    const keys = new Map(Object.entries(report.works).map(([key, work]) => [work, key]));
+    const favs = report.favorites.filter(w => !w.blur).map(w => ({ ...w, key: keys.get(w) }));
+    const picks = wrappedPick(favs, previous, locks);
 
     /* v36 (W2) : les compteurs de progression (épisodes vus, chapitres lus)
        quittent la carte — la ligne de signature ne garde que le « encore en
@@ -5025,7 +5038,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (totalOngoing > 0) stats.push(totalOngoing + ' œuvre' + (totalOngoing > 1 ? 's' : '') + ' encore en cours');
 
     return { year: yearStr, totalFinished: totalFinished, detail: detail, cells: cells, weeks: weeks,
-             monthLabels: monthLabels, picks: picks, stats: stats.slice(0, 2) };
+             monthLabels: monthLabels, picks: picks, eligibleCount: favs.length, stats: stats.slice(0, 2) };
   }
 
   function rr(ctx, x, y, w, h, r) {
@@ -5052,10 +5065,30 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     ctx.restore();
   }
 
-  function ellipsize(ctx, s, max) {
-    if (ctx.measureText(s).width <= max) return s;
-    while (s.length > 1 && ctx.measureText(s + '…').width > max) s = s.slice(0, -1);
-    return s + '…';
+  function wrappedFavoriteLayout(count) {
+    const width = 280, gap = 24, y = 898;
+    const start = (W - count * width - (count - 1) * gap) / 2;
+    return Array.from({length: count}, (_, i) => ({ x: start + i * (width + gap), y, width }));
+  }
+
+  // Retour à la ligne sur des mots, puis sur caractères si nécessaire. Au plus trois lignes,
+  // sans réduire les caractères jusqu’à les rendre illisibles sur le PNG partagé.
+  function wrappedTitleLines(ctx, title, width) {
+    let remaining = String(title || '').trim().replace(/\s+/gu, ' ');
+    const lines = [];
+    while (remaining && lines.length < 3) {
+      if (ctx.measureText(remaining).width <= width) { lines.push(remaining); break; }
+      const last = lines.length === 2, units = Array.from(remaining);
+      let count = units.length;
+      while (count > 1 && ctx.measureText(units.slice(0, count).join('') + (last ? '…' : '')).width > width) count--;
+      let fits = units.slice(0, count).join('');
+      const space = fits.lastIndexOf(' ');
+      if (!last && space > 0) { count = Array.from(fits.slice(0, space)).length; fits = units.slice(0, count).join(''); }
+      lines.push(fits.trimEnd() + (last ? '…' : ''));
+      if (last) break;
+      remaining = units.slice(count).join('').trimStart();
+    }
+    return lines;
   }
 
   function drawWrapped(canvas, data, mode, imgs) {
@@ -5107,7 +5140,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     ctx.font = '170px "IM Fell English"';
     ctx.textAlign = 'center';
     ctx.fillStyle = P.secondary;
-    ctx.font = '500 16px "Space Grotesk"'; ctx.fillText('BILAN CULTUREL', W / 2, 224 + heroOffset);
+    ctx.font = '500 21px "Space Grotesk", sans-serif'; ctx.fillText('BILAN CULTUREL', W / 2, 224 + heroOffset);
     ctx.fillStyle = P.ink; ctx.font = '170px "IM Fell English"';
     const yearWidth = ctx.measureText(data.year + '.').width;
     ctx.fillText(data.year, W / 2 - ctx.measureText('.').width / 2, 366 + heroOffset);
@@ -5130,7 +5163,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
     /* ── heatmap ── */
     ctx.fillStyle = P.secondary;
-    ctx.font = '500 19px "Space Grotesk"';
+    ctx.font = '500 23px "Space Grotesk", sans-serif';
     try { ctx.letterSpacing = '5px'; } catch (e) {}
     ctx.fillText("ACTIVITÉ DE L'ANNÉE", W / 2, 640 + activityOffset);
     try { ctx.letterSpacing = '0px'; } catch (e) {}
@@ -5138,8 +5171,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     var gw = data.weeks * step - gap;
     var x0 = (W - gw) / 2, gy = 700 + activityOffset;
     var rowStep = hasFavs ? step : 26;
-    ctx.font = '15px "Space Grotesk"';
-    ctx.fillStyle = P.faint;
+    ctx.font = '18px "Space Grotesk", sans-serif';
+    ctx.fillStyle = P.secondary;
     ctx.textAlign = 'left';
     for (var wI = 0; wI < data.weeks; wI++) {
       if (data.monthLabels[wI]) ctx.fillText(data.monthLabels[wI], x0 + wI * step, gy - 14);
@@ -5162,22 +5195,29 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (hasFavs) {
       ctx.fillStyle = P.secondary;
       ctx.textAlign = 'center';
-      ctx.font = '500 19px "Space Grotesk"';
+      ctx.font = '500 23px "Space Grotesk", sans-serif';
       try { ctx.letterSpacing = '5px'; } catch (e) {}
       ctx.fillText('COUPS DE CŒUR · 5/5', W / 2, favTop);
       try { ctx.letterSpacing = '0px'; } catch (e) {}
-      var ch = 236, cwd = 218, gapC = 35;
-      var total = data.picks.length * cwd + (data.picks.length - 1) * gapC;
-      var x = (W - total) / 2, y = favTop + 28;
-      for (var f = 0; f < data.picks.length; f++) {
-        const cover = imgs.covers[f];
-        if(cover){const k=Math.min(cwd/cover.width,ch/cover.height);const dw=cover.width*k,dh=cover.height*k;ctx.drawImage(cover,x+(cwd-dw)/2,y+(ch-dh)/2,dw,dh);}
-        else {ctx.fillStyle=P.filetSoft;ctx.fillRect(x+32,y,cwd-64,ch);}
+      const tiles = wrappedFavoriteLayout(data.picks.length);
+      ctx.font = '500 31px "Space Grotesk", sans-serif';
+      const titles = data.picks.map((pick, i) => wrappedTitleLines(ctx, pick.title, tiles[i].width - 8));
+      const maxLines = Math.max(1, ...titles.map(lines => lines.length));
+      const height = 228 - (maxLines - 1) * 21, lineHeight = 32;
+      const firstBaseline = tiles[0].y + height + 34;
+      const categoryBaseline = firstBaseline + (maxLines - 1) * lineHeight + 29;
+      for (let f = 0; f < data.picks.length; f++) {
+        const {x, y, width} = tiles[f];
+        const cover = imgs.covers[f], center = x + width / 2;
+        if (cover) { const k = Math.min(width / cover.width, height / cover.height); const dw = cover.width * k, dh = cover.height * k; ctx.drawImage(cover, center - dw / 2, y + (height - dh) / 2, dw, dh); }
+        else { ctx.fillStyle = P.filetSoft; ctx.fillRect(center - 59, y, 118, height); }
+        ctx.fillStyle = P.ink;
+        ctx.font = '500 31px "Space Grotesk", sans-serif';
+        const lines = titles[f], titleOffset = (maxLines - lines.length) * lineHeight / 2;
+        lines.forEach((line, i) => ctx.fillText(line, center, firstBaseline + titleOffset + i * lineHeight));
         ctx.fillStyle = P.secondary;
-        ctx.font = 'italic 21px "IM Fell English"';
-        ctx.fillText(ellipsize(ctx, data.picks[f].title, cwd + 40), x + cwd / 2, y + ch + 30);
-        ctx.font = '15px "Space Grotesk"';ctx.fillText(RECAP_LABELS[data.picks[f].t] || data.picks[f].t, x+cwd/2,y+ch+52);
-        x += cwd + gapC;
+        ctx.font = '500 25px "Space Grotesk", sans-serif';
+        ctx.fillText(RECAP_LABELS[data.picks[f].t] || data.picks[f].t, center, categoryBaseline);
       }
     }
 
@@ -5209,6 +5249,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   /* ── modale ── */
   var refs = null, lastData = null, lastMode = null, generation = 0;
+  let lockedPicks = new Set(), loadingWrapped = false;
 
   function ensureModal() {
     if (refs) return refs;
@@ -5222,12 +5263,30 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         '<div class="wrapped-stage"><canvas width="' + (W * SCALE) + '" height="' + (H * SCALE) + '"></canvas></div>' +
         '<div class="wrapped-actions">' +
           '<button class="wrapped-mode" title="changer d\u2019ambiance" aria-label="changer d\u2019ambiance">🌙</button>' +
+          '<button class="wrapped-reroll" type="button" title="Relancer les coups de cœur non verrouillés">Relancer</button>' +
           '<button class="wrapped-dl">télécharger PNG</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(ov);
-    refs = { ov: ov, canvas: ov.querySelector('canvas'), mode: ov.querySelector('.wrapped-mode'), dl: ov.querySelector('.wrapped-dl') };
+    refs = { ov: ov, canvas: ov.querySelector('canvas'), mode: ov.querySelector('.wrapped-mode'), dl: ov.querySelector('.wrapped-dl'), reroll: ov.querySelector('.wrapped-reroll'), locks: [] };
 
+    const stage = ov.querySelector('.wrapped-stage');
+    for (let i = 0; i < 3; i++) {
+      const lock = document.createElement('button');
+      lock.type = 'button'; lock.className = 'wrapped-lock'; lock.hidden = true;
+      lock.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path class="lock-closed" d="M8 10V7a4 4 0 0 1 8 0v3"/><path class="lock-open" d="M8 10V7a4 4 0 0 1 7.3-2.2"/></svg>';
+      lock.addEventListener('click', () => {
+        const pick = lastData && lastData.picks[i]; if (!pick) return;
+        if (lockedPicks.has(pick.key)) lockedPicks.delete(pick.key); else lockedPicks.add(pick.key);
+        syncWrappedControls();
+      });
+      stage.appendChild(lock); refs.locks.push(lock);
+    }
+    refs.reroll.addEventListener('click', () => {
+      if (!lastData || loadingWrapped || refs.reroll.disabled) return;
+      const data = wrappedCollect(lastData.year, lastData.picks, lockedPicks);
+      if (data) renderWrappedData(data);
+    });
     ov.addEventListener('click', function (e) { if (e.target === ov) closeWrapped(); });
     ov.querySelector('.wrapped-close').addEventListener('click', closeWrapped);
     document.addEventListener('keydown', function (e) {
@@ -5255,44 +5314,62 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   function redraw() {
     if (!lastData) return;
+    refs.ov.dataset.wrappedMode = lastMode;
     drawWrapped(refs.canvas, lastData, lastMode, currentImgs);
   }
 
   var currentImgs = { avatar: null, covers: [], budgie: null };
 
-  function openWrapped() {
-    var data = wrappedCollect(recapYear);
-    if (!data) return;
-    var request = ++generation;
+  function syncWrappedControls() {
+    const picks = lastData ? lastData.picks : [];
+    const tiles = wrappedFavoriteLayout(picks.length);
+    refs.locks.forEach((button, i) => {
+      const pick = picks[i]; button.hidden = !pick || lastData.eligibleCount <= picks.length;
+      if (!pick) return;
+      const tile = tiles[i], locked = lockedPicks.has(pick.key);
+      button.style.left = ((tile.x + tile.width) / W * 100) + '%';
+      button.style.top = (tile.y / H * 100) + '%';
+      button.setAttribute('aria-pressed', String(locked));
+      const label = (locked ? 'Déverrouiller ' : 'Verrouiller ') + pick.title;
+      button.setAttribute('aria-label', label); button.title = label;
+    });
+    refs.reroll.hidden = !picks.length || lastData.eligibleCount <= picks.length;
+    refs.reroll.disabled = loadingWrapped || picks.every(w => lockedPicks.has(w.key));
+  }
+
+  function renderWrappedData(data) {
+    const request = ++generation;
+    lastData = data; loadingWrapped = true;
     currentImgs = { avatar: null, covers: [], budgie: null };
-    lastData = data;
-    lastMode = document.body.classList.contains('dark-mode') ? 'nuit' : 'jour';
-    var m = ensureModal();
-    m.mode.textContent = lastMode === 'jour' ? '🌙' : '☀️';
-    m.ov.style.display = 'flex';
-    m.dl.disabled = true;
-    m.canvas.getContext('2d').clearRect(0, 0, m.canvas.width, m.canvas.height);
-    focusDialog(m.ov);
+    refs.dl.disabled = true; syncWrappedControls();
+    refs.canvas.getContext('2d').clearRect(0, 0, refs.canvas.width, refs.canvas.height);
     wrappedFonts().then(function () {
       if (request !== generation) return;
-      redraw(); /* premier trait immédiat */
-      var jobs = [loadImg('pfp.jpg')];
-      for (var i = 0; i < 3; i++) {
-        jobs.push(i < data.picks.length ? loadImg(data.picks[i].img) : Promise.resolve(null));
-      }
-      jobs.push(loadImg(budgieURI()));
-      return Promise.all(jobs);
+      redraw();
+      const jobs = [loadImg('pfp.jpg')];
+      for (let i = 0; i < 3; i++) jobs.push(i < data.picks.length ? loadImg(data.picks[i].img) : Promise.resolve(null));
+      jobs.push(loadImg(budgieURI())); return Promise.all(jobs);
     }).then(function (out) {
       if (out && request === generation) {
         currentImgs = { avatar: out[0], covers: [out[1], out[2], out[3]], budgie: out[4] };
-        redraw();
-        m.dl.disabled = false;
+        redraw(); loadingWrapped = false; refs.dl.disabled = false; syncWrappedControls();
       }
     });
   }
 
+  function openWrapped() {
+    const data = wrappedCollect(recapYear);
+    if (!data) return;
+    lockedPicks = new Set();
+    lastMode = document.body.classList.contains('dark-mode') ? 'nuit' : 'jour';
+    const m = ensureModal();
+    m.mode.textContent = lastMode === 'jour' ? '🌙' : '☀️';
+    m.ov.style.display = 'flex';
+    renderWrappedData(data); focusDialog(m.ov);
+  }
+
   function closeWrapped() {
-    generation++;
+    generation++; loadingWrapped = false; lockedPicks.clear();
     if (refs) refs.ov.style.display = 'none';
     if (refs) restoreDialogFocus(refs.ov);
   }
