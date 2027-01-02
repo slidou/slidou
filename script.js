@@ -453,6 +453,7 @@ function renderCollectionOnce(key, render) {
 function navigateTo(page) {
   const previous = document.querySelector('.page.active')?.id.slice(5);
   collectionScroll.leave(collectionKey(previous));
+  if(previous === "fragments" && page !== "fragments") window.SlidouFragments?.unmount();
   document.querySelectorAll('[data-page]').forEach(l => l.classList.remove('active'));
   document.querySelector(`[data-page="${page}"]`).classList.add('active');
 
@@ -489,6 +490,7 @@ function navigateTo(page) {
   if (page === 'anime') renderCollectionOnce(page, () => generateAnime());
   if (page === 'manga') renderCollectionOnce(page, () => generateManga());
   if (page === 'statistiques') generateStats();
+  if (page === 'fragments') window.SlidouFragments?.mount(typeof fragmentsData !== 'undefined' ? fragmentsData : []);
   if (page === 'apropos') {
     updateTamagotchiUI();
     renderCurrently(); // <-- On ajoute ça

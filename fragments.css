@@ -1,0 +1,28 @@
+/* Fragments: scoped to its page; the global navigation and themes are unchanged. */
+#page-fragments.active{display:block;max-width:980px;padding:36px 0 42px;text-align:left}
+.fragment-header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--border-color);margin-bottom:20px}
+.fragment-kicker,.fragment-count,.fragment-meta,.fragment-pin,.fragment-source,.fragment-section small,.fragment-load,.fragment-privacy,.fragment-failure{font-family:'Space Grotesk',sans-serif}
+.fragment-kicker{font-size:10px;letter-spacing:1.9px;text-transform:uppercase;color:var(--secondary-text)}
+.fragment-header h1{font-size:49px;line-height:1.05;font-weight:400;margin:8px 0 5px;letter-spacing:-1.3px}.fragment-header h1 span{color:var(--link-color)}
+.fragment-intro{font-size:17px;font-style:italic;color:var(--secondary-text)}.fragment-count{font-size:12px;white-space:nowrap;color:var(--secondary-text)}
+.fragment-section{margin:20px 0 25px}.fragment-section[hidden],#fragments-empty[hidden]{display:none}
+.fragment-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}.fragment-section h2{font-size:24px;font-weight:400}.fragment-section small{font-size:11px;color:var(--secondary-text)}
+.fragment-pinned-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:15px}.fragment-pinned-grid.fragment-single{grid-template-columns:1fr}
+.fragment-latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:4px;gap:12px;align-items:start}
+.fragment-card{min-width:0;background:color-mix(in srgb,var(--bg-color),var(--sidebar-bg) 40%);border:1px solid var(--border-color);border-radius:3px;overflow:hidden;box-shadow:0 3px 8px var(--shadow-color);overflow-wrap:anywhere;align-self:start}
+.fragment-pinned-grid .fragment-card{align-self:stretch;border-top:2px solid var(--star-color)}
+.fragment-inner{display:flex;flex-direction:column;min-width:0}.fragment-card-body{padding:15px 16px}
+.fragment-meta{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:var(--secondary-text);font-size:10px;letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px}
+.fragment-pin{color:var(--star-color);font-size:10px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.fragment-card-title{font-size:22px;line-height:1.14;font-weight:400;color:var(--author-text);margin:0 0 8px}.fragment-note{white-space:pre-wrap;line-height:1.45;font-size:15px;color:var(--secondary-text);margin:5px 0}
+.fragment-source{display:inline-block;font-size:11px;color:var(--link-color);text-decoration:none;margin-top:12px}.fragment-source:hover{text-decoration:underline}
+.fragment-quote{quotes:none;font-size:25px;line-height:1.3;font-style:italic;white-space:pre-wrap;margin:10px 0 0;border:0;padding:0;background:none;color:var(--text-color)}.fragment-quote::before{content:'“';color:var(--star-color);font-size:46px;line-height:1;display:block;height:35px}
+.fragment-media{position:relative;background:var(--sidebar-bg);min-width:0}.fragment-image,.fragment-video,.fragment-frame{width:100%;display:block;max-width:100%;border:0}.fragment-image,.fragment-video{height:auto;max-height:620px;object-fit:contain;background:var(--sidebar-bg)}
+.fragment-frame{height:220px;color-scheme:normal}.fragment-youtube-frame{height:auto;aspect-ratio:16/9}.fragment-spotify-frame{border-radius:0}
+.fragment-load{display:flex;gap:10px;align-items:center;justify-content:center;min-height:84px;width:100%;border:0;color:var(--text-color);background:var(--sidebar-bg);font-size:13px;padding:12px;cursor:pointer}.fragment-load:hover{color:var(--link-color)}.fragment-play{font-size:23px}
+.fragment-privacy{display:block;text-align:center;padding:0 8px 12px;color:var(--secondary-text);font-size:10px}.fragment-failure{padding:14px;color:var(--secondary-text);font-size:12px}
+#fragments-empty{font-size:18px;font-style:italic;color:var(--secondary-text);padding:35px 0}.fragment-card a:focus-visible,.fragment-load:focus-visible{outline:2px solid var(--link-color);outline-offset:-2px}
+@media(max-width:1100px){.fragment-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){#page-fragments.active{padding:25px 0 38px}.fragment-header h1{font-size:40px}.fragment-intro{font-size:16px}.fragment-header{align-items:flex-start}.fragment-count{font-size:10px;margin-top:10px}.fragment-pinned-grid{grid-template-columns:1fr}.fragment-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fragment-latest-grid{display:flex;flex-direction:column;gap:14px}.fragment-latest-grid .fragment-card{width:100%;grid-row-end:auto!important}.fragment-header{display:block}.fragment-count{display:block;margin-top:8px}.fragment-section small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#page-fragments.active{animation:none!important}}
