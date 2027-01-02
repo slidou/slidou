@@ -237,6 +237,16 @@
       '</g>'
   };
 
+  // Petit bonnet au-dessus de la tête, conservant l'écharpe existante.
+  var NOEL_HAT =
+    '<g class="season-noel-hat" aria-hidden="true" pointer-events="none" transform="rotate(-7 50 19)">' +
+      '<path d="M36 19 L38 13 L41 9 L46 5 L53 4 L59 6 L64 10 L65 16 L61 16 L58 12 L56 13 L63 19 Z" fill="#c0392b"/>' +
+      '<path d="M36 19 L38 13 L41 9 L46 5 L48 5 L43 12 L41 19 Z" fill="#e05248"/>' +
+      '<rect x="35" y="17.5" width="30" height="5.5" rx="1.8" fill="#fff5e8"/>' +
+      '<rect x="36.5" y="21.4" width="27" height="1.1" rx=".5" fill="#e7daca"/>' +
+      '<circle cx="65" cy="16" r="3.9" fill="#fff5e8"/>' +
+    '</g>';
+
   function dressSVG(svg) {
     if (!svg || svg.classList.contains('season-dressed')) return;
     /* garde-fou : seuls les SVG d'oiseau (viewBox 100×100) sont
@@ -250,7 +260,10 @@
     }
     if (seasonKey === 'noel') {
       var all = svg.querySelector('.ab-all') || svg; /* suit la respiration */
-      all.insertAdjacentHTML('beforeend', CST[seasonKey]); return;
+      all.insertAdjacentHTML('beforeend', CST[seasonKey]);
+      var noelHead = svg.querySelector('.ab-head') || svg;
+      noelHead.insertAdjacentHTML('beforeend', NOEL_HAT);
+      return;
     }
     svg.insertAdjacentHTML('beforeend', CST[seasonKey]);
   }
