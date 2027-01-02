@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=47">
+  <link rel="stylesheet" href="style.css?v=49">
   <link rel="stylesheet" href="season.css?v=39">
   <link rel="stylesheet" href="mobile.css?v=41">
   <link rel="stylesheet" href="fragments.css?v=46">
@@ -98,13 +98,28 @@
         <div class="home-calendar-header">
           <button class="calendar-nav-btn" id="btn-prev-month" title="mois précédent" aria-label="mois précédent">‹</button>
           <div>
-            <div class="home-month-title" id="home-month-title"></div>
+            <button type="button" class="home-month-title calendar-month-trigger" id="home-month-title" aria-haspopup="dialog" aria-controls="calendar-month-picker" aria-expanded="false" title="choisir le mois et l’année"></button>
             <div class="home-streak" id="home-streak"></div>
           </div>
           <button class="calendar-nav-btn" id="btn-next-month" title="mois suivant" aria-label="mois suivant">›</button>
         </div>
         <div class="home-calendar-grid" id="home-calendar-grid"></div>
       </div>
+
+      <dialog class="calendar-month-picker" id="calendar-month-picker" aria-labelledby="calendar-picker-heading">
+        <form id="calendar-picker-form">
+          <h2 id="calendar-picker-heading">choisir une date</h2>
+          <div class="calendar-picker-fields">
+            <label for="calendar-picker-month">mois<select id="calendar-picker-month" autofocus></select></label>
+            <label for="calendar-picker-year">année<select id="calendar-picker-year"></select></label>
+          </div>
+          <div class="calendar-picker-actions">
+            <button type="button" class="calendar-picker-today" id="calendar-picker-today">ce mois-ci</button>
+            <button type="button" id="calendar-picker-cancel">annuler</button>
+            <button type="submit" class="calendar-picker-apply">afficher</button>
+          </div>
+        </form>
+      </dialog>
 
       <div class="calendar-popup" id="calendar-popup" role="dialog" aria-modal="true" aria-label="activité du jour">
         <div class="calendar-popup-content" id="calendar-popup-content"></div>
@@ -359,7 +374,7 @@
 <script src="annual.js?v=42"></script>
 <script src="fragments-data.js"></script>
 <script src="fragments.js?v=46"></script>
-<script src="script.js?v=47"></script>
+<script src="script.js?v=49"></script>
 <script src="season.js?v=45"></script>
 </body>
 </html>

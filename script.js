@@ -3043,6 +3043,7 @@ function renderCalendar() {
   const title = document.getElementById('home-month-title');
   
   title.textContent = moisNoms[viewedMonth] + " " + viewedYear;
+  title.setAttribute("aria-label", title.textContent + ", choisir le mois et l’année");
   
   let html = joursNoms.map(j => `<div class="calendar-day-header">${j}</div>`).join('');
   
@@ -3095,6 +3096,66 @@ function changeMonth(offset) {
   }
   renderCalendar();
 }
+
+// Accès direct à un mois du journal, sans toucher à la navigation existante.
+const monthPicker = document.getElementById("calendar-month-picker");
+const monthTrigger = document.getElementById("home-month-title");
+const monthSelect = document.getElementById("calendar-picker-month");
+const yearSelect = document.getElementById("calendar-picker-year");
+function calendarPickerYears() {
+  const years = new Set([new Date().getFullYear(), viewedYear]);
+  for (const entry of (typeof journal !== "undefined" && Array.isArray(journal) ? journal : [])) {
+    if (typeof entry.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.d)) {
+      const year = Number(entry.d.slice(0,4));
+      if (year >= 1000 && year <= 9999) years.add(year);
+    }
+  }
+  const min = Math.min(...years), max = Math.max(...years);
+  // Includes empty years between the oldest trace and the current year, without creating an unbounded list.
+  if (max - min <= 100) for (let year = min; year <= max; year++) years.add(year);
+  return [...years].sort((a,b) => b-a);
+}
+function fillCalendarPicker() {
+  monthSelect.replaceChildren(...moisNoms.map((name,i) => new Option(name, String(i))));
+  yearSelect.replaceChildren(...calendarPickerYears().map(year => new Option(String(year), String(year))));
+  monthSelect.value = String(viewedMonth);
+  yearSelect.value = String(viewedYear);
+}
+function openCalendarPicker() {
+  if (monthPicker.open) return;
+  fillCalendarPicker();
+  monthPicker.showModal();
+  monthTrigger.setAttribute("aria-expanded", "true");
+  monthSelect.focus({preventScroll:true});
+}
+function jumpCalendarMonth(year, month) {
+  if (!Number.isInteger(year) || year < 1000 || year > 9999 || !Number.isInteger(month) || month < 0 || month > 11) return false;
+  viewedYear = year;
+  viewedMonth = month;
+  renderCalendar();
+  monthPicker.close();
+  return true;
+}
+monthTrigger.addEventListener("click", openCalendarPicker);
+document.getElementById("calendar-picker-form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!monthSelect.value || !yearSelect.value) return;
+  jumpCalendarMonth(Number(yearSelect.value), Number(monthSelect.value));
+});
+document.getElementById("calendar-picker-today").addEventListener("click", () => {
+  const today = new Date();
+  jumpCalendarMonth(today.getFullYear(), today.getMonth());
+});
+document.getElementById("calendar-picker-cancel").addEventListener("click", () => monthPicker.close());
+monthPicker.addEventListener("close", () => {
+  monthTrigger.setAttribute("aria-expanded", "false");
+  if (monthTrigger.getClientRects().length) monthTrigger.focus({preventScroll:true});
+});
+monthPicker.addEventListener("click", e => {
+  if (e.target !== monthPicker) return;
+  const box = monthPicker.getBoundingClientRect();
+  if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) monthPicker.close();
+});
 
 // ── Statuts automatiques du journal ──
 function getStatusLabel(entry) {
