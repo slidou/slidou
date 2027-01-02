@@ -5,7 +5,7 @@ const filmsData = {
     { title: "Inception", note: 4.5, cover: "films/inception.jpg", link: "https://www.senscritique.com/film/inception/471143", tags: ["archived"] },
     { title: "The Dark Knight - Le Chevalier noir", note: 4, cover: "films/thedarkknight.webp", link: "https://www.senscritique.com/film/the_dark_knight_le_chevalier_noir/419456", tags: ["archived"] },
     { title: "Oppenheimer", note: 3.5, cover: "films/oppenheimer.webp", link: "https://www.senscritique.com/film/oppenheimer/45419890", tags: ["archived"] },
-    { title: "Batman Begins", note: 3.5, cover: "films/batmanbegins.png", link: "https://www.senscritique.com/film/batman_begins/368879", tags: ["archived"] },
+    { title: "Batman Begins", note: 3.5, cover: "films/batmanbegins.webp", link: "https://www.senscritique.com/film/batman_begins/368879", tags: ["archived"] },
     { title: "Insomnia", note: 3.5, cover: "films/insomnia.jpg", link: "https://www.senscritique.com/film/insomnia/461694", tags: ["archived"] },
     { title: "Memento", note: 3.5, cover: "films/memento.jpg", link: "https://www.senscritique.com/film/memento/473176", tags: ["archived"] },
     { title: "Le Prestige", note: 3, cover: "films/leprestige.jpg", link: "https://www.senscritique.com/film/le_prestige/484187", tags: ["archived"] },
@@ -37,12 +37,12 @@ const filmsData = {
     { title: "A Short Vision", note: null, cover: "films/ashortvision.jpg", link: "https://www.senscritique.com/film/a_short_vision/13053528", tags: ["court métrage"] },
   ],
   "Frédéric Back": [
-    { title: "Illusion ?", note: 4, cover: "films/illusion.png", link: "https://www.senscritique.com/film/illusion/453450", tags: ["court métrage"] },
-    { title: "Tout Rien", note: 4, cover: "films/toutrien.png", link: "https://www.senscritique.com/film/tout_rien/495941", tags: ["court métrage"] },
-    { title: "Abracadabra", note: 3, cover: "films/abracadabra.png", link: "https://www.senscritique.com/film/abracadabra/387546", tags: ["court métrage"] },
-    { title: "Inon ou la Conquête du feu", note: 2.5, cover: "films/inon.png", link: "https://www.senscritique.com/film/inon_ou_la_conquete_du_feu/451138", tags: ["court métrage"] },
+    { title: "Illusion ?", note: 4, cover: "films/illusion.webp", link: "https://www.senscritique.com/film/illusion/453450", tags: ["court métrage"] },
+    { title: "Tout Rien", note: 4, cover: "films/toutrien.webp", link: "https://www.senscritique.com/film/tout_rien/495941", tags: ["court métrage"] },
+    { title: "Abracadabra", note: 3, cover: "films/abracadabra.webp", link: "https://www.senscritique.com/film/abracadabra/387546", tags: ["court métrage"] },
+    { title: "Inon ou la Conquête du feu", note: 2.5, cover: "films/inon.webp", link: "https://www.senscritique.com/film/inon_ou_la_conquete_du_feu/451138", tags: ["court métrage"] },
     { title: "Taratata !", note: 2.5, cover: "films/taratata.jpg", link: "https://www.senscritique.com/film/taratata/484860", tags: ["court métrage"] },
-    { title: "La Création des oiseaux", note: 2, cover: "films/lacreationdesoiseaux.png", link: "https://www.senscritique.com/film/la_creation_des_oiseaux/466433", tags: ["court métrage"] },
+    { title: "La Création des oiseaux", note: 2, cover: "films/lacreationdesoiseaux.webp", link: "https://www.senscritique.com/film/la_creation_des_oiseaux/466433", tags: ["court métrage"] },
   ],
   "René Laloux": [
     { title: "La Planète sauvage", note: 3.5, cover: "films/laplanetesauvage.png", link: "https://www.senscritique.com/film/la_planete_sauvage/474489" },
@@ -68,8 +68,8 @@ const filmsData = {
   ],
   "Chad Stahelski": [
     { title: "John Wick", note: 3.5, cover: "films/johnwick.png", link: "https://www.senscritique.com/film/john_wick/11989542" },
-    { title: "John Wick 2", note: 3.5, cover: "films/johnwick2.png", link: "https://www.senscritique.com/film/john_wick_2/13221402" },
-    { title: "John Wick - Parabellum", note: 3.5, cover: "films/johnwick3.png", link: "https://www.senscritique.com/film/john_wick_parabellum/253583030" },
+    { title: "John Wick 2", note: 3.5, cover: "films/johnwick2.webp", link: "https://www.senscritique.com/film/john_wick_2/13221402" },
+    { title: "John Wick - Parabellum", note: 3.5, cover: "films/johnwick3.webp", link: "https://www.senscritique.com/film/john_wick_parabellum/253583030" },
   ],
   "Jan Švankmajer": [
     { title: "Obscurité, lumière, obscurité", note: null, cover: "films/obscurite.jpg", link: "https://www.senscritique.com/film/obscurite_lumiere_obscurite/426157", tags: ["court métrage"] },
@@ -89,7 +89,7 @@ const filmsData = {
     { title: "Avengers: Endgame", note: 3, cover: "films/endgame.jpg", link: "https://www.senscritique.com/film/avengers_endgame/12707585" },
   ],
   "Quentin Tarantino": [
-    { title: "Reservoir Dogs", note: 3, cover: "films/reservoirdogs.png", link: "https://www.senscritique.com/film/reservoir_dogs/430335" },
+    { title: "Reservoir Dogs", note: 3, cover: "films/reservoirdogs.webp", link: "https://www.senscritique.com/film/reservoir_dogs/430335" },
     { title: "Inglourious Basterds", note: 3, cover: "films/inglourious.webp", link: "https://www.senscritique.com/film/inglourious_basterds/388285" },
   ],
   "Park Chan-Wook": [
@@ -135,17 +135,17 @@ const filmsData = {
     { title: "Ce vieux rêve qui bouge", note: 4.5, cover: "films/cevieuxreve.jpg", link: "https://www.senscritique.com/film/ce_vieux_reve_qui_bouge/1333244", tags: ["coup de coeur"] },
   ],
   "Martin Scorsese": [
-    { title: "Shutter Island", note: 4.5, cover: "films/shutterisland.png", link: "https://www.senscritique.com/film/shutter_island/405140", tags: ["coup de coeur"] },
+    { title: "Shutter Island", note: 4.5, cover: "films/shutterisland.webp", link: "https://www.senscritique.com/film/shutter_island/405140", tags: ["coup de coeur"] },
     { title: "Taxi Driver", note: 3.5, cover: "films/taxidriver.webp", link: "https://www.senscritique.com/film/taxi_driver/467266", tags: ["coup de coeur","archived"] }
   ],
   "Patrick Imbert": [
     { title: "Le Sommet des dieux", note: 4.5, cover: "films/lesommetdesdieux.jpg", link: "https://www.senscritique.com/film/le_sommet_des_dieux/20012631", tags: ["coup de coeur"] },
   ],
   "Mathieu Kassovitz": [
-    { title: "La Haine", note: 4.5, cover: "films/lahaine.png", link: "https://www.senscritique.com/film/la_haine/472094" },
+    { title: "La Haine", note: 4.5, cover: "films/lahaine.webp", link: "https://www.senscritique.com/film/la_haine/472094" },
   ],
   "Joaquim Dos Santos": [
-    { title: "Spider-Man: Across the Spider-Verse", note: 4.5, cover: "films/acrossspiderverse.png", link: "https://www.senscritique.com/film/spider_man_across_the_spider_verse/38465583" },
+    { title: "Spider-Man: Across the Spider-Verse", note: 4.5, cover: "films/acrossspiderverse.webp", link: "https://www.senscritique.com/film/spider_man_across_the_spider_verse/38465583" },
   ],
   "Bob Persichetti": [
     { title: "Spider-Man : New Generation", note: 4, cover: "films/spidermannewgeneration.webp", link: "https://www.senscritique.com/film/spider_man_new_generation/14954623" },
@@ -181,7 +181,7 @@ const filmsData = {
     { title: "Le Goût de la cerise", note: 3.5, cover: "films/cerise.jpg", link: "https://www.senscritique.com/film/le_gout_de_la_cerise/470935" },
   ],
   "Wim Wenders": [
-    { title: "Perfect Days", note: 3.5, cover: "films/perfectdays.png", link: "https://www.senscritique.com/film/perfect_days/55674665" },
+    { title: "Perfect Days", note: 3.5, cover: "films/perfectdays.webp", link: "https://www.senscritique.com/film/perfect_days/55674665" },
     { title: "Chambre 666", note: 2.5, cover: "films/chambre666.jpg", link: "https://www.senscritique.com/film/chambre_666/379708", tags: ["archived"] },
   ],
   "Sogo Ishii": [
@@ -212,7 +212,7 @@ const filmsData = {
     { title: "The God Man", note: 3.5, cover: "films/thegodman.jpg", link: "https://www.senscritique.com/film/the_god_man/112316892", tags: ["court métrage"] },
   ],
   "David Leitch": [
-    { title: "Bullet Train", note: 3.5, cover: "films/bulletrain.png", link: "https://www.senscritique.com/film/bullet_train/42556935", tags: ["re-watched"] },
+    { title: "Bullet Train", note: 3.5, cover: "films/bulletrain.webp", link: "https://www.senscritique.com/film/bullet_train/42556935", tags: ["re-watched"] },
   ],
   "Hideaki Anno": [
     { title: "Ryusei Kacho", note: 3.5, cover: "films/ryuseikacho.jpg", link: "https://www.senscritique.com/film/ryusei_kacho/17202295", tags: ["coup de coeur","court métrage"] },
@@ -224,13 +224,13 @@ const filmsData = {
     { title: "Paranoïa", note: 3.5, cover: "films/paranoia.jpg", link: "https://www.senscritique.com/film/paranoia/26804240" },
   ],
   "Yeon Sang-Ho": [
-    { title: "Dernier train pour Busan", note: 3.5, cover: "films/busan.png", link: "https://www.senscritique.com/film/dernier_train_pour_busan/20666236" },
+    { title: "Dernier train pour Busan", note: 3.5, cover: "films/busan.webp", link: "https://www.senscritique.com/film/dernier_train_pour_busan/20666236" },
   ],
   "Bong Joon-Ho": [
-    { title: "Parasite", note: 3.5, cover: "films/parasite.png", link: "https://www.senscritique.com/film/parasite/25357970" },
+    { title: "Parasite", note: 3.5, cover: "films/parasite.webp", link: "https://www.senscritique.com/film/parasite/25357970" },
   ],
   "Ridley Scott": [
-    { title: "Alien - Le 8ème Passager", note: 3.5, cover: "films/alien.png", link: "https://www.senscritique.com/film/alien_le_8eme_passager/435660" },
+    { title: "Alien - Le 8ème Passager", note: 3.5, cover: "films/alien.webp", link: "https://www.senscritique.com/film/alien_le_8eme_passager/435660" },
   ],
   "Seth MacFarlane": [
     { title: "Ted", note: 3.5, cover: "films/ted.jpg", link: "https://www.senscritique.com/film/ted/435443" },
@@ -242,10 +242,10 @@ const filmsData = {
     { title: "Le Silence des agneaux", note: 3.5, cover: "films/lesilencedesagneaux.jpg", link: "https://www.senscritique.com/film/le_silence_des_agneaux/380343" },
   ],
   "Genki Kawamura": [
-    { title: "Exit 8", note: 3.5, cover: "films/exit8.png", link: "https://www.senscritique.com/film/exit_8/106570232" },
+    { title: "Exit 8", note: 3.5, cover: "films/exit8.webp", link: "https://www.senscritique.com/film/exit_8/106570232" },
   ],
   "Scott Beck": [
-    { title: "Heretic", note: 3, cover: "films/heretic.png", link: "https://www.senscritique.com/film/heretic/85721413" },
+    { title: "Heretic", note: 3, cover: "films/heretic.webp", link: "https://www.senscritique.com/film/heretic/85721413" },
   ],
   "Jean-Pierre Jeunet": [
     { title: "Le Fabuleux Destin d'Amélie Poulain", note: 3, cover: "films/ameliepoulain.jpg", link: "https://www.senscritique.com/film/le_fabuleux_destin_d_amelie_poulain/406497" },
@@ -263,22 +263,22 @@ const filmsData = {
     { title: "Old Joy", note: 3, cover: "films/oldjoy.jpg", link: "https://www.senscritique.com/film/old_joy/415832" },
   ],
   "Lilly Wachowski": [
-    { title: "Matrix", note: 3, cover: "films/matrix.png", link: "https://www.senscritique.com/film/matrix/382239" },
+    { title: "Matrix", note: 3, cover: "films/matrix.webp", link: "https://www.senscritique.com/film/matrix/382239" },
   ],
   "Spike Jonze": [
-    { title: "Her", note: 3, cover: "films/her.png", link: "https://www.senscritique.com/film/her/1301677" },
+    { title: "Her", note: 3, cover: "films/her.webp", link: "https://www.senscritique.com/film/her/1301677" },
   ],
   "Wes Anderson": [
     { title: "Fantastic Mr. Fox", note: 2.5, cover: "films/fantasticmrfox.jpg", link: "https://www.senscritique.com/film/fantastic_mr_fox/450461" },
   ],
   "Jared Hess": [
-    { title: "A Minecraft Movie", note: 2, cover: "films/minecraft.png", link: "https://www.senscritique.com/film/minecraft_le_film/10997206" },
+    { title: "A Minecraft Movie", note: 2, cover: "films/minecraft.webp", link: "https://www.senscritique.com/film/minecraft_le_film/10997206" },
   ],
   "Bryan Singer": [
     { title: "Usual Suspects", note: 2, cover: "films/usualsuspects.webp", link: "https://www.senscritique.com/film/usual_suspects/390881" },
   ],
   "Emma Tammi": [
-    { title: "Five Nights at Freddy's", note: 2, cover: "films/freddy.png", link: "https://www.senscritique.com/film/five_nights_at_freddys/16778152" },
+    { title: "Five Nights at Freddy's", note: 2, cover: "films/freddy.webp", link: "https://www.senscritique.com/film/five_nights_at_freddys/16778152" },
   ],
   "Chris Marker": [
     { title: "Sans soleil", note: 0.5, cover: "films/sanssoleil.jpg", link: "https://www.senscritique.com/film/sans_soleil/407618" },
@@ -293,7 +293,7 @@ const filmsData = {
     { title: "Dialogue d'ombres", note: 0.5, cover: "films/dialoguedombres.jpg", link: "https://www.senscritique.com/film/dialogue_d_ombres/12575276", tags: ["court métrage"] },
   ],
   "Sean S. Cunningham": [
-    { title: "Vendredi 13", note: 0.5, cover: "films/vendredi13.png", link: "https://www.senscritique.com/film/vendredi_13/469282" },
+    { title: "Vendredi 13", note: 0.5, cover: "films/vendredi13.webp", link: "https://www.senscritique.com/film/vendredi_13/469282" },
   ],
   "Toshio Matsumoto": [
     { title: "Phantom", note: null, cover: "films/phantom.jpg", link: "https://www.senscritique.com/film/phantom/12036583", tags: ["court métrage"] },
@@ -311,7 +311,7 @@ const filmsData = {
     { title: "September Clues", note: null, cover: "films/septemberclues.jpg", link: "https://www.senscritique.com/film/september_clues/39789827", tags: ["documentaire"] },
   ],
   "Jérémy Clapin": [
-    { title: "J'ai perdu mon corps", note: null, cover: "films/jaiperdumoncorps.png", link: "https://www.senscritique.com/film/j_ai_perdu_mon_corps/39006031" },
+    { title: "J'ai perdu mon corps", note: null, cover: "films/jaiperdumoncorps.webp", link: "https://www.senscritique.com/film/j_ai_perdu_mon_corps/39006031" },
   ],
   "Takeshi Kitano": [
     { title: "Sonatine - Mélodie mortelle", note: 4, cover: "films/sonatine.webp", link: "https://www.senscritique.com/film/sonatine_melodie_mortelle/432069", tags: ["coup de coeur"] },
@@ -347,7 +347,7 @@ const filmsData = {
     { title: "Border Land", note: null, cover: "films/borderland.jpg", link: "https://www.senscritique.com/film/border_land/102493311", tags: ["archived","court métrage"] },
   ],
   "Arab Loutif": [
-    { title: "Jamila's Mirror", note: 5, cover: "films/jamilasmirror.png", link: "https://www.senscritique.com/film/jamila_s_mirror/71632791", tags: ["documentaire"] },
+    { title: "Jamila's Mirror", note: 5, cover: "films/jamilasmirror.webp", link: "https://www.senscritique.com/film/jamila_s_mirror/71632791", tags: ["documentaire"] },
   ],
   "Andreï Khrjanovski": [
     { title: "Il était une fois Koziavine", note: 4, cover: "films/koziavine.jpg", link: "https://www.senscritique.com/film/il_etait_une_fois_koziavine/468399", tags: ["coup de coeur","court métrage"] },

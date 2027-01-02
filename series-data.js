@@ -14,12 +14,12 @@ const seriesData = {
     { title: "Saison 1", note: 4, cover: "series/squidgame.webp", link: "https://www.senscritique.com/serie/squid_game/45353208" },
   ],
   "One Piece": [
-    { title: "Saison 1", note: 4, cover: "series/onepiece.png", link: "https://www.senscritique.com/serie/one_piece/26565027" },
+    { title: "Saison 1", note: 4, cover: "series/onepiece.webp", link: "https://www.senscritique.com/serie/one_piece/26565027" },
   ],
   "Inside Jamel Comedy Club [completed]": [
     { title: "Saison 1", note: 3.5, cover: "series/jamel.jpg", link: "https://www.senscritique.com/serie/inside_jamel_comedy_club/441758" },
   ],
   "Alice in Borderland": [
-    { title: "Saison 1", note: 2.5, cover: "series/alice.png", link: "https://www.senscritique.com/serie/alice_in_borderland/43182155" },
+    { title: "Saison 1", note: 2.5, cover: "series/alice.webp", link: "https://www.senscritique.com/serie/alice_in_borderland/43182155" },
   ],
 };
