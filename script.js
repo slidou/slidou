@@ -2652,6 +2652,9 @@ document.getElementById('toggle-recap-btn').addEventListener('click', function()
   if (isRecapVisible) {
     // Si le recap est ouvert, on le ferme et on remet le calendrier
     recapEl.classList.remove('visible');
+    document.getElementById('page-home').classList.remove('recap-open');
+    recapEl.before(this);
+    this.focus();
     dashboardEl.classList.remove('hide-for-recap');
     calendarHeaderEl.classList.remove('hide-for-recap');
     calendarGridEl.classList.remove('hide-for-recap');
@@ -2660,6 +2663,9 @@ document.getElementById('toggle-recap-btn').addEventListener('click', function()
   } else {
     // Si le recap est fermé, on l'ouvre et on cache le calendrier
     recapEl.classList.add('visible');
+    document.getElementById('page-home').classList.add('recap-open');
+    document.getElementById('recap-breadcrumb').prepend(this);
+    this.focus();
     dashboardEl.classList.add('hide-for-recap');
     calendarHeaderEl.classList.add('hide-for-recap');
     calendarGridEl.classList.add('hide-for-recap');
@@ -2726,6 +2732,9 @@ function renderRecap() {
 
   const elEmpty = document.getElementById('recap-empty');
   const elContent = document.getElementById('recap-content');
+  document.getElementById('recap-hero-year').textContent = yearStr;
+  document.getElementById('wrapped-open-btn').disabled = yearEntries.length === 0;
+  if (!yearEntries.length) { currentRecap = null; document.getElementById('recap-visual').replaceChildren(); }
 
   if (yearEntries.length === 0) {
     elEmpty.style.display = '';
@@ -2740,6 +2749,7 @@ function renderRecap() {
   const totalOngoing = categories.reduce((n, t) => n + ongoing[t].length, 0);
   const fmtCat = arr => arr.length + ' ' + (arr.length > 1 ? (RECAP_PLURAL[arr[0].t] || arr[0].t + 's') : arr[0].t);
   document.getElementById('recap-finished-count').textContent = totalFinished;
+  document.getElementById('recap-revisit-count').textContent = categories.reduce((n,t) => n + precision[t].revisit, 0);
   document.getElementById('recap-finished-detail').textContent =
     categories.map(t => finished[t]).filter(a => a.length > 0).map(fmtCat).join(' · ');
   document.getElementById('recap-ongoing-count').textContent = totalOngoing;
@@ -2848,67 +2858,61 @@ function renderRecap() {
   const favs = report.favorites;
   // v35 (A2/H1) : gabarit carte unique pour favoris + galeries (avant : deux copies),
   // titres et images échappés comme tous les autres gabarits du site (motif v28-v32).
-  function buildRecapCard(item, extraClass) {
-    const card = document.createElement('div');
-    card.className = 'book-card' + (extraClass ? ' ' + extraClass : '');
-    const blurStyle = item.blur ? ' style="filter:blur(6px);transition:filter .3s;"' : '';
-    card.innerHTML = '<img loading="lazy" src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(item.title) + '"' + blurStyle + '><div class="book-title">' + escapeHtml(item.title) + '</div>';
-    return card;
-  }
   const favSection = document.getElementById('recap-favorites-section');
   const favGrid = document.getElementById('recap-favorites');
   favGrid.innerHTML = '';
   if (favs.length > 0) {
     favSection.style.display = '';
-    favs.forEach(w => favGrid.appendChild(buildRecapCard(w)));
+    favs.forEach(w => favGrid.appendChild(buildRecapCard(w, recapCardClass(w.t), true)));
   } else {
     favSection.style.display = 'none';
   }
 
-  // ── Galerie par catégorie (en-têtes enrichis terminés/en cours) ──
-  const visualContainer = document.getElementById('recap-visual');
-  visualContainer.innerHTML = '';
+  currentRecap = report;
+  renderRecapDistribution(report);
+  renderRecapChapters();
+}
 
-  categories.forEach(cat => {
-    const all = cat === 'jeu'
-      ? finished[cat].concat(ongoing[cat], endless)
-      : finished[cat].concat(ongoing[cat]);
-    if (all.length === 0) return;
-
-    const label = all.length > 1 ? (RECAP_PLURAL[cat] || cat + 's') : cat;
-    let header = label + ' (' + all.length + ')';
-    if (ongoing[cat].length > 0) {
-      header += ' — ' + finished[cat].length + ' terminé' + (finished[cat].length > 1 ? 's' : '') + ' · ' + ongoing[cat].length + ' en cours';
-    }
-    // v36 (C1) : chaque catégorie du bilan se replie/déplie individuellement
-    // (clic sur le titre, motif creator-toggle v28 : role=button + tabindex +
-    // aria-expanded + flèche). « Coups de cœur » reste toujours déplié —
-    // la section n'a pas de h2 et n'est pas visée. Aucune mémorisation.
-    const h2 = document.createElement('h2');
-    h2.className = 'recap-cat-toggle';
-    h2.setAttribute('role', 'button');
-    h2.setAttribute('tabindex', '0');
-    h2.setAttribute('aria-expanded', 'true');
-    h2.textContent = header;
-    const catArrow = document.createElement('span');
-    catArrow.className = 'recap-cat-arrow';
-    catArrow.textContent = '▼';
-    h2.appendChild(catArrow);
-    visualContainer.appendChild(h2);
-
-    const grid = document.createElement('div');
-    grid.className = 'books';
-
-    all.forEach(item => {
-      const extra = cat === 'musique' ? 'recap-music-card' : (cat === 'film' || cat === 'série') ? 'recap-ecrans-card' : '';
-      grid.appendChild(buildRecapCard(item, extra));
-    });
-
-    visualContainer.appendChild(grid);
-  });
-
-  // v36 (B3) : la ligne d'intégrité du pied du bilan est retirée — le pied
-  // disparaît totalement (élément #recap-footer supprimé de index.html).
+const RECAP_LABELS = { livre:"Livres", film:"Films", série:"Séries", jeu:"Jeux vidéo", musique:"Musique", anime:"Animes", manga:"Mangas" };
+let currentRecap = null, recapChapter = "overview", recapFilter = "all";
+function recapCardClass(cat) { return cat === "musique" ? "recap-music-card" : (cat === "film" || cat === "série") ? "recap-ecrans-card" : ""; }
+function buildRecapCard(item, extraClass, favorite = false, status = "") {
+  const card = document.createElement("div"); card.className = "book-card " + extraClass;
+  const img = document.createElement("img"); img.loading = "lazy"; img.alt = item.title; if (item.img) img.src = item.img; if (item.blur) img.style.filter = "blur(6px)";
+  const title = document.createElement("div"); title.className = "book-title"; title.textContent = item.title; card.append(img, title);
+  if (favorite || status) { const meta = document.createElement("div"); meta.className = "recap-card-meta"; meta.textContent = favorite ? (RECAP_LABELS[item.t] || item.t) : status; card.append(meta); }
+  return card;
+}
+function recapItems(cat) { let r = currentRecap; return [...r.finished[cat].map(w=>[w,"Terminée","finished"]), ...r.ongoing[cat].map(w=>[w,"En cours","ongoing"]), ...(cat==="jeu"?r.endless.map(w=>[w,"Sans fin","endless"]):[])]; }
+function renderRecapDistribution(r) {
+  const host = document.getElementById("recap-distribution"); host.replaceChildren(); const max = Math.max(1,...r.categories.map(t=>r.finished[t].length));
+  for (const cat of r.categories) { const count=r.finished[cat].length; const row=document.createElement("div"); row.className="recap-dist-row"; const label=document.createElement("span"); label.textContent=RECAP_LABELS[cat]; const bar=document.createElement("span"); bar.className="recap-dist-track"; const fill=document.createElement("i"); fill.style.width=(100*count/max)+"%"; bar.append(fill); const num=document.createElement("b"); num.textContent=count; row.append(label,bar,num);host.append(row); }
+}
+function renderRecapChapters() {
+  const list=document.getElementById("recap-chapter-list"); list.replaceChildren();
+  for (const cat of ["overview",...currentRecap.categories]) { const button=document.createElement("button"); button.type="button"; button.className="recap-chapter-button"; button.dataset.chapter=cat; button.setAttribute("aria-pressed",String(cat===recapChapter)); const label=document.createElement("span"); label.textContent=cat==="overview"?"Vue générale":RECAP_LABELS[cat]; button.append(label); if(cat!=="overview"){const n=document.createElement("small"); n.textContent=recapItems(cat).length;button.append(n);} button.addEventListener("click",()=>{if(recapChapter===cat)return;recapChapter=cat;recapFilter="all";showRecapChapter();});list.append(button); }
+  showRecapChapter();
+}
+function showRecapChapter() {
+  const overview=recapChapter==="overview", r=currentRecap; if(!r)return;
+  document.getElementById("recap-overview").hidden=!overview;
+  document.getElementById("recap-chapter").hidden=overview;
+  document.querySelectorAll(".recap-chapter-button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.chapter===recapChapter)));
+  if(overview){document.getElementById("recap-visual").replaceChildren();return;}
+  const cat=recapChapter, items=recapItems(cat), p=r.precision[cat];
+  document.getElementById("recap-chapter-kicker").textContent=recapYear+" · collection";
+  document.getElementById("recap-chapter-title").textContent=RECAP_LABELS[cat];
+  const stats=document.getElementById("recap-chapter-stats");stats.replaceChildren();
+  for(const [n,label] of [[r.finished[cat].length,cat==="musique"?"projets écoutés":"œuvres terminées"],[p.revisit,"revisites datées"],[p.first,"découvertes attestées"]]){const e=document.createElement("span"),b=document.createElement("strong");b.textContent=n;e.append(b," "+label);stats.append(e);}
+  const filters=document.getElementById("recap-filters");filters.replaceChildren();
+  for(const [key,label] of [["all","Toutes les œuvres"],["finished","Terminées"],["ongoing","En cours"],...(cat==="jeu"?[["endless","Sans fin"]]:[])]){const b=document.createElement("button");b.type="button";b.dataset.filter=key;b.textContent=label+" "+(key==="all"?items.length:items.filter(i=>i[2]===key).length);b.setAttribute("aria-pressed",String(recapFilter===key));b.addEventListener("click",()=>{recapFilter=key;renderRecapGallery();});filters.append(b);}
+  renderRecapGallery();
+}
+function renderRecapGallery() {
+  const host=document.getElementById("recap-visual"), items=recapItems(recapChapter).filter(i=>recapFilter==="all"||i[2]===recapFilter);host.replaceChildren();
+  document.querySelectorAll("#recap-filters button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===recapFilter)));
+  const grid=document.createElement("div");grid.className="books recap-gallery-grid"; for(const [w,status] of items)grid.append(buildRecapCard(w,recapCardClass(recapChapter),false,status));host.append(grid);
+  document.getElementById("recap-chapter-empty").hidden=!!items.length;
 }
 
 // Grille d'activité annuelle : colonnes = semaines, lignes = jours, intensité = entrées
@@ -4872,7 +4876,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 (function () {
   'use strict';
 
-  var W = 1080, H = 1350, SCALE = 2;
+  var W = 1080, H = 1440, SCALE = 2;
 
   var WRAPPED_MODES = {
     jour: {
@@ -5064,7 +5068,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     ctx.fillStyle = P.ink;
     ctx.font = '170px "IM Fell English"';
     ctx.textAlign = 'center';
-    ctx.fillText(data.year, W / 2, 356);
+    ctx.fillStyle = P.secondary;
+    ctx.font = '500 16px "Space Grotesk"'; ctx.fillText('BILAN CULTUREL', W / 2, 224);
+    ctx.fillStyle = P.ink; ctx.font = '170px "IM Fell English"';
+    const yearWidth = ctx.measureText(data.year + '.').width;
+    ctx.fillText(data.year, W / 2 - ctx.measureText('.').width / 2, 366);
+    ctx.fillStyle = P.hm[4]; ctx.textAlign = 'left'; ctx.fillText('.', (W-yearWidth)/2+ctx.measureText(data.year).width,366);ctx.textAlign='center';ctx.fillStyle=P.ink;
 
     /* ── œuvres terminées ── */
     ctx.font = '700 92px "Space Grotesk"';
@@ -5106,7 +5115,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
     /* ── coups de cœur ── */
     var hasFavs = data.picks.length > 0;
-    var favTop = 846;
+    ctx.strokeStyle=P.filetSoft; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(90,600);ctx.lineTo(W-90,600);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(90,830);ctx.lineTo(W-90,830);ctx.stroke();
+    var favTop = 878;
     if (hasFavs) {
       ctx.fillStyle = P.secondary;
       ctx.textAlign = 'center';
@@ -5114,27 +5126,29 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       try { ctx.letterSpacing = '5px'; } catch (e) {}
       ctx.fillText('COUPS DE CŒUR · 5/5', W / 2, favTop);
       try { ctx.letterSpacing = '0px'; } catch (e) {}
-      var ch = 230, cwd = Math.round(ch * 2 / 3), gapC = 46;
+      var ch = 236, cwd = 218, gapC = 35;
       var total = data.picks.length * cwd + (data.picks.length - 1) * gapC;
       var x = (W - total) / 2, y = favTop + 28;
       for (var f = 0; f < data.picks.length; f++) {
-        fitDraw(ctx, imgs.covers[f] || null, x, y, cwd, ch, 8);
-        ctx.strokeStyle = P.filetSoft; ctx.lineWidth = 1;
-        rr(ctx, x + .5, y + .5, cwd - 1, ch - 1, 8); ctx.stroke();
+        const cover = imgs.covers[f];
+        if(cover){const k=Math.min(cwd/cover.width,ch/cover.height);const dw=cover.width*k,dh=cover.height*k;ctx.drawImage(cover,x+(cwd-dw)/2,y+(ch-dh)/2,dw,dh);}
+        else {ctx.fillStyle=P.filetSoft;ctx.fillRect(x+32,y,cwd-64,ch);}
         ctx.fillStyle = P.secondary;
         ctx.font = 'italic 21px "IM Fell English"';
         ctx.fillText(ellipsize(ctx, data.picks[f].title, cwd + 40), x + cwd / 2, y + ch + 30);
+        ctx.font = '15px "Space Grotesk"';ctx.fillText(RECAP_LABELS[data.picks[f].t] || data.picks[f].t, x+cwd/2,y+ch+52);
         x += cwd + gapC;
       }
     }
 
     /* ── stats signature ── */
-    var sy = hasFavs ? favTop + 28 + 230 + 76 : 900;
+    var sy = hasFavs ? 1265 : 1000;
+    ctx.strokeStyle=P.filetSoft;ctx.beginPath();ctx.moveTo(90,1224);ctx.lineTo(W-90,1224);ctx.stroke();
     ctx.fillStyle = P.secondary;
     ctx.textAlign = 'center';
     for (var s = 0; s < data.stats.length; s++) {
       ctx.font = '500 27px "Space Grotesk"';
-      ctx.fillText(data.stats[s], W / 2, sy + s * 38);
+      ctx.fillText(data.stats[s], W / 2, sy + s * 32);
     }
 
     /* ── signature : perruche + devise ── */
@@ -5144,10 +5158,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     var bh = 42, bw = bh * 84 / 90;
     var gtot = bw + 22 + tw;
     var gleft = W / 2 - gtot / 2;
-    if (imgs.budgie) ctx.drawImage(imgs.budgie, gleft, 1272 - bh + 8, bw, bh);
+    if (imgs.budgie) ctx.drawImage(imgs.budgie, gleft, 1364 - bh + 8, bw, bh);
     ctx.fillStyle = P.secondary;
     ctx.textAlign = 'left';
-    ctx.fillText(dev, gleft + bw + 22, 1276);
+    ctx.fillText(dev, gleft + bw + 22, 1368);
   }
 
   /* ── modale ── */

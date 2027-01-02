@@ -2358,3 +2358,97 @@ h2.collapsed-creator .creator-arrow {
 .gem-card .cover-stack {
   box-shadow: 0 0 0 2px rgba(66, 165, 245, 0.78), 0 0 12px rgba(66, 165, 245, 0.55), 0 0 28px rgba(66, 165, 245, 0.35), 0 4px 8px var(--shadow-color) !important;
 }
+
+/* Bilan annuel — exposition, V44. */
+#page-home.recap-open{max-width:1450px;padding:34px 26px}
+#page-home.recap-open .home-wrapper{max-width:none;min-width:0}
+.home-recap.visible{text-align:left;padding:0;border-bottom:0;margin:0;font:15px "Space Grotesk",sans-serif}
+.home-recap [hidden]{display:none!important}
+.recap-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 18px;border-bottom:1px solid var(--border-color);font-size:13px;color:var(--secondary-text)}
+.recap-breadcrumb,.recap-toolbar-tools,.home-recap .home-recap-nav{display:flex;align-items:center;gap:10px;min-width:0}
+.home-recap .home-recap-nav{margin:0;gap:8px}
+.home-recap .home-month-title{font:500 17px "Space Grotesk",sans-serif;min-width:44px;text-align:center}
+.home-recap .home-recap-toggle{border:0;border-radius:0;padding:0;margin:0;color:var(--link-color);font-size:13px;text-align:left}
+.home-recap .wrapped-open-btn{border:1px solid var(--link-color);background:var(--link-color);color:var(--bg-color);border-radius:4px;padding:8px 13px;font-size:13px;white-space:nowrap;margin:0}
+.home-recap .wrapped-open-btn:disabled{opacity:.45;cursor:not-allowed}
+.home-recap .calendar-nav-btn{border:1px solid var(--border-color);border-radius:4px;padding:3px 10px;font-size:18px;line-height:1.2}
+.recap-exhibition{display:grid;grid-template-columns:158px minmax(0,1fr);gap:34px;padding-top:34px}
+.recap-chapters{border-right:1px solid var(--border-color);padding:6px 21px 0 0;min-width:0}
+.recap-overline{font:500 10px "Space Grotesk",sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:var(--secondary-text)}
+.recap-chapters .recap-overline{margin-bottom:20px}
+.recap-chapter-button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:var(--secondary-text);font:inherit;text-align:left;padding:11px 6px;cursor:pointer;position:relative;white-space:nowrap;font-size:14px}
+.recap-chapter-button small{font-size:11px;color:var(--secondary-text)}
+.recap-chapter-button[aria-pressed=true]{color:var(--link-color);font-weight:600;background:var(--sidebar-bg);border-radius:2px}
+.recap-chapter-button[aria-pressed=true]:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2px;background:var(--link-color)}
+.recap-chapter-foot{border-top:1px solid var(--border-color);margin-top:22px;padding:22px 4px;color:var(--secondary-text);font-size:11px;line-height:1.55}
+.recap-main{min-width:0}
+.recap-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--border-color);padding:6px 0 26px}
+.home-recap h1{font:400 92px/1 "IM Fell English",serif;letter-spacing:-3px;margin:7px 0 2px;color:var(--author-text)}
+.recap-period{color:var(--link-color)}.recap-intro{font:italic 23px/1.3 "IM Fell English",serif;color:var(--secondary-text)}
+.home-recap .recap-headline{flex:0 1 auto;gap:24px;flex-wrap:wrap;margin:0 0 6px;justify-content:flex-end}
+.home-recap .recap-stat-num{font:600 36px/1.15 "Space Grotesk",sans-serif;letter-spacing:-1.6px}
+.home-recap .recap-stat-label{margin:0;font-size:12px;letter-spacing:0;white-space:normal}
+.home-recap .recap-section{margin:0;padding:24px 0;border-bottom:1px solid var(--border-color)}
+.recap-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:18px}
+.recap-section-heading h2{font:400 28px/1.15 "IM Fell English",serif;color:var(--author-text)}
+.recap-section-heading span{font-size:12px;color:var(--secondary-text);text-align:right}
+.home-recap #recap-favorites,.home-recap .recap-gallery-grid{display:grid;gap:22px;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-recap .recap-gallery-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 15px}
+.home-recap .book-card{width:auto;min-width:0;text-align:left;box-shadow:none}
+.home-recap .book-card:hover{transform:none;box-shadow:none}
+.home-recap .book-title{font:400 16px/1.23 "IM Fell English",serif;overflow-wrap:anywhere;margin-top:8px}
+.home-recap #recap-favorites .book-title{font-size:18px}
+.recap-card-meta{font-size:11px;color:var(--secondary-text);margin-top:5px}
+.home-recap #recap-favorites .cover-stack{height:217px;aspect-ratio:auto;background:transparent;box-shadow:none;border:0}
+.home-recap #recap-favorites .cover-blur{display:none}
+.home-recap #recap-favorites .cover-stack>img{object-position:left center!important}
+.home-recap .recap-heatmap .hm-inner{width:100%;min-width:0;margin:0}
+.home-recap .hm-months,.home-recap .hm-grid{grid-auto-columns:minmax(0,1fr);gap:3px}
+.home-recap .hm-grid{grid-template-rows:repeat(7,auto)}
+.home-recap .hm-grid .hm-cell{width:100%;height:auto;aspect-ratio:1;max-height:14px}
+.home-recap .recap-heatmap-legend{justify-content:flex-end}
+.recap-dist-row{display:grid;grid-template-columns:96px minmax(0,1fr) 32px;align-items:center;gap:14px;font-size:12px;margin:9px 0;color:var(--secondary-text)}
+.recap-dist-row b{text-align:right;font-weight:500;color:var(--text-color)}
+.recap-dist-track{height:5px;background:var(--sidebar-bg);border-radius:2px;overflow:hidden}
+.recap-dist-track i{height:100%;display:block;background:var(--link-color)}
+.recap-detail-lines{margin:20px 0}
+.home-recap .recap-stat-detail{max-width:none;color:var(--secondary-text);font-size:12px}
+.home-recap .recap-precision-row{font-size:13px;line-height:1.7;margin-bottom:6px}
+.recap-gallery-head{padding:8px 0 24px;border-bottom:1px solid var(--border-color)}
+.home-recap .recap-gallery-head h1{font-size:68px;margin:15px 0 18px}
+.recap-gallery-stats{display:flex;gap:25px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:var(--secondary-text)}
+.recap-gallery-stats strong{font-size:25px;font-weight:600;color:var(--text-color)}
+.recap-filters{display:flex;flex-wrap:wrap;gap:12px;padding:16px 0}
+.recap-filters button{border:0;background:transparent;color:var(--secondary-text);padding:6px 0;font:12px "Space Grotesk",sans-serif;cursor:pointer}
+.recap-filters button[aria-pressed=true]{color:var(--link-color);font-weight:600;border-bottom:1px solid var(--link-color)}
+.home-recap button:focus-visible{outline:2px solid var(--link-color);outline-offset:3px}
+.home-recap .recap-chapter-button:focus-visible{outline-offset:-2px}
+@media(max-width:1100px){
+  .home-recap .recap-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .recap-hero{display:block}.home-recap .recap-headline{justify-content:flex-start;margin-top:18px}
+  .home-recap #recap-favorites .cover-stack{height:180px}
+}
+@media(max-width:768px){
+  #page-home.recap-open.active{padding:14px 5px 0}
+  .home-recap .recap-toolbar{flex-wrap:wrap;padding-bottom:12px;gap:9px}
+  .home-recap .recap-breadcrumb{font-size:11px}.home-recap .home-recap-toggle{font-size:11px}
+  .home-recap .recap-toolbar-tools{gap:7px}.home-recap .wrapped-open-btn{padding:7px 9px;font-size:12px}
+  .home-recap .calendar-nav-btn{padding:4px 8px;font-size:16px}
+  .recap-exhibition{display:block;padding-top:12px}
+  .recap-chapters{border:none;border-bottom:1px solid var(--border-color);padding:0 0 11px;margin:0 0 16px;overflow-x:auto;scrollbar-width:thin}
+  .recap-chapters .recap-overline,.recap-chapter-foot{display:none}
+  #recap-chapter-list{display:flex;gap:7px;width:max-content}
+  .recap-chapter-button{width:auto;min-height:44px;padding:8px 10px;font-size:12px}
+  .recap-hero{padding:4px 0 18px}.home-recap h1{font-size:76px}.recap-intro{font-size:21px}
+  .home-recap .recap-headline{gap:10px;margin:18px 0 0;justify-content:space-between;flex-wrap:nowrap}
+  .home-recap .recap-stat{flex:1;min-width:0}.home-recap .recap-stat-num{font-size:29px}.home-recap .recap-stat-label{font-size:11px}
+  .home-recap .recap-section{padding:20px 0}.recap-section-heading h2{font-size:25px}.recap-section-heading span{font-size:10px;max-width:120px}
+  .home-recap #recap-favorites{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+  .home-recap #recap-favorites .cover-stack{height:167px}.home-recap #recap-favorites .book-title{font-size:16px}
+  .home-recap .hm-months span{font-size:7px}.home-recap .hm-grid,.home-recap .hm-months{gap:1px}
+  .home-recap .recap-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+  .home-recap .recap-gallery-head h1{font-size:54px}.recap-gallery-stats{gap:10px;font-size:11px}
+  .recap-gallery-stats strong{font-size:20px}.home-recap .book-title{font-size:14px}
+  .recap-filters{gap:12px;padding:10px 0}.recap-filters button{min-height:44px}
+  .recap-dist-row{grid-template-columns:70px minmax(0,1fr) 25px;gap:8px}
+}
