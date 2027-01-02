@@ -397,14 +397,33 @@ const collectionScroll = (() => {
   const saved = new Map();
   let active = null, generation = 0;
   const box = () => document.querySelector('.content');
+  function remember() {
+    const position = { win: window.scrollY, box: box().scrollTop, width: window.innerWidth };
+    if (!position.win && !position.box) return position;
+    const page = document.querySelector('.page.active');
+    const view = page?.id === 'page-ecrans' ? page.querySelector('.sub-page.active') : page;
+    const middle = window.innerHeight / 2;
+    for (const card of view?.querySelectorAll('.book-card') || []) {
+      const rect = card.getBoundingClientRect();
+      if (!rect.height) continue;
+      if (rect.top > middle) break;
+      // Garder la fin de la rangée lue si elle se répartit sur plusieurs rangées.
+      if (rect.bottom >= middle) position.anchor = card;
+    }
+    return position;
+  }
   function put(position) {
+    if (position.width !== window.innerWidth && position.anchor?.getClientRects().length) {
+      position.anchor.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      return;
+    }
     window.scrollTo({ top: position.win, behavior: 'instant' });
     box().scrollTo({ top: position.box, behavior: 'instant' });
   }
   return {
     leave(key) {
       ++generation;
-      if (collectionViews.has(key)) saved.set(key, { win: window.scrollY, box: box().scrollTop });
+      if (collectionViews.has(key)) saved.set(key, remember());
     },
     enter(key) {
       active = key;
