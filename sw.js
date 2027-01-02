@@ -233,9 +233,10 @@ self.addEventListener('fetch', function(event) {
 
   var url = new URL(request.url);
   // Les lecteurs tiers et les vidéos ne doivent pas remplir le cache du shell ni perdre les Range.
-  if (request.destination === 'video' || (request.mode === 'navigate' && url.origin !== self.location.origin)) return;
+  var localFragmentVideo = url.origin === self.location.origin && /\/fragments\/[^/]+\.(?:mp4|webm)$/i.test(url.pathname);
+  if (request.destination === 'video' || localFragmentVideo || (request.mode === 'navigate' && url.origin !== self.location.origin)) return;
   if (url.origin === self.location.origin && url.pathname.endsWith('/fragment-tweet.html')) {
-    event.respondWith(caches.open(SHELL_CACHE).then(c=>c.match('fragment-tweet.html')).then(r=>r||fetch(request)));return;
+    event.respondWith(caches.open(SHELL_CACHE).then(c=>c.match('fragment-tweet.html')).catch(()=>null).then(r=>r||fetch(request)));return;
   }
 
   /* Page HTML → toujours à jour */

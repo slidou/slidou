@@ -5,18 +5,18 @@ const LABELS={image:'Image',video:'Vidéo',youtube:'YouTube',spotify:'Spotify',t
 const EXT_IMAGE=/\.(?:webp|png|jpe?g|gif|avif)$/i,EXT_VIDEO=/\.(?:mp4|webm)$/i;
 function https(value){try{const u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}}
 function provider(value){
- const u=https(value);if(!u)return null;
- const h=u.hostname.toLowerCase(),parts=u.pathname.split('/').filter(Boolean);
+ const u=https(value);if(!u||u.port)return null;
+ const h=u.hostname.toLowerCase(),path=u.pathname;
  if(['youtube.com','www.youtube.com','m.youtube.com','youtu.be','youtube-nocookie.com','www.youtube-nocookie.com'].includes(h)){
-  const id=h==='youtu.be'?parts[0]:parts[0]==='watch'?u.searchParams.get('v'):['shorts','embed','live'].includes(parts[0])?parts[1]:null;
+  const id=h==='youtu.be'?path.match(/^\/([A-Za-z0-9_-]{11})\/?$/)?.[1]:/^\/watch\/?$/.test(path)?u.searchParams.get('v'):path.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})\/?$/)?.[1];
   if(/^[A-Za-z0-9_-]{11}$/.test(id||''))return {type:'youtube',id,embed:'https://www.youtube-nocookie.com/embed/'+id};
  }
  if(h==='open.spotify.com'){
-  const p=parts[0]==='embed'?parts.slice(1):parts[0]?.startsWith('intl-')?parts.slice(1):parts;
-  if(['track','album','playlist','artist','episode','show'].includes(p[0])&&/^[A-Za-z0-9]{22}$/.test(p[1]||''))return {type:'spotify',kind:p[0],id:p[1],embed:'https://open.spotify.com/embed/'+p[0]+'/'+p[1]};
+  const match=path.match(/^\/(?:intl-[a-z]{2}(?:-[a-z]{2})?\/)?(?:embed\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]{22})\/?$/i);
+  if(match){const kind=match[1].toLowerCase(),id=match[2];return {type:'spotify',kind,id,embed:'https://open.spotify.com/embed/'+kind+'/'+id}}
  }
  if(['x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com','mobile.x.com'].includes(h)){
-  const match=u.pathname.match(/^(?:\/[A-Za-z0-9_]{1,15}|\/i\/web)\/status\/([0-9]{1,25})(?:\/(?:photo|video)\/[0-9]+)?\/?$/);
+  const match=path.match(/^(?:\/[A-Za-z0-9_]{1,15}|\/i\/web)\/status\/([0-9]{1,25})(?:\/(?:photo|video)\/[0-9]+)?\/?$/);
   if(match)return {type:'tweet',id:match[1],embed:'fragment-tweet.html?id='+match[1]};
  }
  return null;
